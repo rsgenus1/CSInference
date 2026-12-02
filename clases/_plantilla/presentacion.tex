@@ -15,31 +15,48 @@
   \insertinstitute
 \end{frame}
 
-\begin{frame}{¿Cuántas solicitudes superaron los 100 ms?}
-  Un servicio registra el tiempo de respuesta de ocho solicitudes. Cada columna corresponde a una solicitud.\par
-  \vspace{0.45cm}
+\begin{frame}{Repaso breve · ¿Qué representa una observación?}
+  Cada columna muestra una fila del registro de un servicio.\par\medskip
   \centering
   \begin{tabular}{lrrrrrrrr}
     \toprule
     Solicitud & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
     \midrule
+    Ruta & B & P & B & P & B & P & B & P \\
     Latencia (ms) & 80 & 95 & 100 & 135 & 160 & 85 & 125 & 90 \\
     \bottomrule
-  \end{tabular}\par
-  \vspace{0.55cm}
+  \end{tabular}\par\smallskip
+  B corresponde a \texttt{/buscar} y P a \texttt{/perfil}.\par\bigskip
   \raggedright
-  \textbf{En parejas.} Escriban el numerador y el denominador.\par
-  ¿Dónde queda la solicitud que tardó exactamente 100 ms?
+  ¿Qué se midió en la solicitud 4? ¿En qué unidad?
 \end{frame}
 
-\begin{frame}{¿Qué podemos decir de la próxima solicitud?}
-  \noindent{\Huge\bfseries\color{Acento} 3 de 8}\par\smallskip
-  Las solicitudes 4, 5 y 7 superaron el umbral de 100 ms.\par
-  \vspace{0.5cm}
-  \textbf{Ahora cambia la pregunta.}\par
-  Supongan que las ocho solicitudes se registraron de madrugada.
-  ¿Usarían esa proporción para predecir una demora al mediodía?\par
-  \vspace{0.35cm}
-  Propongan una medición adicional y expliquen qué duda ayudaría a resolver.
+\begin{frame}{Ciclo 1 · Proporción observada}
+  \textbf{Teoría.} En un grupo de tamaño positivo, la proporción observada es el número de observaciones que cumplen un criterio dividido por el tamaño del grupo.\par\bigskip
+  \textbf{Ejemplo.} Las solicitudes 4, 5 y 7 tardaron más de 100 ms.
+  La proporción en el registro es 3/8, es decir, 37,5\,\%.\par\bigskip
+  \textbf{Ejercicio 1.} Cambien el criterio a «al menos 100 ms».
+  Calculen la nueva proporción e identifiquen la solicitud que explica el cambio.
+\end{frame}
+
+\begin{frame}{Ciclo 2 · El grupo de referencia}
+  \textbf{Teoría.} En una proporción condicionada, primero se delimita el grupo de referencia. Dentro de ese grupo se cuentan los casos que cumplen el criterio.\par\bigskip
+  \textbf{Ejemplo.} De las cuatro solicitudes a \texttt{/perfil}, solo la solicitud 4 superó los 100 ms. Dentro de esa ruta, la proporción fue 1/4.\par\bigskip
+  \textbf{Ejercicio 2.} De las solicitudes a \texttt{/buscar}, ¿qué proporción superó los 100 ms? De las que superaron los 100 ms, ¿qué proporción fue a \texttt{/buscar}? Justifiquen cada denominador.
+\end{frame}
+
+\begin{frame}{Ciclo 3 · De la muestra a la población}
+  \textbf{Teoría.} La muestra reúne las solicitudes observadas. La población de interés reúne todas aquellas sobre las que se quiere concluir. El mecanismo de selección determina qué solicitudes pueden aparecer en la muestra.\par\bigskip
+  \textbf{Ejemplo.} Si un monitor registra solo \texttt{/perfil}, ninguna solicitud a \texttt{/buscar} puede aparecer. Si las rutas tienen latencias distintas, la proporción de \texttt{/perfil} puede diferir de la del servicio.\par\bigskip
+  \textbf{Ejercicio 3.} El monitor registra cinco minutos de madrugada. Para estudiar todo el lunes, ¿qué solicitudes podrían quedar mal representadas? Propongan un modo de seleccionar solicitudes durante el día.
+\end{frame}
+
+\begin{frame}{Cierre · ¿Qué podemos afirmar sobre el servicio?}
+  En este registro, \textbf{3 de 8 solicitudes} tardaron más de 100 ms.\par\bigskip
+  \begin{itemize}
+    \item El criterio determina qué solicitudes entran en el numerador.
+    \item El grupo de referencia determina el denominador.
+    \item Para extender la conclusión a otras solicitudes, hay que justificar cómo se seleccionaron las observadas.
+  \end{itemize}
 \end{frame}
 \end{document}
