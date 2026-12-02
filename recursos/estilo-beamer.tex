@@ -1,0 +1,24 @@
+% Estilo compartido. Compilar desde la raíz del proyecto con XeLaTeX.
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\setsansfont{Latin Modern Sans}
+\usepackage{booktabs}
+\definecolor{Tinta}{HTML}{303135}
+\definecolor{Acento}{HTML}{AC2028}
+\setbeamercolor{normal text}{fg=Tinta,bg=white}
+\setbeamercolor{structure}{fg=Acento}
+\setbeamercolor{frametitle}{fg=Tinta}
+\setbeamercolor{pie}{fg=Tinta}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.9cm,text margin right=0.9cm}
+\setbeamertemplate{frametitle}{\vspace{0.45cm}\insertframetitle\par\vspace{0.12cm}{\color{Acento}\rule{0.85cm}{1.6pt}}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.5ex,leftskip=.9cm,rightskip=.9cm]{pie}
+    \insertshorttitle\hfill\insertframenumber
+  \end{beamercolorbox}}
+\author{Dr. José Alejandro Aburto}
+\institute{Universidad Autónoma de Chile}
+\date{}

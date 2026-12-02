@@ -1,0 +1,9 @@
+id,ruta,latencia_ms
+1,/buscar,80
+2,/perfil,95
+3,/buscar,100
+4,/perfil,135
+5,/buscar,160
+6,/perfil,85
+7,/buscar,125
+8,/perfil,90

@@ -1,0 +1,45 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[Inferencia estadística]{Medir la latencia de un servicio}
+\subtitle{Inferencia estadística para ciencias de la computación}
+\begin{document}
+
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par
+  \vspace{0.7cm}
+  {\color{Acento}\bfseries Clase de muestra}\par\smallskip
+  {\usebeamerfont{title}\inserttitle}\par\smallskip
+  {\large\insertsubtitle}\par
+  \vfill
+  \insertauthor\par
+  \insertinstitute
+\end{frame}
+
+\begin{frame}{¿Cuántas solicitudes superaron los 100 ms?}
+  Un servicio registra el tiempo de respuesta de ocho solicitudes. Cada columna corresponde a una solicitud.\par
+  \vspace{0.45cm}
+  \centering
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Solicitud & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+    \midrule
+    Latencia (ms) & 80 & 95 & 100 & 135 & 160 & 85 & 125 & 90 \\
+    \bottomrule
+  \end{tabular}\par
+  \vspace{0.55cm}
+  \raggedright
+  \textbf{En parejas.} Escriban el numerador y el denominador.\par
+  ¿Dónde queda la solicitud que tardó exactamente 100 ms?
+\end{frame}
+
+\begin{frame}{¿Qué podemos decir de la próxima solicitud?}
+  \noindent{\Huge\bfseries\color{Acento} 3 de 8}\par\smallskip
+  Las solicitudes 4, 5 y 7 superaron el umbral de 100 ms.\par
+  \vspace{0.5cm}
+  \textbf{Ahora cambia la pregunta.}\par
+  Supongan que las ocho solicitudes se registraron de madrugada.
+  ¿Usarían esa proporción para predecir una demora al mediodía?\par
+  \vspace{0.35cm}
+  Propongan una medición adicional y expliquen qué duda ayudaría a resolver.
+\end{frame}
+\end{document}
