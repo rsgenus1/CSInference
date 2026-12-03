@@ -17,6 +17,6 @@ El syllabus de **Inferencia Estadística, ICVI 501**, Universidad Autónoma de C
 | C09 | Secciones 10.1–10.3, pp. 319–334. | ¿Cómo se relaciona una regla de decisión fijada de antemano con el valor p observado? |
 | C10 | Secciones 10.2, 10.4 y 10.6, pp. 321–331, 336–342 y 349–354. | ¿Por qué la potencia debe referirse a una magnitud concreta del deterioro? |
 | C11 | Secciones 10.5 y 10.10, pp. 342–349 y 366–369. | ¿Qué cambia en el contraste cuando las observaciones están emparejadas? |
-| C12 | Secciones 10.8 y 10.9, pp. 361–366. Para intervalos de diferencias, sección 9.11, pp. 300–302. | ¿Por qué la prueba de igualdad combina los conteos y el intervalo estima las dos tasas por separado? |
+| C12 | Secciones 13.1–13.3, pp. 507–516. Repaso de proporciones, §§ 10.8–10.9, pp. 361–366. Syllabus, semana 17, p. 20. | ¿Cómo se compara la separación de las medias con la variación entre unidades del mismo grupo? |
 
 Los casos de las doce clases se crearon para el curso. Todas las cifras de los ejemplos son ficticias.

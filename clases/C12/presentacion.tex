@@ -1,106 +1,139 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \input{recursos/estilo-beamer.tex}
-\title[C12 · Contrastes para proporciones]{¿Cambió la frecuencia de fallos después del despliegue?}
+\title[C12 · ANOVA de un factor]{¿Influye el planificador en el tiempo medio de ejecución?}
 \begin{document}
 \begin{frame}[plain]
-  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
-  {\color{Acento}\bfseries C12 · Inferencia estadística}\par\medskip
-  {\usebeamerfont{title}\inserttitle}\par\medskip
-Contrastes para proporciones\par\vfill
-  \insertauthor\par\insertinstitute
+\includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+{\color{Acento}\bfseries C12 · Inferencia estadística}\par\medskip
+{\usebeamerfont{title}\inserttitle}\par\medskip
+ANOVA de un factor · Semana 17\par\vfill
+\insertauthor\par\insertinstitute
 \end{frame}
-\begin{frame}{Repaso · ¿Comparar con un límite o con otra versión?}
-Un equipo quiere saber si la tasa de fallos de una versión supera el límite contractual de 2\,\%. Otro pregunta si dos versiones tienen tasas distintas.\par\bigskip
-El primer problema tiene un parámetro $p$ y una referencia conocida. El segundo tiene parámetros $p_A,p_B$ y dos fuentes de error muestral. Para ambos necesitamos definir qué es una solicitud fallida y cómo se seleccionaron las solicitudes.
+
+\begin{frame}{Repaso · ¿Falló la solicitud o cuánto tardó?}
+En 100 solicitudes independientes hubo seis fallos. Si la tasa contractual máxima es $0{,}02$, ¿qué resultado usarían para activar una alerta?\par\medskip
+Con $K\sim\mathrm{Bin}(100,0{,}02)$ en la frontera nula,
+$\Pr(K\ge6)=0{,}0155$. Al nivel del 5\,\% hay evidencia de exceso.\par\bigskip
+\textbf{En parejas.} Otro equipo observa 50 fallos en 500 solicitudes de A y 30 en 500 de B. ¿Qué tasa usarían para calcular el error estándar bajo $H_0:p_A=p_B$?
 \end{frame}
-\begin{frame}{Una tasa frente a un límite}
-Fallaron 6 de 100 solicitudes independientes con probabilidad constante. Para $H_0:p\leq0{,}02$ frente a $H_1:p>0{,}02$, la frontera determina la cola más desfavorable:
+
+\begin{frame}{De dos tasas a tres tiempos medios}
+En grupos independientes, la tasa común estimada es $80/1000=0{,}08$. Con orientación B menos A,
 \[
- \Pr_{0{,}02}(K\ge6)=\sum_{j=6}^{100}\binom{100}{j}
- (0{,}02)^j(0{,}98)^{100-j}\approx0{,}0155 .
+ z=\frac{0{,}06-0{,}10}{\sqrt{0{,}08(0{,}92)(1/500+1/500)}}=-2{,}33.
 \]
-Al nivel de 5\,\%, hay evidencia de que la tasa supera el límite.\par\bigskip
-\textbf{Ejercicio.} Para cinco fallos el valor p exacto es 0,05083. Decidan sin redondearlo primero. ¿Qué efecto tiene un solo fallo cerca del umbral?
+El valor p bilateral es $0{,}0197$. La reducción observada es de cuatro puntos porcentuales.\par\bigskip
+\textbf{Pregunta de hoy.} Ahora se mide una duración en segundos y se comparan tres planificadores. ¿Cuánta separación entre medias puede explicar el azar de la asignación?
 \end{frame}
-\begin{frame}{¿Cuándo aproximar la cola con una normal?}
-Con cinco fallos se conserva la hipótesis nula al nivel elegido. Bajo $H_0$ en su frontera, el número esperado de fallos es apenas $100(0{,}02)=2$.\par\bigskip
-La aproximación unilateral sin corrección usa
-\[
- z=\frac{0{,}06-0{,}02}{\sqrt{0{,}02(0{,}98)/100}}\approx2{,}86.
-\]
-Daría una cola cercana a 0,0021 para seis fallos, mucho menor que 0,0155. La cola binomial exacta es accesible y conserva la discreción del registro.
-\end{frame}
-\begin{frame}{Dos versiones · El experimento y la orientación}
-En otro experimento se asignaron solicitudes independientes al azar a A o B durante el mismo periodo.
-\begin{center}\begin{tabular}{lrrr}\toprule
-Versión & Solicitudes & Fallos & Tasa observada\\\midrule
-A (anterior) & 500 & 50 & 0,10\\
-B (nueva) & 500 & 30 & 0,06\\\bottomrule\end{tabular}\end{center}
-\textbf{En parejas.} Definan $\Delta=p_B-p_A$. Escriban las hipótesis para detectar cualquier cambio. ¿Qué signo de $\Delta$ favorece la nueva versión?
-\end{frame}
-\begin{frame}{Cuatro puntos porcentuales a la vista}
-Cada casilla representa diez solicitudes. Una casilla marcada con una cruz representa diez fallos. Las dos versiones tuvieron el mismo número de solicitudes.\par\medskip
+
+\begin{frame}{Un experimento con nueve máquinas}
+Asigne al azar tres máquinas a cada planificador. Ejecute la misma carga una vez en cada máquina. El factor es el planificador. Sus niveles son A, B y C.
 \begin{center}
-\begin{tikzpicture}[x=.40cm,y=.40cm,rotulo]
-\foreach \off/\titulo/\cuantos/\tasa in {0/Versión A/5/{50 de 500 (10\,\%)},16/Versión B/3/{30 de 500 (6\,\%)}}{
-  \node[font=\bfseries] at (\off+4.5,6) {\titulo};
-  \foreach \j in {0,...,49}{
-    \pgfmathtruncatemacro{\x}{\off+mod(\j,10)}
-    \pgfmathtruncatemacro{\y}{4-floor(\j/10)}
-    \ifnum\j<\cuantos
-      \draw[destacado] (\x-.39,\y-.39) rectangle (\x+.39,\y+.39);
-      \draw[Acento,semithick] (\x-.19,\y-.19)--(\x+.19,\y+.19) (\x-.19,\y+.19)--(\x+.19,\y-.19);
-    \else
-      \draw[gray!55,fill=FondoDato] (\x-.39,\y-.39) rectangle (\x+.39,\y+.39);
-    \fi
-  }
-  \node at (\off+4.5,-1.55) {\tasa};
+\begin{tabular}{lrrr}
+\toprule & \multicolumn{3}{c}{Duración por máquina (s)}\\ \midrule
+A & 17 & 18 & 19\\ B & 19 & 20 & 21\\ C & 21 & 22 & 23\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ejercicio.} Identifiquen las nueve unidades experimentales. Formulen la pregunta sobre sus medias poblacionales antes de elegir un par favorito.
+\end{frame}
+
+\begin{frame}{¿Qué diferencias se ven en los datos?}
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.61cm,rotulo]
+\draw[eje,->] (16.5,0)--(24,0) node[right]{s};
+\foreach \t in {17,...,23}{\draw[eje] (\t,0)--++(0,-.13) node[below]{\t};}
+\draw[guia] (20,.25)--(20,3.45);
+\foreach \y/\lab/\a/\b/\c in {3/A/17/18/19,2/B/19/20/21,1/C/21/22/23}{
+ \node[left] at (16.5,\y){\lab};
+ \foreach \x in {\a,\b,\c}{\fill[AzulDato] (\x,\y) circle (2.5pt);}
 }
 \end{tikzpicture}
 \end{center}
-Al pasar de A a B hay dos casillas de fallos menos. ¿Por qué esa diferencia equivale tanto a 4 puntos porcentuales como a una reducción relativa del 40\,\%?
+Cada punto es una máquina. Las medias son 18, 20 y 22 s; la línea marca la media global de 20 s.\par\medskip
+$H_0:\mu_A=\mu_B=\mu_C$. La alternativa admite cualquier configuración con al menos dos medias distintas.
 \end{frame}
 
-\begin{frame}{La igualdad postula una tasa común}
-Para $H_0:p_B=p_A$, estimamos la tasa común con ambos grupos, $\widetilde p=(30+50)/(500+500)=0{,}08$. El estadístico de puntuación es
+\begin{frame}{Dos distancias para una misma medición}
+La máquina de A que tardó 17 s quedó a un segundo de su grupo y a tres segundos de la media global:
 \[
- Z=\frac{\widehat p_B-\widehat p_A}
- {\sqrt{\widetilde p(1-\widetilde p)(1/n_A+1/n_B)}}.
+ \underbrace{17-20}_{-3}=\underbrace{17-18}_{-1}+\underbrace{18-20}_{-2}.
 \]
-Bajo igualdad, esperamos 40 fallos y 460 éxitos por grupo, lo que sustenta la aproximación normal.\par\bigskip
-\textbf{Ejercicio.} Calculen $z$ y el valor p bilateral. Usen $\Phi(-2{,}33)\approx0{,}0099$.
+Al sumar sobre todas las máquinas, los productos cruzados se cancelan porque los residuos de cada grupo suman cero. Así se reparte la suma de cuadrados total.\par\bigskip
+\textbf{Ejercicio.} Para el grupo C, calculen $\sum_j(y_{Cj}-22)^2$ y $3(22-20)^2$. ¿Qué mide cada cantidad?
 \end{frame}
-\begin{frame}{La evidencia y la magnitud usan cálculos diferentes}
-$z=-2{,}331$ da un valor p bilateral próximo a 0,0197. Hay evidencia de un cambio al nivel de 5\,\%. La disminución observada es de cuatro puntos porcentuales.\par\bigskip
-Para estimar $\Delta$, liberamos la restricción de igualdad y usamos el intervalo aproximado con varianzas separadas de C08:
-\[
- -0{,}04\pm1{,}96\sqrt{0{,}06(0{,}94)/500+0{,}10(0{,}90)/500}
- \approx[-0{,}0735,-0{,}0065].
-\]
+
+\begin{frame}{Reunir la variación de los tres grupos}
+C aporta $1+0+1=2$ s$^2$ dentro del grupo y $3(22-20)^2=12$ s$^2$ entre grupos. El tamaño $n_i$ pondera la distancia de cada media a la global.
+\begin{align*}
+ SC_{\rm entre}&=\sum_i n_i(\bar y_i-\bar y)^2=12+0+12=24,\\
+ SC_{\rm dentro}&=\sum_{i,j}(y_{ij}-\bar y_i)^2=2+2+2=6.
+\end{align*}
+\textbf{Comprobación.} Las nueve distancias cuadradas a 20 suman $SC_{\rm total}=30$ s$^2$. ¿Sería justo comparar 24 y 6 directamente si provienen de cantidades distintas de información?
 \end{frame}
-\begin{frame}{¿Alcanza para una reducción de tres puntos?}
-El intervalo para la reducción $p_A-p_B$ va de 0,65 a 7,35 puntos porcentuales. Ingeniería exige al menos tres puntos para compensar el costo de migración.\par\bigskip
-\textbf{En parejas.} ¿Qué parte del intervalo favorece el despliegue según ese criterio? ¿Por qué una diferencia significativa frente a cero deja abierta esta decisión?
+
+\begin{frame}{La tabla ANOVA convierte sumas en cuadrados medios}
+Con $k=3$ grupos y $N=9$ máquinas, los grados de libertad son $k-1=2$ entre grupos y $N-k=6$ dentro de ellos.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Fuente & SC (s$^2$) & gl & CM (s$^2$) & $F$\\\midrule
+Entre planificadores & 24 & 2 & 12 & 12\\
+Dentro de los grupos & 6 & 6 & 1 & \\
+Total & 30 & 8 & & \\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ejercicio.} Bajo igualdad de medias, ambos cuadrados medios estiman la misma varianza. ¿En qué cola buscarían evidencia contra la igualdad? Usen $F_{0{,}95;2,6}=5{,}143$.
 \end{frame}
-\begin{frame}{Taller · Entregar un informe de despliegue}
+
+\begin{frame}{¿Qué permite afirmar un valor F de 12?}
+Con errores independientes, normales y de varianza común, bajo $H_0$ se tiene $CM_{\rm entre}/CM_{\rm dentro}\sim F_{2,6}$. Al separar las medias crece el numerador en relación con el ruido interno.\par\medskip
+$12>5{,}143$ y $\Pr(F_{2,6}\ge12)=0{,}008$. Al 5\,\% hay evidencia de que al menos dos planificadores difieren en tiempo medio.\par\bigskip
+\textbf{Discusión.} A fue el más rápido en esta muestra. ¿La prueba global demuestra que supera a B y a C? Para determinar qué pares difieren se necesitan comparaciones específicas que controlen el error múltiple.
+\end{frame}
+
+\begin{frame}{Taller · Mismas medias, máquinas más variables}
+En otro ensayo independiente se midieron tiempos más dispersos:
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+A & 16 & 18 & 20\\ B & 18 & 20 & 22\\ C & 20 & 22 & 24\\\bottomrule
+\end{tabular}
+\end{center}
 \begin{enumerate}
-\item Escriban cuatro frases que incluyan unidad, asignación, estimación con intervalo y decisión sobre el mínimo técnico.
-\item Calculen también la reducción \emph{relativa} de la tasa observada. Etiqueten ambas magnitudes para que el cliente pueda distinguirlas.
-\item Supongan ahora que cada grupo de diez solicitudes provino de un único usuario y que los fallos tienden a concentrarse por usuario. Identifiquen qué supuesto pierde respaldo y qué datos conservarían.
+\item Predigan cómo cambiará $F$ antes de calcularlo.
+\item Reconstruyan la tabla. Utilicen el mismo cuantil y decidan al 5\,\%.
+\item Redacten dos frases para operaciones. Indiquen si el resultado permite declarar equivalentes los tres planificadores.
 \end{enumerate}
 \end{frame}
-\begin{frame}{Una conclusión defendible ante ingeniería}
-En 500 solicitudes por versión, la tasa bajó de 10\,\% a 6\,\%. La reducción observada es de cuatro puntos porcentuales, equivalente a un 40\,\% respecto a la tasa anterior. El intervalo de 95\,\% para la reducción absoluta va de 0,65 a 7,35 puntos.\par\bigskip
-El experimento respalda una disminución, aunque siguen siendo compatibles ahorros menores a tres puntos. Si se repiten usuarios, guarden su identificador y adapten el diseño o el cálculo de incertidumbre a la agrupación.
+
+\begin{frame}{Resolución · La señal se compara con el ruido}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Ensayo & $CM_{\rm entre}$ & $CM_{\rm dentro}$ & $F$\\\midrule
+Inicial & $24/2=12$ & $6/6=1$ & 12\\
+Taller & $24/2=12$ & $24/6=4$ & 3\\\bottomrule
+\end{tabular}
+\end{center}
+Las medias siguen siendo 18, 20 y 22 s. En el segundo ensayo $F=3<5{,}143$ y el valor p es $0{,}125$. Los datos resultan insuficientes para afirmar que las medias poblacionales difieren.\par\medskip
+Para sostener equivalencia haría falta precisar qué diferencia sería tolerable y evaluar la incertidumbre respecto de ese margen.
 \end{frame}
+
+\begin{frame}{Auditar el diseño antes de usar la tabla}
+Un colega propone repetir nueve veces la carga en una única máquina dedicada a A y usar otras dos máquinas dedicadas a B y C.\par\bigskip
+\textbf{En parejas.} Señalen qué efecto quedaría confundido con el planificador y rediseñen el ensayo.\par\bigskip
+\textbf{Discusión.} Cada planificador quedaría unido a una sola máquina. Asignen varias máquinas independientes a cada nivel o prueben todos los planificadores en cada máquina, aleatoricen el orden y analicen la máquina como bloque.
+\end{frame}
+
 \begin{frame}{Lectura para profundizar}
-R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
-Secciones 10.8 y 10.9, pp. 361–366. Para intervalos de diferencias, sección 9.11, pp. 300–302.\par\medskip
-¿Por qué la prueba de igualdad combina los conteos y el intervalo estima las dos tasas por separado?\par\bigskip
-Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª edición, Pearson, 2012. ANOVA de un factor: §§ 13.1–13.3, pp. 507–516. Repaso de proporciones: §§ 10.8–10.9, pp. 361–366.\par\bigskip
+\textbf{Práctica.} Guía G03, ejercicios 26–30. El 28 reconstruye la tabla desde las observaciones. El 30 compara ensayos con distinta dispersión interna.
 \end{frame}
-\begin{frame}{Cierre del curso · De la muestra a la decisión}
-Al informar el cambio, documenten el muestreo, el parámetro, la estimación con su incertidumbre y la regla de decisión. En este experimento, el umbral estadístico fue 5\,\% y el objetivo técnico fue una reducción de tres puntos.\par\bigskip
-\textbf{Salida.} Propongan una modificación del diseño para estimar la reducción con mayor precisión. Expliquen en una frase por qué aumentaría la información sobre usuarios o solicitudes independientes.
+
+\begin{frame}{Salida · Una conclusión en tres frases}
+Entreguen un informe del ensayo inicial que responda:
+\begin{enumerate}
+\item ¿Qué se asignó al azar y qué media se compara en cada grupo?
+\item ¿Qué variaciones entraron en $F=12$ y cuál fue la decisión al 5\,\%?
+\item ¿Qué afirmación sobre un par de planificadores requeriría un análisis adicional?
+\end{enumerate}
+\textbf{Idea final.} ANOVA mide la separación de las medias usando la variación dentro de los grupos como referencia.
 \end{frame}
 \end{document}

@@ -35,7 +35,7 @@ El [calendario provisional](curso/calendario.md) distribuye las doce clases, tre
 | C09 | [Hipótesis, región de rechazo y valor p](material-docente/presentaciones/C09-contrastes-y-valor-p.pdf) | [Ficha](clases/C09/README.md) · [Apunte](clases/C09/nota-docente.md) |
 | C10 | [Potencia y tamaño muestral](material-docente/presentaciones/C10-potencia-y-tamano-muestral.pdf) | [Ficha](clases/C10/README.md) · [Apunte](clases/C10/nota-docente.md) |
 | C11 | [Contrastes de medias y varianzas](material-docente/presentaciones/C11-contrastes-de-medias-y-varianzas.pdf) | [Ficha](clases/C11/README.md) · [Apunte](clases/C11/nota-docente.md) |
-| C12 | [Contrastes para proporciones](material-docente/presentaciones/C12-contrastes-para-proporciones.pdf) | [Ficha](clases/C12/README.md) · [Apunte](clases/C12/nota-docente.md) |
+| C12 | [ANOVA de un factor](material-docente/presentaciones/C12-anova-de-un-factor.pdf) | [Ficha](clases/C12/README.md) · [Apunte](clases/C12/nota-docente.md) |
 
 ## Guías de ejercicios
 
@@ -46,6 +46,8 @@ Cada guía reúne 30 ejercicios originales de una unidad. Los enunciados aparece
 | [G01 · Muestreo y distribuciones muestrales (PDF)](material-docente/guias/G01-muestreo.pdf) | 6–11 | Diseño muestral, distribución de la media, ji-cuadrado, t y F |
 | [G02 · Estimación puntual e intervalos (PDF)](material-docente/guias/G02-estimacion.pdf) | 11–16 | Sesgo y ECM, momentos, verosimilitud e intervalos de confianza |
 | [G03 · Pruebas de hipótesis y ANOVA (PDF)](material-docente/guias/G03-contrastes.pdf) | 16–21 | Errores, potencia, contrastes para medias, varianzas y proporciones, y ANOVA de un factor |
+
+Para la clase C12 (semana 17), los ejercicios 26–30 de G03 acompañan la tabla ANOVA, la interpretación del contraste global y la revisión del diseño. Los ejercicios 21–25 repasan los contrastes de proporciones.
 
 En la descarga completa, abre la carpeta `material-docente/guias/`.
 

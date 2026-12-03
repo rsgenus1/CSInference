@@ -13,7 +13,7 @@ TEMA_C08 := intervalos-para-diferencias
 TEMA_C09 := contrastes-y-valor-p
 TEMA_C10 := potencia-y-tamano-muestral
 TEMA_C11 := contrastes-de-medias-y-varianzas
-TEMA_C12 := contrastes-para-proporciones
+TEMA_C12 := anova-de-un-factor
 
 # Las clases del semestre se publican con nombres reconocibles al descargar.
 TEMA := $(TEMA_$(CLASE))

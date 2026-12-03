@@ -17,7 +17,7 @@ Preparar 12 clases de 120 minutos para ciencias de la computación. La secuencia
 | Contrastes | C09 | ¿Qué evidencia justificaría una alerta? Hipótesis, nivel, región de rechazo y valor p. | [PDF](material-docente/presentaciones/C09-contrastes-y-valor-p.pdf) · [TeX](clases/C09/presentacion.tex) revisados |
 | Contrastes | C10 | ¿Detectaremos una degradación relevante? Contraste de una media, errores de tipo I y II, potencia y tamaño muestral. | [PDF](material-docente/presentaciones/C10-potencia-y-tamano-muestral.pdf) · [TeX](clases/C10/presentacion.tex) revisados |
 | Contrastes | C11 | ¿Difieren dos implementaciones en tiempo o estabilidad? Contrastes para dos medias o dos varianzas y sus supuestos. | [PDF](material-docente/presentaciones/C11-contrastes-de-medias-y-varianzas.pdf) · [TeX](clases/C11/presentacion.tex) revisados |
-| Contrastes | C12 | ¿Cambió la frecuencia de fallos? Contrastes de una y dos proporciones e informe breve de evidencia. | [PDF](material-docente/presentaciones/C12-contrastes-para-proporciones.pdf) · [TeX](clases/C12/presentacion.tex) revisados |
+| Contrastes | C12 | ¿Influye el planificador en el tiempo medio? ANOVA de un factor, tabla e interpretación del contraste global. Repaso de una y dos proporciones. | [PDF](material-docente/presentaciones/C12-anova-de-un-factor.pdf) · [TeX](clases/C12/presentacion.tex) revisados |
 
 - [x] Identificar las tres unidades del syllabus y la edición disponible de Walpole.
 - [x] Compilar C01 y C02 con XeLaTeX, revisar las páginas y comprobar los cálculos.

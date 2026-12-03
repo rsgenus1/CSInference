@@ -246,24 +246,24 @@ En dos muestras normales independientes, $n_A=8$, $n_B=12$, $s_A=4$ y $s_B=2$ ms
 \textbf{Solución.} Para $H_0:\sigma_A^2\le\sigma_B^2$, el corte superior en la frontera es $F_{0,95;7,11}=3{,}012$. El estadístico $16/4=4$ lo supera, con cola 0,0203. El parámetro contrastado es la razón de varianzas; la rapidez media queda como pregunta aparte.\par\medskip
 \vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
 \clearpage
-\pdfbookmark[1]{C12 · Comparar tasas y comunicar el efecto}{C12}
+\pdfbookmark[1]{C12 · Comparar tres tiempos medios}{C12}
 {\sffamily\small\bfseries\color{rojo}C12 \enspace / \enspace Apuntes en pocas palabras}\par\smallskip
-{\sffamily\bfseries\fontsize{20}{23}\selectfont Comparar tasas y comunicar el efecto}\par\medskip
-Una tasa frente a un límite se puede contrastar con la binomial exacta. Al comparar dos grupos independientes bajo $H_0:p_A=p_B$, el modelo postula una tasa común y permite estimarla combinando conteos. Antes de declarar que conviene un despliegue, informe también la magnitud compatible con los datos.
-\[\widetilde p=\frac{k_A+k_B}{n_A+n_B},\qquad Z=\frac{\widehat p_A-\widehat p_B}{\sqrt{\widetilde p(1-\widetilde p)(1/n_A+1/n_B)}}.\]
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Comparar tres tiempos medios}\par\medskip
+El ANOVA de un factor compara las medias de varios grupos independientes. Dibuje primero los tiempos por planificador. La separación de sus centros cobra sentido al compararla con la dispersión de máquinas que recibieron el mismo tratamiento. Bajo igualdad de medias y errores normales independientes con varianza común, ambos cuadrados medios estiman esa varianza.
+\[H_0:\mu_1=\cdots=\mu_k,\qquad F=\frac{SC_{\rm entre}/(k-1)}{SC_{\rm dentro}/(N-k)}\ \overset{H_0}{\sim}\ F_{k-1,N-k}.\]
 \cab{Preguntas para conducir la clase}
-\textbf{¿Por qué elegir la binomial exacta al estudiar fallos raros?} En la frontera nula puede haber muy pocos fallos esperados. Una aproximación continua puede distorsionar la cola discreta precisamente donde se decide si activar la alerta.\par\smallskip
-\textbf{¿Por qué combinar tasas para la prueba y separarlas para el intervalo de C08?} La hipótesis nula de igualdad impone un mismo $p$. Para estimar libremente $p_A-p_B$ se permite una tasa por grupo y se calcula el error estándar con ambas estimaciones.\par\smallskip
-\textbf{¿Una caída de 12 \% a 8 \% es una reducción de 4 \%?} La caída absoluta es de cuatro puntos porcentuales. En relación con la tasa inicial, la reducción es $4/12$, es decir, 33,3 \%. Conviene preguntar primero qué denominador quiere el lector.\par\smallskip
+\textbf{¿Por qué usar varianzas para preguntar por las medias?} La variación interna mide ruido entre unidades tratadas igual. Cuando las medias poblacionales se separan, la variación entre grupos también recoge esa separación. Un cociente grande aporta evidencia contra la igualdad.\par\smallskip
+\textbf{¿Qué cuenta como réplica?} La unidad a la que se asignó el planificador. Si un único servidor por planificador procesa cien tareas, el efecto del servidor queda confundido con el del planificador.\par\smallskip
+\textbf{¿Un rechazo identifica al mejor planificador?} La conclusión global es que al menos dos medias difieren. Para saber qué pares se distinguen se necesitan comparaciones específicas y control del error múltiple.\par\smallskip
 \cab{Tres ejercicios resueltos}
-{\sffamily\bfseries 1. Vigilar un límite contractual} \enspace {\footnotesize\color{gris}§ 10.8, pp. 361–362}\par
-En 60 solicitudes independientes hay cuatro fallos. Para $H_0:p\le0{,}02$ frente a $p>0{,}02$, calcule el valor p exacto y decida al 5 \%.\par
-\textbf{Solución.} En la frontera, $K\sim\mathrm{Bin}(60,0{,}02)$. Por complemento, $P(K\ge4)=1-\sum_{j=0}^{3}\binom{60}{j}0{,}02^j0{,}98^{60-j}=0{,}0322$. Se rechaza la nula. Solo se esperan 1,2 fallos en la frontera, lo que favorece la cuenta exacta.\par\medskip
-{\sffamily\bfseries 2. Dos configuraciones} \enspace {\footnotesize\color{gris}§ 10.9, ejemplo 10.11, pp. 364–365}\par
-En grupos independientes de 400 consultas, A registra 48 fallos y B, 32. Contraste bilateralmente $p_A=p_B$ al 5 \%.\par
-\textbf{Solución.} $\widetilde p=80/800=0{,}10$. El error estándar bajo igualdad es $\sqrt{0{,}1(0{,}9)(2/400)}=0{,}02121$. Con la orientación A menos B, $z=0{,}04/0{,}02121=1{,}886$ y el valor p es 0,0593. Falta evidencia al nivel fijado para declarar una diferencia.\par\medskip
-{\sffamily\bfseries 3. El informe para operaciones} \enspace {\footnotesize\color{gris}§§ 9.11 y 10.9, pp. 300–302 y 363–365}\par
-Con los mismos datos, estime la reducción absoluta al cambiar de A a B. Construya un intervalo normal del 95 \% y decida si respalda un ahorro mínimo de dos puntos porcentuales.\par
-\textbf{Solución.} La estimación es 4 puntos. Usando tasas separadas, el margen es $1{,}96\sqrt{[0{,}12(0{,}88)+0{,}08(0{,}92)]/400}=0{,}0415$. El intervalo va de \ensuremath{-}0,15 a 8,15 puntos. Admite una pequeña desventaja y reducciones menores que dos puntos; la magnitud mínima exigida queda sin establecer.\par\medskip
+{\sffamily\bfseries 1. Una media global ponderada} \enspace {\footnotesize\color{gris}§ 13.3, pp. 509–516}\par
+Los grupos tienen 2, 3 y 5 máquinas, con medias de 8, 10 y 12 s. Calcule la media global y la suma de cuadrados entre grupos.\par
+\textbf{Solución.} $\bar y=(2\cdot8+3\cdot10+5\cdot12)/10=10{,}6$ s. Al ponderar las tres distancias cuadradas se obtiene $2(8-10{,}6)^2+3(10-10{,}6)^2+5(12-10{,}6)^2=24{,}4$ s$^2$.\par\medskip
+{\sffamily\bfseries 2. Reconstruir una tabla} \enspace {\footnotesize\color{gris}§ 13.3, pp. 509–516}\par
+Para tres grupos y doce unidades, $SC_{\rm total}=52$ y $SC_{\rm dentro}=16$. Decida al 5 \% con valor crítico 4,256.\par
+\textbf{Solución.} $SC_{\rm entre}=36$. Con 2 y 9 grados de libertad, $F=(36/2)/(16/9)=10{,}125$. Supera 4,256 y respalda diferencias entre las medias.\par\medskip
+{\sffamily\bfseries 3. Cambiar el ruido} \enspace {\footnotesize\color{gris}§§ 13.1–13.3, pp. 507–516}\par
+En el ejercicio anterior, duplique cada residuo alrededor de su media de grupo. ¿Cambiaría la decisión?\par
+\textbf{Solución.} Las medias se conservan. La suma interna se cuadruplica a 64 y $F=(36/2)/(64/9)=2{,}531$. Queda por debajo de 4,256. Las mismas medias observadas aportan menos evidencia con mayor ruido interno.\par\medskip
 \vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
 \end{document}

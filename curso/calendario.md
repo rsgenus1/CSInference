@@ -20,7 +20,7 @@ El semestre tiene 18 sesiones de 120 minutos (36 horas cronológicas). Se reserv
 | 14 | [C10 · Potencia y tamaño muestral](../clases/C10/README.md) |
 | 15 | [C11 · Contrastes de medias y varianzas](../clases/C11/README.md) |
 | 16 | Control Q03 |
-| 17 | [C12 · Contrastes para proporciones](../clases/C12/README.md) |
+| 17 | [C12 · ANOVA de un factor](../clases/C12/README.md) |
 | 18 | Prueba P03 |
 
 Las [seis tareas de Python](../tareas/README.md) se realizan fuera de estas sesiones. Los plazos de entrega y las fechas de evaluación se confirmarán con el docente. La [secuencia temática propuesta](../tasks.md) organiza las 12 clases.

@@ -1,5 +1,5 @@
 \input{guias/estilo.tex}
-\newcommand{\guia}{Guía 3 · C09–C12 y ANOVA del syllabus}
+\newcommand{\guia}{Guía 3 · C09–C12}
 \hypersetup{pdftitle={Guía 3 · Pruebas de hipótesis y ANOVA},pdfauthor={Dr. José Alejandro Aburto}}
 \begin{document}
 \pdfbookmark[0]{Ejercicios}{ejercicios}
@@ -51,7 +51,7 @@ Resuelve primero los enunciados. En los desafíos encontrarás una pista antes d
 
 \itemguia{20}{Un equipo observa que un grupo tiene mayor varianza muestral y pone ese grupo en el numerador. Luego usa el cuantil superior 0,95 para anunciar una diferencia en cualquier dirección al 5\,\%. Corrige el procedimiento.}
 \clearpage
-\bloque{Proporciones y ANOVA de un factor}{Ejercicios 21–30 · Para ANOVA considera errores independientes, normales y con varianza común, excepto cuando se pida examinar el diseño.}
+\bloque{Proporciones y ANOVA de un factor}{21–25: repaso de proporciones. 26–30: práctica de C12. En ANOVA supone errores normales independientes con varianza común, salvo cuando examines el diseño.}
 
 \itemguia{21}{De 200 paquetes independientes se pierden 30. Contrasta $p=0{,}10$ frente a $p>0{,}10$ con aproximación normal y valor crítico 1,645. Usa la escala que corresponde a la nula.}
 
@@ -71,7 +71,7 @@ Resuelve primero los enunciados. En los desafíos encontrarás una pista antes d
 
 \itemguia{29}{Cada uno de tres algoritmos se prueba repetidamente en una única máquina distinta. Se anuncia que las diferencias entre tiempos medios se deben al algoritmo. Diagnostica el problema y rediseña el experimento.}
 
-\itemguia{30}{En un ensayo con tres grupos independientes de igual tamaño, las medias son 12, 15 y 18 ms. Si se restan 10 ms a todos los datos, ¿qué cambia en la tabla ANOVA y en la decisión? Razona sin recalcular la tabla.}
+\itemguia{30}{\textbf{Desafío.} Vuelve al ejercicio 28. En cada grupo acerca las dos duraciones a su propia media reduciendo cada residuo a la mitad. Predice cómo cambian las sumas de cuadrados, calcula el nuevo F y decide al 5\,\%. ¿Qué podrías concluir sobre un par concreto?}
 \clearpage
 \pdfbookmark[0]{Soluciones}{soluciones}
 \renewcommand{\espacioposterior}{}
@@ -143,5 +143,5 @@ Resuelve primero los enunciados. En los desafíos encontrarás una pista antes d
 
 \itemguia{29}{Algoritmo y máquina están confundidos; repetir corridas en la misma máquina aporta poca información sobre la variación entre máquinas. Asigna aleatoriamente varias máquinas a cada algoritmo o prueba todos los algoritmos en cada máquina y analiza por bloques.}
 
-\itemguia{30}{Las medias y la media general bajan 10 ms. Cada desviación respecto de la media de grupo y cada diferencia entre media de grupo y media general se conservan. Las sumas de cuadrados, grados, F, valor p y decisión permanecen iguales.}
+\itemguia{30}{\pista{Al multiplicar un residuo por una constante, su cuadrado cambia por el cuadrado de esa constante.}Las medias y la SC entre grupos (16) se conservan. La SC interna pasa de 6 a 1,5. Con los mismos grados, $F=(16/2)/(1{,}5/3)=16>9{,}552$. Hay evidencia de que al menos dos medias difieren. Para identificar pares se requieren comparaciones adicionales.}
 \end{document}
