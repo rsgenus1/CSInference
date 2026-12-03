@@ -2,7 +2,7 @@
 
 Construir el pivote F de dos varianzas normales independientes, leer sus dos colas e interpretar la orientación del cociente.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](../../material-docente/presentaciones/C04-cocientes-de-varianzas.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

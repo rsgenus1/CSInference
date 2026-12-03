@@ -2,7 +2,7 @@
 
 Comparar estimadores de una proporción mediante sesgo, varianza, error cuadrático medio y consistencia.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](../../material-docente/presentaciones/C05-propiedades-de-los-estimadores.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

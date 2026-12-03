@@ -2,7 +2,7 @@
 
 Derivar e interpretar estimadores de tasa por momentos y por máxima verosimilitud, incorporando la exposición de cada registro.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](../../material-docente/presentaciones/C06-momentos-y-maxima-verosimilitud.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

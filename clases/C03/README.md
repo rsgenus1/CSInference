@@ -2,7 +2,7 @@
 
 Calcular y distinguir los pivotes ji-cuadrado y t para una muestra normal y explicar sus grados de libertad.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](../../material-docente/presentaciones/C03-muestras-normales-pequenas.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

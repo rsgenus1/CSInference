@@ -2,7 +2,7 @@
 
 Contrastar una tasa frente a un límite o dos tasas entre sí, e integrar decisión y tamaño del efecto en un informe técnico.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](../../material-docente/presentaciones/C12-contrastes-para-proporciones.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

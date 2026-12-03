@@ -1,27 +1,63 @@
-<img src="recursos/logo-UA.png" width="210" alt="Universidad Autónoma de Chile">
-
 # Inferencia estadística para ciencias de la computación
 
 **Dr. José Alejandro Aburto** · Universidad Autónoma de Chile
 
-Este repositorio reúne los materiales de un curso semestral. El semestre incluye **tres pruebas, tres controles y seis tareas de Python**. El [calendario provisional](curso/calendario.md) reserva una sesión para cada prueba y control, lo que deja 12 clases de dos horas cronológicas. El [plan de trabajo](tasks.md) distribuye los contenidos y registra las presentaciones disponibles.
+## Preparar mi primera clase
+
+**[Descargar el curso completo en ZIP](https://github.com/rsgenus1/CSInference/archive/refs/heads/main.zip)**. Descomprime el archivo y abre la carpeta `material-docente`. Los PDF se pueden leer y proyectar sin instalar Git, Python ni LaTeX.
+
+1. **Antes de la clase**, lee la primera página de [Apuntes en pocas palabras](material-docente/Apuntes-en-pocas-palabras.pdf). Cada una de sus doce páginas corresponde a una clase e incluye la idea central, preguntas para la discusión y tres ejercicios resueltos para uso docente.
+2. **Para preparar el taller**, abre la [ficha de C01](clases/C01/README.md). Allí están la distribución de los 120 minutos, los resultados de los doce respaldos y la consigna de cierre.
+3. **Para proyectar**, abre [C01 · Diseño de muestreo](material-docente/presentaciones/C01-diseno-de-muestreo.pdf). En el ZIP encontrarás las doce presentaciones ordenadas por número y tema en `material-docente/presentaciones/`.
+
+También puedes abrir cualquier presentación desde la tabla y guardarla con el botón de descarga del visor de GitHub.
+
+## Dos diapositivas del curso
+
+| C01 · ¿Qué sabemos de los doce respaldos? | C07 · ¿Qué significa una cobertura del 95 %? |
+| --- | --- |
+| [![Cuatro respaldos observados y dos resultados posibles para los ocho restantes](recursos/vistas-previas/C01-muestra.png)](material-docente/presentaciones/C01-diseno-de-muestreo.pdf) | [![Diez intervalos de confianza, uno de los cuales deja fuera la media real](recursos/vistas-previas/C07-cobertura.png)](material-docente/presentaciones/C07-intervalos-para-una-poblacion.pdf) |
 
 ## Material por clase
 
-Las [notas docentes de C01 a C12](curso/notas-docentes/Notas-docentes.pdf) reúnen una página por clase con el resultado central, preguntas para la discusión y tres ejercicios resueltos. Cada ficha de clase enlaza su nota editable.
+El [calendario provisional](curso/calendario.md) distribuye las doce clases, tres controles y tres pruebas en 18 sesiones. Las fichas orientan el trabajo en aula. Los apuntes reúnen las preguntas y soluciones de cada sesión.
 
-La [clase de muestra](clases/_plantilla/README.md) usa tiempos de respuesta de un servicio para ilustrar cómo se relacionan los cuatro materiales. Sirve como plantilla de edición y queda fuera de la numeración del semestre.
-
-| Material | Uso | Muestra |
+| Clase | Presentación para proyectar (PDF) | Para preparar la clase |
 | --- | --- | --- |
-| Presentación Beamer | Discutir una pregunta y trabajar un ejemplo durante la clase. | [PDF](clases/_plantilla/presentacion.pdf) · [Fuente LaTeX](clases/_plantilla/presentacion.tex) |
-| Lista de ejercicios | Resolver problemas y justificar las respuestas. | [Ejercicios](clases/_plantilla/ejercicios.md) |
-| Apunte complementario | Volver a una dificultad puntual después de clase y profundizar con la lectura asignada. | [Apunte](clases/_plantilla/apunte.md) |
-| Tarea en Python | Explorar datos con Polars, visualizarlos con Matplotlib y comunicar una conclusión. | [Tarea y datos](clases/_plantilla/tarea/README.md) |
+| C01 | [Diseño de muestreo](material-docente/presentaciones/C01-diseno-de-muestreo.pdf) | [Ficha](clases/C01/README.md) · [Apunte](clases/C01/nota-docente.md) |
+| C02 | [Distribuciones muestrales y teorema del límite central](material-docente/presentaciones/C02-distribuciones-muestrales.pdf) | [Ficha](clases/C02/README.md) · [Apunte](clases/C02/nota-docente.md) |
+| C03 | [Muestras normales pequeñas](material-docente/presentaciones/C03-muestras-normales-pequenas.pdf) | [Ficha](clases/C03/README.md) · [Apunte](clases/C03/nota-docente.md) |
+| C04 | [Cocientes de varianzas y distribución F](material-docente/presentaciones/C04-cocientes-de-varianzas.pdf) | [Ficha](clases/C04/README.md) · [Apunte](clases/C04/nota-docente.md) |
+| C05 | [Propiedades de los estimadores](material-docente/presentaciones/C05-propiedades-de-los-estimadores.pdf) | [Ficha](clases/C05/README.md) · [Apunte](clases/C05/nota-docente.md) |
+| C06 | [Momentos y máxima verosimilitud](material-docente/presentaciones/C06-momentos-y-maxima-verosimilitud.pdf) | [Ficha](clases/C06/README.md) · [Apunte](clases/C06/nota-docente.md) |
+| C07 | [Intervalos para una población](material-docente/presentaciones/C07-intervalos-para-una-poblacion.pdf) | [Ficha](clases/C07/README.md) · [Apunte](clases/C07/nota-docente.md) |
+| C08 | [Intervalos para diferencias](material-docente/presentaciones/C08-intervalos-para-diferencias.pdf) | [Ficha](clases/C08/README.md) · [Apunte](clases/C08/nota-docente.md) |
+| C09 | [Hipótesis, región de rechazo y valor p](material-docente/presentaciones/C09-contrastes-y-valor-p.pdf) | [Ficha](clases/C09/README.md) · [Apunte](clases/C09/nota-docente.md) |
+| C10 | [Potencia y tamaño muestral](material-docente/presentaciones/C10-potencia-y-tamano-muestral.pdf) | [Ficha](clases/C10/README.md) · [Apunte](clases/C10/nota-docente.md) |
+| C11 | [Contrastes de medias y varianzas](material-docente/presentaciones/C11-contrastes-de-medias-y-varianzas.pdf) | [Ficha](clases/C11/README.md) · [Apunte](clases/C11/nota-docente.md) |
+| C12 | [Contrastes para proporciones](material-docente/presentaciones/C12-contrastes-para-proporciones.pdf) | [Ficha](clases/C12/README.md) · [Apunte](clases/C12/nota-docente.md) |
 
-## Preparación del curso
+## Tareas y evaluaciones
 
-- [Bibliografía y lineamientos](curso/fuentes.md)
-- [Pruebas y controles](evaluaciones/README.md)
-- [Seis tareas de Python](tareas/README.md)
-- [Cómo preparar una clase](AGENTS.md)
+El [índice de las seis tareas de Python](tareas/README.md) indica cuándo abrir cada tarea, qué contenidos requiere y cómo calificarla. Cada carpeta T01–T06 reúne el enunciado, el CSV, la plantilla del estudiante, las pruebas y el calificador. La [T01](tareas/T01/README.md) repasa estadística descriptiva del curso previo. Los [controles y pruebas](evaluaciones/README.md) figuran en la planificación del semestre.
+
+## Editar y publicar cambios
+
+Para trabajar con Git, clona el repositorio una vez y entra en su carpeta.
+
+```sh
+git clone https://github.com/rsgenus1/CSInference.git
+cd CSInference
+```
+
+Si ya tienes una copia, ejecuta `git pull --ff-only` desde tu rama de trabajo antes de editar.
+
+| Para cambiar… | Edita | Comprueba el resultado |
+| --- | --- | --- |
+| Una presentación | `clases/Cxx/presentacion.tex` | Por ejemplo, `make presentacion CLASE=C01` actualiza el PDF en `material-docente/presentaciones/`. |
+| La preparación docente | La ficha y `nota-docente.md` de la clase. Actualiza también `curso/notas-docentes/Notas-docentes.tex` si cambia el apunte. | `make apuntes` genera el cuadernillo docente. |
+| Una tarea | Los archivos de su carpeta en `tareas/` | Ejecuta `uv sync --locked` y las [pruebas de la tarea](tareas/README.md). |
+
+Las instrucciones de compilación y la plantilla Beamer están en la [guía de edición](AGENTS.md). Si cambias las diapositivas de muestra, actualiza las imágenes de portada con `make vistas-previas` (Poppler). Revisa los archivos modificados con `git status`, incluye la fuente y el PDF actualizado en el mismo commit y publica tu rama con `git push`.
+
+[Bibliografía y lecturas](curso/fuentes.md) · [Plan de trabajo del curso](tasks.md)

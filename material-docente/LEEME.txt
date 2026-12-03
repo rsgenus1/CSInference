@@ -1,0 +1,14 @@
+INFERENCIA ESTADÍSTICA · MATERIAL DOCENTE
+Universidad Autónoma de Chile · Dr. José Alejandro Aburto
+
+Para preparar la primera clase, abre «Apuntes-en-pocas-palabras.pdf» en la
+página 1. Para proyectarla, entra en «presentaciones» y abre el PDF C01.
+Los códigos C01 a C12 indican el orden de las clases y coinciden con la
+página correspondiente del cuadernillo de apuntes.
+
+Si necesitas la secuencia de actividades o las instrucciones del taller,
+vuelve a la carpeta principal del curso y abre «clases/C01/README.md».
+Puedes leer los archivos .md con cualquier editor de texto.
+
+El calendario está en «curso/calendario.md». Los enunciados, los datos y
+los calificadores de las tareas están en «tareas», organizados de T01 a T06.
