@@ -41,6 +41,34 @@ Con $k$ observado, el valor p unilateral es la mayor probabilidad, bajo $H_0$, d
 Para $k=4,5,6$ obtenemos $0{,}1330$, $0{,}0432$ y $0{,}0113$. Al nivel de 5\,\%, alertan los dos últimos.\par\bigskip
 ¿Cambiaría el valor p si la política exigiera $\alpha=0{,}01$?
 \end{frame}
+\begin{frame}{El valor p suma toda la cola desde cinco}
+Bajo $p=0{,}10$, la altura de cada barra es la probabilidad del conteo indicado. La última reúne todos los conteos de 10 a 20.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=8cm,rotulo]
+\fill[Acento!7] (4.55,0) rectangle (10.53,.287);
+\draw[eje,->] (-.65,0)--(10.9,0);
+\draw[eje,->] (-.65,0)--(-.65,.32);
+\foreach \y/\v in {.1/{0{,}1},.2/{0{,}2},.3/{0{,}3}}{\draw[eje] (-.72,\y)--(-.65,\y) node[left=3pt] {$\v$};}
+\draw[dato] (-0.33,0) rectangle (0.33,0.1215767);
+\draw[dato] (0.67,0) rectangle (1.33,0.2701703);
+\draw[dato] (1.67,0) rectangle (2.33,0.2851798);
+\draw[dato] (2.67,0) rectangle (3.33,0.1901199);
+\draw[dato] (3.67,0) rectangle (4.33,0.0897788);
+\draw[destacado] (4.67,0) rectangle (5.33,0.0319214);
+\draw[destacado] (5.67,0) rectangle (6.33,0.0088670);
+\draw[destacado] (6.67,0) rectangle (7.33,0.0019705);
+\draw[destacado] (7.67,0) rectangle (8.33,0.0003558);
+\draw[destacado] (8.67,0) rectangle (9.33,0.0000527);
+\draw[destacado] (9.67,0) rectangle (10.33,0.0000072);
+\foreach \x in {0,...,9}{\node[below] at (\x,-.005) {$\x$};}
+\node[below] at (10,-.005) {$\geq10$};
+\node at (7.55,.245) {$\Pr(K\geq5)=0{,}0432$};
+\node at (5,-.094) {Número de respuestas inválidas $K$};
+\end{tikzpicture}
+\end{center}
+¿Qué barra dejaría de contarse si se observaran seis respuestas inválidas? La suma de la nueva cola baja a $0{,}0113$.
+\end{frame}
+
 \begin{frame}{El nivel es una política y el valor p depende de los datos}
 Para $k=5$ se conserva $p_{\mathrm{obs}}=0{,}0432$. Con la política de 1\,\%, el registro no activa la alerta. El nivel se fija antes de ver los datos.\par\bigskip
 Para calcular $\Pr(H_0\mid K=5)$ haría falta un modelo adicional para la incertidumbre sobre $p$. El cálculo de la cola binomial solo usa distribuciones de los datos bajo $H_0$.

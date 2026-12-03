@@ -4,6 +4,17 @@
 \setdefaultlanguage{spanish}
 \setsansfont{Latin Modern Sans}
 \usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{AzulDato}{HTML}{155D78}
+\definecolor{GrisGuia}{HTML}{566572}
+\definecolor{FondoDato}{HTML}{EDF4F6}
+\tikzset{
+  dato/.style={draw=AzulDato,fill=FondoDato,thick},
+  destacado/.style={draw=Acento,fill=Acento!13,thick},
+  eje/.style={draw=GrisGuia,semithick},
+  guia/.style={draw=GrisGuia,densely dashed},
+  rotulo/.style={font=\small,text=Tinta}
+}
 \definecolor{Tinta}{HTML}{303135}
 \definecolor{Acento}{HTML}{AC2028}
 \setbeamercolor{normal text}{fg=Tinta,bg=white}

@@ -22,6 +22,7 @@ Preparar 12 clases de 120 minutos para ciencias de la computación. La secuencia
 - [x] Identificar las tres unidades del syllabus y la edición disponible de Walpole.
 - [x] Compilar C01 y C02 con XeLaTeX, revisar las páginas y comprobar los cálculos.
 - [x] Preparar C03–C12, verificar los ejemplos, compilar los PDF y enlazar las fichas desde el calendario.
+- [x] Incorporar 16 láminas con figuras originales en C01–C12, comprobar sus datos y revisar su lectura en proyección.
 
 ## Después de las presentaciones
 

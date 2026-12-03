@@ -1,6 +1,5 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \input{recursos/estilo-beamer.tex}
-\usepackage{tikz}
 \title[C10 · Potencia y tamaño muestral]{¿Cuántas mediciones hacen falta para detectar una degradación?}
 \begin{document}
 \begin{frame}[plain]
@@ -26,6 +25,25 @@ Para $\alpha=0{,}05$ unilateral y $n=16$, la regla rechaza cuando
 En $\mu=100$, el área a la derecha del corte es 0,05. Para medias menores disminuye.\par\bigskip
 \textbf{En parejas.} Con $\bar x=104{,}5$ ms, decidan. ¿Qué sucedería si se exigiera $\alpha=0{,}01$ con los mismos 16 ensayos?
 \end{frame}
+\begin{frame}{Cuatro resultados posibles de la alerta}
+Fijen $n=16$ y la regla de alarma $\bar X>104{,}935$ ms. Las filas comparan dos medias reales posibles para ese mismo procedimiento.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,rotulo]
+\node[font=\bfseries] at (2.2,2.68) {Sin alerta};
+\node[font=\bfseries] at (7.0,2.68) {Con alerta};
+\node[anchor=east] at (-.2,1.75) {$\mu=100$ ms};
+\node[anchor=east] at (-.2,.45) {$\mu=104$ ms};
+\foreach \x/\y/\estilo/\texto in {
+2.2/1.75/dato/{Decisión correcta\\95\,\%},
+7.0/1.75/destacado/{Falsa alarma (tipo I)\\5\,\%},
+2.2/.45/destacado/{Deterioro sin detectar (tipo II)\\62,2\,\%},
+7.0/.45/dato/{Deterioro detectado\\37,8\,\%}}{
+\node[\estilo,rounded corners=3pt,align=center,minimum width=4.55cm,minimum height=1.07cm] at (\x,\y) {\texto};}
+\end{tikzpicture}
+\end{center}
+Lean cada fila de izquierda a derecha: sus probabilidades suman uno. ¿Qué fila corresponde a la potencia para un deterioro de 4 ms?
+\end{frame}
+
 \begin{frame}{Potencia para una media específica}
 El registro de 104,5 ms queda bajo el corte. Exigir 1\,\% elevaría el corte. Ahora supongamos que la media real es $\mu_1=104$. Usamos el mismo $c$:
 \[

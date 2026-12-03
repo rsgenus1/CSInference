@@ -21,6 +21,27 @@ A (ms)&27&44&20&58&33\\
 B (ms)&25&40&16&52&29\\\bottomrule\end{tabular}\end{center}
 \textbf{En parejas.} Construyan las cinco diferencias $D_i=A_i-B_i$. ¿Cuál es el tamaño muestral para inferir la diferencia media?
 \end{frame}
+\begin{frame}{Cada archivo aporta una sola diferencia}
+Los cinco segmentos conectan las dos mediciones del mismo archivo. Una marca más a la izquierda corresponde a un tiempo menor.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=.215cm,y=.48cm,rotulo]
+\foreach \row/\a/\b in {5/27/25,4/44/40,3/20/16,2/58/52,1/33/29}{
+  \draw[AzulDato,thick] (\b,\row)--(\a,\row);
+  \fill[AzulDato] (\a,\row) circle (2.8pt);
+  \draw[AzulDato,thick,fill=white] (\b,\row) circle (2.8pt);
+  \pgfmathtruncatemacro{\archivo}{6-\row}
+  \node[left] at (13,\row) {Archivo \archivo};
+}
+\draw[eje,->] (14,.12)--(62,.12);
+\foreach \x in {20,30,40,50,60}{\node[below] at (\x,.12) {$\x$};}
+\node at (38,-1.55) {Tiempo de compilación (ms)};
+\fill[AzulDato] (19,6.35) circle (2.8pt); \node[right] at (20,6.35) {A};
+\draw[AzulDato,thick,fill=white] (30,6.35) circle (2.8pt); \node[right] at (31,6.35) {B};
+\end{tikzpicture}
+\end{center}
+El archivo 4 es lento en ambas versiones. ¿Qué longitud representa su ahorro con B y por qué conviene conservar el identificador del archivo?
+\end{frame}
+
 \begin{frame}{Un intervalo sobre las diferencias}
 Hay cinco unidades independientes. Las diferencias son $2,4,4,6,4$ ms, con $\bar d=4$ y $s_d=\sqrt2$. Bajo normalidad de las diferencias,
 \[

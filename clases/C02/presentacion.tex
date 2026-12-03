@@ -1,6 +1,5 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \input{recursos/estilo-beamer.tex}
-\usepackage{tikz}
 \title[C02 · Distribuciones muestrales]{¿Cuánto cambia el promedio al repetir un benchmark?}
 \begin{document}
 
@@ -65,6 +64,48 @@ Sean $X_1,\ldots,X_n$ independientes, con media común $\mu$ y varianza común $
 \]
 El \textbf{error estándar} de la media es su desviación estándar: $\sigma/\sqrt n$. Si $\sigma$ es desconocida, se suele estimar por $S/\sqrt n$.\par\medskip
 \textbf{Ejercicio.} En el simulador, $\sigma=2$ s. ¿Cuál es el error estándar para $n=4$? ¿Qué tamaño lo reduce a la mitad?
+\end{frame}
+
+\begin{frame}{Más ejecuciones concentran el promedio}
+Cada ejecución dura 2 o 6 s con igual probabilidad. Las barras muestran la probabilidad de cada media posible para ejecuciones independientes.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=3.35cm,rotulo]
+\begin{scope}[xshift=0cm]
+\fill[AzulDato!10] (3,0) rectangle (5,.56);
+\draw[eje,->] (1.5,0)--(6.65,0);
+\fill[AzulDato!10] (3,0) rectangle (5,.56);
+\draw[eje,->] (1.5,0)--(1.5,.61);
+\foreach \x in {2,4,6}{\draw[eje] (\x,0)--(\x,-.015) node[below] {$\x$};}
+\draw[guia] (1.5,.5)--(6.25,.5);
+\node[left] at (1.5,.5) {$1/2$};
+\draw[AzulDato,line width=3pt] (2.00,0)--(2.00,0.25000);
+\draw[AzulDato,line width=3pt] (4.00,0)--(4.00,0.50000);
+\draw[AzulDato,line width=3pt] (6.00,0)--(6.00,0.25000);
+\node[font=\bfseries] at (4,.69) {$n=2$};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+\fill[AzulDato!10] (3,0) rectangle (5,.56);
+\draw[eje,->] (1.5,0)--(6.65,0);
+\fill[AzulDato!10] (3,0) rectangle (5,.56);
+\draw[eje,->] (1.5,0)--(1.5,.61);
+\foreach \x in {2,4,6}{\draw[eje] (\x,0)--(\x,-.015) node[below] {$\x$};}
+\draw[guia] (1.5,.5)--(6.25,.5);
+\node[left] at (1.5,.5) {$1/2$};
+\draw[AzulDato,line width=3pt] (2.00,0)--(2.00,0.00391);
+\draw[AzulDato,line width=3pt] (2.50,0)--(2.50,0.03125);
+\draw[AzulDato,line width=3pt] (3.00,0)--(3.00,0.10938);
+\draw[AzulDato,line width=3pt] (3.50,0)--(3.50,0.21875);
+\draw[AzulDato,line width=3pt] (4.00,0)--(4.00,0.27344);
+\draw[AzulDato,line width=3pt] (4.50,0)--(4.50,0.21875);
+\draw[AzulDato,line width=3pt] (5.00,0)--(5.00,0.10938);
+\draw[AzulDato,line width=3pt] (5.50,0)--(5.50,0.03125);
+\draw[AzulDato,line width=3pt] (6.00,0)--(6.00,0.00391);
+\node[font=\bfseries] at (4,.69) {$n=8$};
+\end{scope}
+\node at (7.15,-.22) {Media del lote (s)};
+\end{tikzpicture}
+\end{center}
+La franja cubre de 3 a 5 s. Fuera de ella cae el 50\,\% de las medias con $n=2$ y solo el 7,0\,\% con $n=8$. ¿Qué cambia al promediar más ejecuciones?
 \end{frame}
 
 \begin{frame}{Reducir el error estándar a la mitad}

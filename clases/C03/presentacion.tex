@@ -23,6 +23,28 @@ La media es $10$. Al restarla, los residuos son $-2,-1,0,1,2$. Su suma es cero: 
 \]
 \textbf{Aplicación.} Si se agregan $3\,\mu\mathrm{s}$ a cada lectura, recalculen la media y predigan el cambio en $s^2$. Justifiquen la respuesta con los residuos.
 \end{frame}
+\begin{frame}{Los residuos se equilibran alrededor de la media}
+Las cinco lecturas están a ambos lados de 10 microsegundos. Las flechas parten de la media y terminan en cada lectura distinta de ella.\par\medskip
+\begin{center}
+% Densidad ji-cuadrado con 4 gl: x*exp(-x/2)/4.
+\begin{tikzpicture}[x=1.85cm,y=.72cm,rotulo]
+\draw[eje,->] (-2.45,0)--(2.55,0);
+\draw[guia] (0,.12)--(0,3.25);
+\foreach \x/\v in {-2/8,-1/9,0/10,1/11,2/12}{
+  \fill[AzulDato] (\x,0) circle (2.5pt);
+  \node[below] at (\x,-.05) {$\v$};
+}
+\foreach \x/\h/\v in {-2/2.4/{-2},-1/1.0/{-1},1/1.0/{+1},2/2.4/{+2}}{
+  \draw[->,AzulDato,thick] (0,\h)--(\x,\h);
+  \node[above] at (\x/2,\h) {$\v$};
+}
+\node[above] at (0,3.25) {$\bar x=10$};
+\node at (0,-.90) {Error del reloj ($\mu$s)};
+\end{tikzpicture}
+\end{center}
+El residuo de la lectura central vale cero. Si se conocen cuatro residuos, ¿cómo se deduce el quinto a partir de la suma de las flechas con signo?
+\end{frame}
+
 \begin{frame}{Una suma de cuadrados con distribución conocida}
 La media trasladada es 13. Los residuos y su suma de cuadrados se conservan.\par\bigskip
 Al estandarizar las $n$ lecturas normales independientes se obtiene un vector normal con covarianza identidad. En una base ortonormal con primer eje paralelo a $(1,\ldots,1)$, la primera coordenada mide la media. Las $n-1$ restantes son normales estándar independientes y miden los residuos.
@@ -37,6 +59,62 @@ Escribimos $q_p$ para el punto que deja probabilidad $p$ a su izquierda. Para $\
 Si $\sigma^2=1\;\mu\mathrm{s}^2$, las cinco lecturas dan $u=4(2{,}5)/1=10$. Ese valor supera el percentil 95 del modelo.\par\bigskip
 \textbf{En parejas.} Repitan el cálculo bajo $\sigma^2=4\;\mu\mathrm{s}^2$. ¿En qué caso es más llamativa la dispersión por la cola superior?
 \end{frame}
+\begin{frame}{Un cuantil deja una probabilidad a su derecha}
+Bajo el modelo normal, el pivote de la varianza con cinco lecturas sigue una ji-cuadrado con cuatro grados de libertad.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=0.5889cm,y=13.0000cm,rotulo]
+\fill[Acento!50] (9.4877,0)--plot coordinates {
+    (9.4877,0.02065) (9.6320,0.01950) (9.7763,0.01842) (9.9206,0.01739) (10.0648,0.01641)
+    (10.2091,0.01549) (10.3534,0.01462) (10.4977,0.01379) (10.6419,0.01300) (10.7862,0.01226)
+    (10.9305,0.01156) (11.0748,0.01090) (11.2190,0.01027) (11.3633,0.00968) (11.5076,0.00912)
+    (11.6519,0.00859) (11.7961,0.00809) (11.9404,0.00762) (12.0847,0.00718) (12.2290,0.00676)
+    (12.3732,0.00636) (12.5175,0.00599) (12.6618,0.00564) (12.8061,0.00530) (12.9503,0.00499)
+    (13.0946,0.00469) (13.2389,0.00442) (13.3832,0.00415) (13.5275,0.00391) (13.6717,0.00367)
+    (13.8160,0.00345) (13.9603,0.00325) (14.1046,0.00305) (14.2488,0.00287) (14.3931,0.00270)
+    (14.5374,0.00253) (14.6817,0.00238) (14.8259,0.00224) (14.9702,0.00210) (15.1145,0.00197)
+    (15.2588,0.00185) (15.4030,0.00174) (15.5473,0.00164) (15.6916,0.00154) (15.8359,0.00144)
+    (15.9801,0.00135) (16.1244,0.00127) (16.2687,0.00119) (16.4130,0.00112) (16.5572,0.00105)
+    (16.7015,0.00099) (16.8458,0.00093) (16.9901,0.00087) (17.1343,0.00081) (17.2786,0.00076)
+    (17.4229,0.00072) (17.5672,0.00067) (17.7114,0.00063) (17.8557,0.00059) (18.0000,0.00056)
+  }--(18,0)--cycle;
+\draw[thick,AzulDato] plot coordinates {
+    (0.0010,0.00025) (0.1523,0.03527) (0.3035,0.06519) (0.4548,0.09057) (0.6060,0.11190)
+    (0.7573,0.12964) (0.9085,0.14421) (1.0598,0.15596) (1.2110,0.16524) (1.3623,0.17234)
+    (1.5135,0.17753) (1.6648,0.18105) (1.8160,0.18311) (1.9673,0.18391) (2.1185,0.18363)
+    (2.2698,0.18241) (2.4210,0.18039) (2.5723,0.17770) (2.7235,0.17445) (2.8748,0.17072)
+    (3.0260,0.16662) (3.1773,0.16220) (3.3285,0.15755) (3.4798,0.15271) (3.6311,0.14774)
+    (3.7823,0.14269) (3.9336,0.13758) (4.0848,0.13247) (4.2361,0.12737) (4.3873,0.12231)
+    (4.5386,0.11731) (4.6898,0.11239) (4.8411,0.10756) (4.9923,0.10284) (5.1436,0.09824)
+    (5.2948,0.09376) (5.4461,0.08942) (5.5973,0.08521) (5.7486,0.08114) (5.8998,0.07721)
+    (6.0511,0.07342) (6.2023,0.06977) (6.3536,0.06627) (6.5048,0.06290) (6.6561,0.05968)
+    (6.8073,0.05659) (6.9586,0.05363) (7.1098,0.05081) (7.2611,0.04811) (7.4124,0.04553)
+    (7.5636,0.04308) (7.7149,0.04074) (7.8661,0.03851) (8.0174,0.03639) (8.1686,0.03438)
+    (8.3199,0.03247) (8.4711,0.03065) (8.6224,0.02892) (8.7736,0.02729) (8.9249,0.02574)
+    (9.0761,0.02427) (9.2274,0.02287) (9.3786,0.02155) (9.5299,0.02031) (9.6811,0.01913)
+    (9.8324,0.01801) (9.9836,0.01696) (10.1349,0.01596) (10.2861,0.01502) (10.4374,0.01413)
+    (10.5886,0.01329) (10.7399,0.01250) (10.8912,0.01175) (11.0424,0.01105) (11.1937,0.01038)
+    (11.3449,0.00975) (11.4962,0.00917) (11.6474,0.00861) (11.7987,0.00809) (11.9499,0.00759)
+    (12.1012,0.00713) (12.2524,0.00669) (12.4037,0.00628) (12.5549,0.00590) (12.7062,0.00553)
+    (12.8574,0.00519) (13.0087,0.00487) (13.1599,0.00457) (13.3112,0.00428) (13.4624,0.00402)
+    (13.6137,0.00376) (13.7649,0.00353) (13.9162,0.00331) (14.0674,0.00310) (14.2187,0.00291)
+    (14.3699,0.00272) (14.5212,0.00255) (14.6725,0.00239) (14.8237,0.00224) (14.9750,0.00210)
+    (15.1262,0.00196) (15.2775,0.00184) (15.4287,0.00172) (15.5800,0.00161) (15.7312,0.00151)
+    (15.8825,0.00141) (16.0337,0.00132) (16.1850,0.00124) (16.3362,0.00116) (16.4875,0.00108)
+    (16.6387,0.00101) (16.7900,0.00095) (16.9412,0.00089) (17.0925,0.00083) (17.2437,0.00078)
+    (17.3950,0.00073) (17.5462,0.00068) (17.6975,0.00064) (17.8487,0.00059) (18.0000,0.00056)
+  };
+\draw[eje,->] (0,0)--(18.54,0);
+\draw[guia] (9.4877,0)--(9.4877,0.02065);
+\draw[eje] (0,0)--(0,-0.00600) node[below] {0};
+\draw[eje] (5,0)--(5,-0.00600) node[below] {5};
+\draw[eje] (9.4877,0)--(9.4877,-0.00600) node[below] {9,488};
+\draw[eje] (15,0)--(15,-0.00600) node[below] {15};
+\node[anchor=east,text=GrisGuia] at (18,0.166) {Cola superior: 5\,\%};
+\end{tikzpicture}
+\end{center}
+El eje horizontal representa $U=4S^2/\sigma^2$ y el área total bajo la densidad vale uno. El percentil 95 deja un 5\,\% a su derecha; se muestra la cola hasta $U=18$. ¿De qué lado queda $u=10$?
+\end{frame}
+
 \begin{frame}{Cuando la escala se estima con las propias lecturas}
 Con $\sigma^2=4$ obtenemos $u=2{,}5$. La dispersión observada es más llamativa bajo la primera escala propuesta.\par\bigskip
 Para estudiar $\mu$, partimos de $Z=(\bar X-\mu)/(\sigma/\sqrt n)$. Bajo el modelo normal, $Z\sim N(0,1)$ y es independiente de $U$.

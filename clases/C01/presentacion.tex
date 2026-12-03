@@ -36,6 +36,42 @@ Con el criterio de apertura e integridad, solo A pasa la prueba: $1/3$.\par\bigs
 Si el inventario se genera solo después de una escritura exitosa, ¿a qué respaldos alcanza nuestra conclusión?
 \end{frame}
 
+\begin{frame}{¿Quién puede entrar al sorteo?}
+Cada casilla identifica un respaldo del lunes. En este ejemplo, dos respaldos quedaron fuera del inventario.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,rotulo]
+\foreach \offset/\titulo in {0/Población,4.35/Marco,8.70/Muestra}{
+  \node[font=\bfseries] at (\offset+1.28,2.33) {\titulo};
+  \foreach \id in {1,...,12}{
+    \pgfmathsetmacro{\xx}{\offset+mod(\id-1,4)*.85}
+    \pgfmathsetmacro{\yy}{1.64-floor((\id-1)/4)*.70}
+    \def\caja{dato}\def\visible{1}
+    \ifdim\offset pt>1pt
+      \ifnum\id=4 \def\visible{0}\fi \ifnum\id=12 \def\visible{0}\fi
+    \fi
+    \ifdim\offset pt>8pt
+      \def\visible{0}
+      \ifnum\id=2 \def\visible{1}\fi \ifnum\id=5 \def\visible{1}\fi
+      \ifnum\id=8 \def\visible{1}\fi \ifnum\id=10 \def\visible{1}\fi
+      \def\caja{destacado}
+    \fi
+    \ifnum\visible=1
+      \node[\caja,rounded corners=2pt,minimum width=.70cm,minimum height=.49cm] at (\xx,\yy) {\id};
+    \else
+      \draw[gray!45,dashed,rounded corners=2pt] (\xx-.33,\yy-.21) rectangle (\xx+.33,\yy+.21);
+    \fi
+  }
+}
+\draw[->,thick] (3.15,.94)--(3.78,.94);
+\draw[->,thick] (7.50,.94)--(8.13,.94);
+\node at (1.28,-.43) {12 respaldos};
+\node at (5.63,-.43) {10 inscritos};
+\node at (9.98,-.43) {4 seleccionados};
+\end{tikzpicture}
+\end{center}
+\textbf{En parejas.} ¿Qué identificadores tienen probabilidad cero de salir? ¿Qué cambiaría al auditar los diez inscritos?
+\end{frame}
+
 \begin{frame}{Dos proporciones para dos conjuntos}
 Para el respaldo $i$, sea $y_i=1$ si la restauración es íntegra y $0$ en otro caso. Hay $N$ respaldos en la población y $n$ en la muestra $s$.\par\bigskip
 \begin{columns}[T]
@@ -60,6 +96,31 @@ Tres éxitos y un fallo ya están constatados. Quedan ocho resultados desconocid
 \]
 \textbf{Cálculo observado.} $\widehat P=3/4$.\par\medskip
 \textbf{Interpretación.} Los extremos corresponden a que fallen o pasen los ocho restantes. Son límites lógicos. Para cuantificar la incertidumbre del sorteo necesitamos conocer el diseño.
+\end{frame}
+
+\begin{frame}{Una muestra admite varios totales}
+Tres respaldos pasaron la auditoría y uno falló. Si completáramos las ocho pruebas pendientes, estos serían los dos extremos posibles.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=1cm,rotulo]
+\node[anchor=east] at (-.9,1.2) {Mínimo};
+\node[anchor=east] at (-.9,.25) {Máximo};
+\foreach \i in {0,...,11}{
+  \foreach \r/\y in {0/1.2,1/.25}{
+    \ifnum\i<3 \def\estado{+}\def\estilo{dato}\else
+    \ifnum\i=3 \def\estado{$-$}\def\estilo{destacado}\else
+    \ifnum\r=0 \def\estado{$-$}\else\def\estado{+}\fi
+    \def\estilo{guia}\fi\fi
+    \node[\estilo,rounded corners=2pt,minimum size=.44cm] at (\i,\y) {\estado};
+  }
+}
+\draw[thick] (3.52,-.12)--(3.52,1.64);
+\node at (1.5,1.90) {4 observados};
+\node at (7.5,1.90) {8 por comprobar};
+\node[right] at (11.65,1.2) {$3/12$};
+\node[right] at (11.65,.25) {$11/12$};
+\end{tikzpicture}
+\end{center}
+Cada $+$ representa un respaldo íntegro. En ambas filas la proporción \emph{observada} sigue siendo $3/4$. ¿Qué parte del diagrama hace posible esa diferencia?
 \end{frame}
 
 \begin{frame}{¿Qué significa sortear cuatro de doce?}
@@ -115,6 +176,24 @@ La población se divide en dos estratos. Sorteamos dentro de cada uno y estimamo
 \]
 El recuento conjunto $3/4$ asigna la mitad del peso al Sur, aunque allí solo se guarda la cuarta parte de los respaldos.\par\medskip
 \textbf{Discusión.} Si se pierde todo el inventario del Sur, ¿bastaría con sortear más respaldos del Norte? Expliquen qué proporción seguiría sin observarse.
+\end{frame}
+
+\begin{frame}{¿Por qué el Norte pesa tres veces más?}
+Cada bloque representa un respaldo. Comparemos el reparto por centro en el inventario y en la auditoría.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=1cm,rotulo]
+\foreach \y/\limN/\limT/\titulo in {1.15/9/12/Inventario,.1/2/4/Auditoría}{
+  \node[anchor=east] at (-.6,\y) {\titulo};
+  \foreach \i in {1,...,\limT}{
+    \ifnum\i>\limN \def\grupo{S}\def\estilo{destacado}\else\def\grupo{N}\def\estilo{dato}\fi
+    \node[\estilo,minimum width=.54cm,minimum height=.56cm] at (\i-1,\y) {\grupo};
+  }
+}
+\node[anchor=west] at (12,1.15) {$9:3$};
+\node[anchor=west] at (4.1,.10) {$2:2$};
+\end{tikzpicture}
+\end{center}
+El Sur aporta la mitad de la muestra y la cuarta parte del inventario. Señalen qué fila determina los pesos al estimar la proporción de los 12 respaldos.
 \end{frame}
 
 \begin{frame}{Taller · Redactar un plan que otra pareja pueda ejecutar}

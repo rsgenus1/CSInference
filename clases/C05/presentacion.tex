@@ -1,6 +1,5 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \input{recursos/estilo-beamer.tex}
-\usepackage{tikz}
 \title[C05 · Propiedades de los estimadores]{¿Qué estimador usar para la tasa de aciertos de una caché?}
 \begin{document}
 \begin{frame}[plain]
@@ -22,6 +21,30 @@ Sea $K\sim\operatorname{Bin}(n,p)$ el número de aciertos. Compararemos
 Un \textbf{estimador} es la función aleatoria de la muestra. La \textbf{estimación} es su valor en los datos observados.\par\bigskip
 \textbf{Ejercicio.} Para $n=4$ enumeren los resultados de ambas reglas cuando $K=0,2,4$. ¿Hacia qué número mueve $B$ las estimaciones extremas?
 \end{frame}
+\begin{frame}{El suavizado acerca cada estimación al centro}
+Con cuatro consultas hay cinco conteos posibles. Sigan cada flecha desde la estimación $A=K/4$ hasta $B=(K+1)/6$.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=1cm,rotulo]
+\node[left] at (-.045,2.05) {$A$};
+\node[left] at (-.045,.30) {$B$};
+\draw[eje] (0,2.05)--(1,2.05);
+\draw[eje] (0,.30)--(1,.30);
+\foreach \k in {0,...,4}{
+  \pgfmathsetmacro{\a}{\k/4}
+  \pgfmathsetmacro{\b}{(\k+1)/6}
+  \draw[->,AzulDato,thick] (\a,1.94)--(\b,.43);
+  \fill[AzulDato] (\a,2.05) circle (2pt);
+  \node[above] at (\a,2.09) {$K=\k$};
+  \fill[Acento] (\b,.30) circle (2pt);
+}
+\foreach \x/\v in {0/0,.5/{1/2},1/1}{
+  \node[below] at (\x,.18) {$\v$};
+}
+\end{tikzpicture}
+\end{center}
+Comparen las flechas de $K=0$ y $K=4$. ¿Por qué este movimiento reduce la dispersión y puede introducir sesgo si la tasa real está cerca de un extremo?
+\end{frame}
+
 \begin{frame}{Sesgo en muchas repeticiones}
 Para $K=0,2,4$, $A$ vale $0,1/2,1$ y $B$ vale $1/6,1/2,5/6$. El segundo estimador acerca los extremos a $1/2$.\par\bigskip
 El sesgo es $E_p(\widehat p)-p$. Como $E(K)=np$,

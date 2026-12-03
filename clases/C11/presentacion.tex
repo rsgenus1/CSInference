@@ -29,6 +29,24 @@ Para $H_{0,\mu}$, $t=(41-38)/\sqrt{64/16+36/25}=1{,}286$. Los grados de libertad
 El valor p bilateral de Welch es aproximadamente $0{,}210$. Al nivel de 5\,\% no se rechaza la igualdad. El intervalo correspondiente para $\mu_A-\mu_B$ fue $[-1{,}80,7{,}80]$ ms e incluye cero.\par\bigskip
 \textbf{En parejas.} Para considerar equivalentes ambas versiones, ingeniería exige una diferencia absoluta menor que 1 ms. ¿Qué parte del intervalo queda fuera de esa franja? ¿Basta el resultado anterior para declarar equivalencia?
 \end{frame}
+\begin{frame}{¿Qué efectos caben dentro del margen técnico?}
+El intervalo de Welch para el ahorro medio $A-B$ es de $-1{,}80$ a $7{,}80$ ms. Ingeniería acepta diferencias de hasta 1 ms en cada dirección.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=1cm,rotulo]
+\fill[AzulDato!12] (-1,0) rectangle (1,1.75);
+\draw[guia] (-1,0)--(-1,1.75); \draw[guia] (1,0)--(1,1.75);
+\draw[eje,->] (-3.3,0)--(9.25,0);
+\foreach \x in {-2,0,2,4,6,8}{\node[below] at (\x,0) {$\x$};}
+\draw[AzulDato,very thick,|-|] (-1.8,.9)--(7.8,.9);
+\fill[Acento] (3,.9) circle (3pt);
+\node[above] at (3,1.03) {3 ms};
+\node[above] at (0,1.78) {Margen $[-1,1]$};
+\node at (3,-.78) {Diferencia media $A-B$ (ms)};
+\end{tikzpicture}
+\end{center}
+El intervalo contiene cero y también ahorros mayores de 1 ms. Señalen qué tramo impediría afirmar que ambas versiones cumplen el criterio de equivalencia.
+\end{frame}
+
 \begin{frame}{Emparejar cambia el error estándar}
 El intervalo se extiende fuera de $[-1,1]$ ms. El contraste anterior no establece equivalencia.\par\bigskip
 En otro estudio ambas versiones procesan cada archivo. Para cinco archivos independientes se obtuvieron diferencias $A-B$ de $2,4,4,6,4$ ms. Bajo normalidad de las diferencias, el contraste pareado trata cada diferencia como una observación.

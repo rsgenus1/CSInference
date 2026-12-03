@@ -21,6 +21,54 @@ Antes de observar los datos, un intervalo $[L(X),U(X)]$ es aleatorio. Para un pr
 En repeticiones independientes, cerca del 95\,\% de los intervalos contendría el parámetro fijo. Algunos métodos tienen cobertura aproximada.\par\bigskip
 \textbf{Aplicación.} Si repetimos el ensayo 100 veces, ¿estamos obligados a cubrir $\theta$ exactamente 95 veces? ¿Qué se mantuvo fijo?
 \end{frame}
+% Simulación reproducible: numpy.random.default_rng(1).normal(20, 3, (10, 9)).
+% Intervalo por fila: media +/- t(0.975; 8) * desviación muestral / 3.
+% Coordenadas horizontales expresadas en ms respecto de la media real de 20 ms.
+\begin{frame}{Diez muestras, diez intervalos para la misma media}
+Simulación de diez muestras normales independientes de tamaño nueve. En todas, la media real es 20 ms y la desviación estándar es 3 ms.\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=.28cm,rotulo]
+\draw[guia] (0,.7)--(0,10.7);
+\node[above] at (0,10.7) {$\mu=20$ ms};
+\node[above] at (-5.3,10.7) {Muestra};
+\draw[AzulDato,thick,|-|] (-0.970,10)--(2.273,10);
+\fill[AzulDato] (0.652,10) circle (1.6pt);
+\node[left] at (-5.0,10) {1};
+\draw[AzulDato,thick,|-|] (-1.096,9)--(0.986,9);
+\fill[AzulDato] (-0.055,9) circle (1.6pt);
+\node[left] at (-5.0,9) {2};
+\draw[AzulDato,thick,|-|] (-4.177,8)--(1.657,8);
+\fill[AzulDato] (-1.260,8) circle (1.6pt);
+\node[left] at (-5.0,8) {3};
+\draw[AzulDato,thick,|-|] (-1.170,7)--(3.829,7);
+\fill[AzulDato] (1.330,7) circle (1.6pt);
+\node[left] at (-5.0,7) {4};
+\draw[Acento,thick,dashed,|-|] (-3.100,6)--(-0.174,6);
+\fill[Acento] (-1.637,6) circle (1.6pt);
+\node[left] at (-5.0,6) {5};
+\draw[AzulDato,thick,|-|] (-1.106,5)--(1.668,5);
+\fill[AzulDato] (0.281,5) circle (1.6pt);
+\node[left] at (-5.0,5) {6};
+\draw[AzulDato,thick,|-|] (-2.365,4)--(1.354,4);
+\fill[AzulDato] (-0.505,4) circle (1.6pt);
+\node[left] at (-5.0,4) {7};
+\draw[AzulDato,thick,|-|] (-2.346,3)--(1.782,3);
+\fill[AzulDato] (-0.282,3) circle (1.6pt);
+\node[left] at (-5.0,3) {8};
+\draw[AzulDato,thick,|-|] (-2.029,2)--(1.685,2);
+\fill[AzulDato] (-0.172,2) circle (1.6pt);
+\node[left] at (-5.0,2) {9};
+\draw[AzulDato,thick,|-|] (-2.283,1)--(1.753,1);
+\fill[AzulDato] (-0.265,1) circle (1.6pt);
+\node[left] at (-5.0,1) {10};
+\draw[eje,->] (-4.5,0)--(4.65,0);
+\foreach \x/\v in {-4/16,-2/18,0/20,2/22,4/24}
+  \node[below] at (\x,0) {$\v$};
+\end{tikzpicture}
+\end{center}
+Cada punto es una media muestral y cada barra es su intervalo t del 95\,\%. ¿Qué intervalo deja fuera la media real de 20 ms? El 95\,\% describe el procedimiento a largo plazo.
+\end{frame}
+
 \begin{frame}{Un intervalo t para el tiempo medio}
 El número de coberturas también varía. Si las lecturas son independientes y normales con la misma media $\mu$ y varianza desconocida, el pivote de C03 da
 \[
