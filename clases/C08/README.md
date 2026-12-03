@@ -2,7 +2,7 @@
 
 Elegir un intervalo pareado o independiente y comunicar diferencias de medias y de proporciones con orientación explícita.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

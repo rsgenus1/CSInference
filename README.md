@@ -8,6 +8,8 @@ Este repositorio reúne los materiales de un curso semestral. El semestre incluy
 
 ## Material por clase
 
+Las [notas docentes de C01 a C12](curso/notas-docentes/Notas-docentes.pdf) reúnen una página por clase con el resultado central, preguntas para la discusión y tres ejercicios resueltos. Cada ficha de clase enlaza su nota editable.
+
 La [clase de muestra](clases/_plantilla/README.md) usa tiempos de respuesta de un servicio para ilustrar cómo se relacionan los cuatro materiales. Sirve como plantilla de edición y queda fuera de la numeración del semestre.
 
 | Material | Uso | Muestra |

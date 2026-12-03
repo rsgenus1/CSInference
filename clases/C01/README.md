@@ -4,7 +4,7 @@
 
 **Objetivo.** Al cierre, cada estudiante podrá diseñar una muestra aleatoria simple y redactar una conclusión que distinga la proporción observada en los cuatro respaldos de la proporción estimada para los doce.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Diapositivas | Trabajo en clase |
 | ---: | --- | --- |

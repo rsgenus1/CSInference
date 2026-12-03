@@ -2,7 +2,7 @@
 
 Al concluir, cada estudiante podrá calcular el error estándar de una media bajo independencia y decidir si una aproximación normal es razonable en un benchmark.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

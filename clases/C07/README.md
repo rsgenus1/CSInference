@@ -2,7 +2,7 @@
 
 Construir e interpretar intervalos para una media, una varianza normal y una proporción binomial.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

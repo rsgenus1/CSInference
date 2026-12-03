@@ -2,7 +2,7 @@
 
 Seleccionar y justificar una prueba de dos medias o de dos varianzas y distinguir diferencia, incertidumbre y equivalencia.
 
-[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Lectura](../../curso/fuentes.md)
+[Presentación PDF](presentacion.pdf) · [Fuente Beamer](presentacion.tex) · [Nota docente y ejercicios resueltos](nota-docente.md) · [Lectura](../../curso/fuentes.md)
 
 | Minutos | Trabajo en clase |
 | ---: | --- |

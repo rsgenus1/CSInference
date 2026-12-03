@@ -1,0 +1,269 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{tinta}{HTML}{202D37}
+\definecolor{rojo}{HTML}{A8232B}
+\definecolor{gris}{HTML}{4C5A61}
+\hypersetup{hidelinks,pdftitle={Inferencia estadística · Notas para preparar las clases},pdfauthor={Dr. José Alejandro Aburto}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize Universidad Autónoma de Chile \enspace · \enspace Dr. José Alejandro Aburto}
+\fancyfoot[R]{\sffamily\footnotesize Inferencia estadística \enspace · \enspace \thepage/12}
+\setlength{\parindent}{0pt}\raggedright\color{tinta}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\cab}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{rojo}#1}\par\smallskip}
+\begin{document}
+\pdfbookmark[1]{C01 · De la muestra a la población}{C01}
+{\sffamily\small\bfseries\color{rojo}C01 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont De la muestra a la población}\par\medskip
+El hilo de la clase es la auditoría del lunes. Tres restauraciones íntegras entre cuatro pruebas son un hecho observado. Para usar esa fracción como estimación de los doce respaldos, importa cómo llegaron esos cuatro a la muestra. Pida que cada estudiante termine el informe nombrando ambos conjuntos.
+\[P=\frac{\text{íntegros entre los doce}}{12},\qquad \widehat P=\frac{\text{íntegros en la muestra}}{4}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué sortear si ya hay cuatro archivos a mano?} El sorteo sobre un inventario completo da a cada respaldo la misma oportunidad de selección. Los archivos más fáciles de recuperar podrían pertenecer al mismo servidor o tener la misma antigüedad.\par\smallskip
+\textbf{¿Basta con aumentar la muestra cuando faltan identificadores?} Quien falta del inventario tiene probabilidad cero de salir. Auditar más entradas del mismo inventario mejora el conocimiento de los inscritos y deja abierta la pregunta sobre los omitidos.\par\smallskip
+\textbf{¿Qué significa multiplicar $3/4$ por doce?} Da una estimación de nueve respaldos íntegros. Pida dos configuraciones de los ocho desconocidos compatibles con las pruebas. Así se ve por qué el total exacto sigue abierto.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. El marco incompleto} \enspace {\footnotesize\color{gris}§ 1.2, pp. 7–8}\par
+Se guardaron 18 versiones de una base de datos. La lista de un servidor secundario omite las seis más recientes. Si se sortean cuatro de la lista, ¿quién puede salir y cómo se corrige el diseño?\par
+\textbf{Solución.} Cada una de las 12 inscritas tiene probabilidad $4/12$ bajo sorteo simple; las demás, cero. Reconciliar el inventario con los 18 identificadores, eliminar duplicados y sortear cuatro distintos da a cada versión probabilidad $4/18$.\par\medskip
+{\sffamily\bfseries 2. Lo que certifican cinco pruebas} \enspace {\footnotesize\color{gris}§§ 1.1 y 8.1, pp. 1–7 y 225–227}\par
+De 20 imágenes de disco se sortean cinco y pasan cuatro. Estime la proporción y dé los extremos posibles del total de imágenes íntegras.\par
+\textbf{Solución.} $\widehat P=4/5=0{,}80$. Si fallan las 15 restantes, hay cuatro íntegras; si pasan todas, hay 19. El total estimado es 16. Los límites 4 y 19 se deducen de lo observado, sin asignarles una probabilidad de cobertura.\par\medskip
+{\sffamily\bfseries 3. Dos auditorías válidas} \enspace {\footnotesize\color{gris}§§ 1.2 y 8.1, pp. 7–8 y 225–227}\par
+En seis respaldos, una auditoría sorteó los ID 1, 2 y 3 y obtuvo tres éxitos. Otra sorteó 3, 4 y 5 y obtuvo uno. Construya un registro fijo compatible con ambas.\par
+\textbf{Solución.} Una posibilidad es que pasen 1, 2 y 3 y fallen 4, 5 y 6. Las estimaciones son $1$ y $1/3$ con la misma proporción poblacional $3/6$. El ID 3 debe pasar en ambas auditorías. La variación procede de qué unidades se sortearon.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C02 · La distribución de una media}{C02}
+{\sffamily\small\bfseries\color{rojo}C02 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont La distribución de una media}\par\medskip
+Repita mentalmente el benchmark de C02. Una ejecución produce un tiempo; un lote de $n$ ejecuciones produce una media. La distribución muestral describe los valores posibles de esa media antes de medir. Bajo independencia, promediar conserva el centro y reduce la dispersión.
+\[E(\bar X)=\mu,\qquad \operatorname{EE}(\bar X)=\sigma/\sqrt n.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Puede una media tomar un valor imposible para una ejecución?} Sí. Si los únicos tiempos posibles son 2 y 6 s, el par $(2,6)$ produce una media de 4 s. Pida especificar la variable antes de calcular cualquier probabilidad.\par\smallskip
+\textbf{¿Cómo entra la independencia en la fórmula?} Permite sumar las varianzas al calcular la varianza de la suma. Copiar un mismo tiempo en diez filas deja la media idéntica al dato original.\par\smallskip
+\textbf{¿Cuándo podemos usar la normal?} Con observaciones normales independientes, la media es normal para todo $n$. Con datos independientes e idénticamente distribuidos de varianza finita y positiva, el TLC da una aproximación asintótica. Eventos muy raros pueden exigir lotes grandes.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Enumerar las medias} \enspace {\footnotesize\color{gris}§ 8.3, pp. 232–233}\par
+Cada consulta independiente dura 1 o 5 ms con probabilidades iguales. Construya la distribución de la media de dos consultas y calcule $P(\bar X>3)$.\par
+\textbf{Solución.} Los cuatro pares ordenados son equiprobables. Sus medias son $1,3,3,5$ ms; las probabilidades respectivas de los tres valores distintos son $1/4,1/2,1/4$. Solo el par $(5,5)$ supera 3 ms, de modo que la probabilidad pedida es $1/4$.\par\medskip
+{\sffamily\bfseries 2. Un umbral para dos variables} \enspace {\footnotesize\color{gris}§ 8.4, ejemplo 8.4, p. 234}\par
+Los tiempos independientes son normales con media 40 ms y desviación 6 ms. Compare la probabilidad de superar 43 ms en una ejecución y en la media de nueve.\par
+\textbf{Solución.} Para una ejecución, $z=(43-40)/6=0{,}5$ y la cola vale $0{,}3085$. Para la media, el error estándar es $6/3=2$ ms, $z=1{,}5$ y la cola vale $0{,}0668$.\par\medskip
+{\sffamily\bfseries 3. Una demora rara} \enspace {\footnotesize\color{gris}§ 8.4, pp. 233–235 y 241}\par
+El 2 \% de las peticiones tarda 101 ms y las demás tardan 1 ms. En diez peticiones independientes, ¿cuál es la probabilidad exacta de que la media valga 1 ms? ¿Qué sugiere para una aproximación continua?\par
+\textbf{Solución.} Solo ocurre si todas son rápidas: $0{,}98^{10}=0{,}8171$. Más del 81 \% de la masa se concentra en un solo valor. Para este evento puntual conviene calcular la probabilidad con el modelo discreto.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C03 · Dos pivotes para muestras normales pequeñas}{C03}
+{\sffamily\small\bfseries\color{rojo}C03 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Dos pivotes para muestras normales pequeñas}\par\medskip
+La pregunta decide qué se estandariza. En una muestra independiente de una misma población normal, la suma de cuadrados residuales informa sobre la dispersión. Al dividir el error de la media por una escala estimada aparece una t de Student. Mantenga visibles las unidades de $S$ y $S^2$.
+\[U=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Dónde se pierde un grado de libertad?} Al sustraer la media muestral los residuos suman cero. Elegidos $n-1$ residuos, el último queda determinado.\par\smallskip
+\textbf{¿Por qué aparece t si los datos son normales?} El denominador $S$ también varía. Bajo normalidad, la media y la varianza muestral son independientes. La normal estandarizada dividida por la raíz de una ji-cuadrado independiente por grado de libertad da la t.\par\smallskip
+\textbf{¿Qué significa el percentil 95 de una ji-cuadrado?} Bajo el modelo, el 95 \% del área queda a la izquierda. Marque primero la cola pedida. Los cuantiles de estas notas se indexan por área izquierda; Walpole también usa notación de cola derecha.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Residuos y unidades} \enspace {\footnotesize\color{gris}§§ 8.2 y 8.5, pp. 227–229 y 243–244}\par
+Cuatro errores de reloj valen 2, 4, 4 y 6 microsegundos. Calcule la media, los residuos y la varianza muestral.\par
+\textbf{Solución.} La media es 4; los residuos son $-2,0,0,2$. La suma de cuadrados es 8, luego $s^2=8/3$ microsegundos cuadrados. Dividir por cuatro correspondería a otro estadístico.\par\medskip
+{\sffamily\bfseries 2. ¿Es inusual la dispersión?} \enspace {\footnotesize\color{gris}§ 8.5, pp. 243–245}\par
+En seis reinicios normales independientes se obtiene $s^2=6$ ms\textsuperscript{2}. Si la varianza del modelo es 2 ms\textsuperscript{2}, compare el pivote con el percentil 95 de $\chi^2_5$, igual a 11,070.\par
+\textbf{Solución.} $u=5(6)/2=15$. Supera 11,070: una dispersión al menos tan grande cae en una cola superior de probabilidad menor al 5 \% bajo ese modelo.\par\medskip
+{\sffamily\bfseries 3. Una calibración propuesta} \enspace {\footnotesize\color{gris}§ 8.6, pp. 246–250}\par
+En seis lecturas normales independientes, $\bar x=52$, $s=\sqrt6$ y se propone $\mu=50$ en las mismas unidades. ¿Queda el estadístico dentro del 95 \% central? Use $t_{0,975;5}=2{,}571$.\par
+\textbf{Solución.} El error estándar estimado es $\sqrt6/\sqrt6=1$, por lo que $t=2$. Como $-2{,}571<2<2{,}571$, la calibración es compatible con este criterio. La comparación se hace en la escala del estadístico.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C04 · La orientación de un cociente de varianzas}{C04}
+{\sffamily\small\bfseries\color{rojo}C04 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont La orientación de un cociente de varianzas}\par\medskip
+Para comparar la estabilidad de dos implementaciones hay que fijar primero qué grupo va en el numerador. Con dos muestras normales independientes, el cociente de varianzas muestrales, dividido por el cociente poblacional, tiene distribución F. Cada grupo aporta su propio número de grados de libertad.
+\[\frac{S_A^2/S_B^2}{\sigma_A^2/\sigma_B^2}\sim F_{n_A-1,n_B-1}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Qué significa que la desviación de A duplique la de B?} En esa muestra, la varianza de A cuadruplica la de B. Haga escribir primero las unidades; al dividir dos varianzas medidas en la misma escala, las unidades se cancelan.\par\smallskip
+\textbf{¿Qué cambia al poner B arriba?} Se invierte la razón, se intercambian los grados de libertad y la cola superior pasa a inferior. El mismo suceso físico debe producir la misma decisión.\par\smallskip
+\textbf{¿Cuándo sería improcedente usar esta F exacta?} Si ambos programas corren sobre los mismos archivos, los dos conjuntos pueden estar correlacionados. Valores atípicos o fuerte asimetría también comprometen la referencia normal que da origen a F.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Formar el pivote} \enspace {\footnotesize\color{gris}§ 8.7, pp. 251–253}\par
+Dos grupos normales independientes dan $n_A=8$, $n_B=12$, $s_A=4$ y $s_B=2$ ms. Calcule el pivote si el cociente poblacional propuesto es 2.\par
+\textbf{Solución.} El cociente muestral es $16/4=4$. El pivote vale $4/2=2$ y se compara con $F_{7,11}$. Si se propusiera igualdad, el pivote observado sería 4.\par\medskip
+{\sffamily\bfseries 2. Leer el mismo corte al revés} \enspace {\footnotesize\color{gris}§ 8.7, p. 252}\par
+Bajo igualdad, se activa una alerta si $S_A^2/S_B^2>3{,}0123$, percentil 95 de $F_{7,11}$. Escriba la regla equivalente usando B/A y aplíquela al cociente A/B de 4.\par
+\textbf{Solución.} La regla equivalente es $S_B^2/S_A^2<1/3{,}0123=0{,}3320$, cola inferior de $F_{11,7}$. El valor observado es $1/4=0{,}25$. Ambas reglas activan la alerta.\par\medskip
+{\sffamily\bfseries 3. ¿Qué razones siguen siendo compatibles?} \enspace {\footnotesize\color{gris}§ 9.13, ejemplo 9.19, p. 306}\par
+Con los mismos datos, los cuantiles izquierdos 0,025 y 0,975 de $F_{7,11}$ son 0,21234 y 3,75864. Obtenga un intervalo bilateral del 95 \% para $\sigma_A^2/\sigma_B^2$.\par
+\textbf{Solución.} Al despejar la razón poblacional se invierten los cuantiles: $[4/3{,}75864,\;4/0{,}21234]=[1{,}06;\,18{,}84]$. El intervalo admite aumentos muy distintos de variabilidad, aunque su límite inferior excede uno.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C05 · Elegir entre dos estimadores}{C05}
+{\sffamily\small\bfseries\color{rojo}C05 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Elegir entre dos estimadores}\par\medskip
+Para estimar la tasa de aciertos de una caché hay dos preguntas: ¿dónde se centra la regla al repetir el muestreo y cuánto varía? El error cuadrático medio (ECM) combina ambas. La comparación depende del valor real del parámetro y del costo que asignamos a equivocarnos.
+\[\operatorname{ECM}_p(T)=E_p[(T-p)^2]=\operatorname{Var}_p(T)+[E_p(T)-p]^2.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué calcular una esperanza si ya tenemos una cifra?} Una estimación describe el registro disponible. La esperanza resume lo que produciría la misma regla en muchos registros nuevos bajo un mismo valor de $p$.\par\smallskip
+\textbf{¿Conviene siempre la regla menos variable?} Una regla que devuelve siempre $1/2$ tiene varianza cero. Cuando $p=0{,}1$, se equivoca en $0{,}4$ en todas las repeticiones. Esto motiva incorporar el sesgo al cuadrado.\par\smallskip
+\textbf{¿Qué distingue insesgadez de consistencia?} La insesgadez se refiere a la esperanza a tamaño fijo. La consistencia pregunta si, al crecer la muestra, la probabilidad de cometer un error mayor que cualquier tolerancia dada tiende a cero.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Un dato frente a todo el registro} \enspace {\footnotesize\color{gris}§ 9.3, pp. 266–268}\par
+Para $n$ aciertos o fallos independientes Bernoulli de parámetro $p$, compare $T=X_1$ con $A=\bar X$. ¿Son insesgados? ¿Cuál es más preciso para $n>1$ y $0<p<1$?\par
+\textbf{Solución.} Ambos tienen esperanza $p$. Sus varianzas son $p(1-p)$ y $p(1-p)/n$, respectivamente. Al usar las $n$ consultas, $A$ reduce la varianza por un factor $n$ y conserva el centro.\par\medskip
+{\sffamily\bfseries 2. El precio de suavizar} \enspace {\footnotesize\color{gris}§ 9.3, pp. 266–268}\par
+En dos consultas sea $K$ el número de aciertos. Compare $A=K/2$ y $B=(K+1)/4$ bajo pérdida cuadrática para $p=1/2$ y para $p=0$.\par
+\textbf{Solución.} Para $p=1/2$ ambas reglas son insesgadas. Como $\operatorname{Var}(K)=1/2$, sus ECM son $(1/2)/4=1/8$ y $(1/2)/16=1/32$. Para $p=0$ siempre se tiene $K=0$; los ECM pasan a ser 0 y $(1/4)^2=1/16$. Cambia la regla preferible.\par\medskip
+{\sffamily\bfseries 3. Una regla que aprende con el tamaño} \enspace {\footnotesize\color{gris}§§ 8.4 y 9.3, pp. 233–235 y 266–268}\par
+Sea $B_n=(K+1)/(n+2)$, con $K\sim\mathrm{Bin}(n,p)$. Demuestre consistencia usando la ley de los grandes números.\par
+\textbf{Solución.} Escriba $B_n=[n/(n+2)](K/n)+1/(n+2)$. El primer peso tiende a uno, $K/n$ converge en probabilidad a $p$ y el término final tiende a cero. Luego $B_n$ converge en probabilidad a $p$, aunque para $p\ne1/2$ tenga sesgo a tamaño finito.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C06 · Estimar una tasa con tiempos de exposición distintos}{C06}
+{\sffamily\small\bfseries\color{rojo}C06 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Estimar una tasa con tiempos de exposición distintos}\par\medskip
+El número de trabajos adquiere sentido junto al tiempo observado. En ventanas disjuntas de duraciones conocidas $t_i>0$ y tasa de Poisson constante $\lambda$, igualar llegadas totales observadas y esperadas conduce a la misma tasa que maximizar la verosimilitud. Pida expresar el resultado en trabajos por unidad de tiempo.
+\[X_i\sim\mathrm{Pois}(\lambda t_i),\qquad \widehat\lambda=\frac{\sum_i x_i}{\sum_i t_i}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué una ventana larga pesa más?} Bajo tasa constante se esperan $\lambda t_i$ llegadas en la ventana $i$. Al sumar conteos y tiempos, cada minuto efectivo aporta la misma exposición.\par\smallskip
+\textbf{¿Una ventana desconectada cuenta como cero llegadas?} Un cero observado exige que el monitor estuviera activo. Incluir desconexión en el denominador como tiempo vigilado reduce artificialmente la estimación. Si se desconecta por sobrecarga, la selección de periodos también importa.\par\smallskip
+\textbf{¿Basta con igualar una derivada a cero?} Hay que comprobar el dominio, el soporte de los datos y las fronteras. Con tiempo positivo y cero llegadas, la verosimilitud decrece desde $\lambda=0$.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Igualar momentos} \enspace {\footnotesize\color{gris}Método de momentos, pp. 314–315}\par
+En cuatro ventanas de 30 segundos se observaron 0, 2, 1 y 3 llegadas. Estime por momentos la tasa por minuto.\par
+\textbf{Solución.} La media observada es $6/4=1{,}5$ por ventana. Como $E(X)=\lambda/2$, igualar $\lambda/2=1{,}5$ da 3 trabajos/min. Conservar la unidad evita reportar 1,5 por minuto.\par\medskip
+{\sffamily\bfseries 2. Maximizar con exposición desigual} \enspace {\footnotesize\color{gris}§ 9.14, pp. 307–310}\par
+En dos ventanas independientes de 2 y 8 min se cuentan 6 y 8 trabajos. Derive la estimación de máxima verosimilitud y compárela con el promedio simple de tasas.\par
+\textbf{Solución.} La log-verosimilitud es $14\log\lambda-10\lambda+C$. La derivada se anula en $14/10=1{,}4$ y la segunda derivada es negativa. El promedio simple $(3+1)/2=2$ da a la ventana de dos minutos tanto peso como a la de ocho.\par\medskip
+{\sffamily\bfseries 3. Cuando los métodos discrepan} \enspace {\footnotesize\color{gris}§ 9.14 y repaso, pp. 307–312 y 314–315}\par
+Los retardos independientes de un simulador son uniformes en $[0,\theta]$, con $\theta>0$. Para 2, 4 y 6 ms, estime $\theta$ por momentos y por verosimilitud.\par
+\textbf{Solución.} Como $E(X)=\theta/2$ y $\bar x=4$, momentos da 8 ms. La densidad conjunta es cero para $\theta<6$ y proporcional a $\theta^{-3}$ para $\theta\ge6$. Decrece en el tramo admisible, así que máxima verosimilitud da 6 ms.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C07 · Qué cubre un intervalo de confianza}{C07}
+{\sffamily\small\bfseries\color{rojo}C07 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Qué cubre un intervalo de confianza}\par\medskip
+Antes de medir se elige una regla para calcular los extremos del intervalo. En repeticiones del diseño, el parámetro permanece fijo y cambian los extremos. La elección del procedimiento depende de qué se estima: una media, una probabilidad o una varianza. La cobertura puede ser exacta o aproximada según el modelo y el método.
+\[\Pr_\theta\{L(X)\leq\theta\leq U(X)\}=1-\alpha\quad\text{(procedimiento de cobertura exacta).}\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Qué significa 95 \% una vez observado el intervalo?} Es la frecuencia de cobertura a largo plazo del procedimiento bajo sus supuestos. Un intervalo concreto ya tiene extremos fijos; puede contener o dejar fuera el valor real.\par\smallskip
+\textbf{¿Por qué el intervalo de la media puede ser estrecho si las solicitudes varían mucho?} El error estándar de la media disminuye como $1/\sqrt n$ bajo independencia. Predecir una solicitud individual exige incorporar también la dispersión de nuevas observaciones.\par\smallskip
+\textbf{¿Qué revela cero fallos?} La estimación puntual es cero. Una muestra finita aún es compatible con tasas positivas. Un intervalo que se colapsa en $[0,0]$ por sustituir $\hat p=0$ en un error estándar normal resulta engañoso.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Tiempo medio de arranque} \enspace {\footnotesize\color{gris}§ 9.4, pp. 269–276}\par
+En 16 arranques normales independientes se obtiene $\bar x=32$ s y $s=4$ s. Construya el intervalo bilateral del 95 \% para $\mu$. Use $t_{0,975;15}=2{,}131$.\par
+\textbf{Solución.} El error estándar estimado es $4/\sqrt{16}=1$ s. Los extremos son $32\pm2{,}131=[29{,}87;\,34{,}13]$ s. El parámetro es el tiempo medio de arranque bajo estas condiciones.\par\medskip
+{\sffamily\bfseries 2. Dos fallos en cincuenta consultas} \enspace {\footnotesize\color{gris}§ 9.10, ejemplo 9.14, p. 297}\par
+Para 50 consultas Bernoulli independientes con dos fallos, obtenga el intervalo de Wilson del 95 \% con $z=1{,}96$.\par
+\textbf{Solución.} Con $\hat p=0{,}04$ y $d=1+z^2/50$, el centro es $(\hat p+z^2/100)/d=0{,}0728$. El semiancho es $(z/d)\sqrt{\hat p(1-\hat p)/50+z^2/(4\cdot50^2)}=0{,}0618$. El intervalo aproximado es $[0{,}0110;\,0{,}1346]$.\par\medskip
+{\sffamily\bfseries 3. Variabilidad del reloj} \enspace {\footnotesize\color{gris}§ 9.12, ejemplo 9.18, p. 304}\par
+Ocho mediciones normales independientes dan $s^2=16$ ms\textsuperscript{2}. Use los cuantiles izquierdos $1{,}690$ y $16{,}013$ de $\chi^2_7$ para un intervalo del 95 \% de $\sigma$ en ms.\par
+\textbf{Solución.} Primero se estima la varianza: $[7(16)/16{,}013,\;7(16)/1{,}690]=[6{,}99;\,66{,}27]$ ms\textsuperscript{2}. La raíz es creciente; al tomarla en ambos extremos resulta $[2{,}64;\,8{,}14]$ ms.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C08 · El diseño determina el intervalo de una diferencia}{C08}
+{\sffamily\small\bfseries\color{rojo}C08 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont El diseño determina el intervalo de una diferencia}\par\medskip
+Antes de hacer cuentas, fije la dirección del efecto y pregunte cuál es la unidad independiente. Dos tiempos en el mismo archivo forman un par. Con archivos distintos en cada grupo, la incertidumbre combina las dos varianzas. Informe el intervalo en ms o en puntos porcentuales, según el parámetro.
+\[\operatorname{EE}_{\rm par}=\frac{s_D}{\sqrt n},\qquad \operatorname{EE}_{\rm ind}=\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué la pareja tiene que ser real?} Un archivo difícil puede enlentecer las dos versiones. Restar sus tiempos conserva la comparación dentro de ese archivo. Emparejar filas por su posición en dos listas sin vínculo físico inventa una dependencia.\par\smallskip
+\textbf{¿Se puede recuperar el intervalo pareado a partir de dos desviaciones?} Falta la covarianza entre los tiempos pareados, pues $s_D^2=s_A^2+s_B^2-2s_{AB}$. Guarde identificadores y mediciones individuales.\par\smallskip
+\textbf{¿Cómo se invierte el sentido de una diferencia?} Si el intervalo para A menos B es $[L,U]$, el de B menos A es $[-U,-L]$. Traduzca el signo al contexto: menos tiempo o menos fallos puede ser una mejoría.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Un archivo, una diferencia} \enspace {\footnotesize\color{gris}§ 9.9, ejemplo 9.13, p. 293}\par
+En cinco archivos independientes, las diferencias A menos B son 1, 2, 3, 4 y 5 ms. Bajo normalidad de las diferencias, calcule el intervalo del 95 \% con $t_{0,975;4}=2{,}776$.\par
+\textbf{Solución.} $\bar d=3$ ms y $s_D^2=(4+1+0+1+4)/4=2{,}5$ ms\textsuperscript{2}. El margen es $2{,}776\sqrt{2{,}5/5}=1{,}963$ ms. La ventaja media estimada de B queda entre 1,04 y 4,96 ms.\par\medskip
+{\sffamily\bfseries 2. Compilaciones independientes} \enspace {\footnotesize\color{gris}§ 9.8, pp. 288–291}\par
+Para A, $n=16$, media 44 y $s=8$ ms. Para B, $n=25$, media 40 y $s=5$ ms. Con grupos independientes aproximadamente normales, use Welch y $t^*\approx2{,}071$ para estimar A menos B al 95 \%.\par
+\textbf{Solución.} La diferencia es 4 ms, el error estándar es $\sqrt{64/16+25/25}=\sqrt5$ ms y Welch da unos 22,56 grados de libertad. El intervalo $4\pm2{,}071\sqrt5=[-0{,}63;\,8{,}63]$ ms admite efectos en ambas direcciones.\par\medskip
+{\sffamily\bfseries 3. Dos tasas de rechazo} \enspace {\footnotesize\color{gris}§ 9.11, ejemplo 9.17, p. 301}\par
+A rechaza 30 de 200 solicitudes y B, 30 de 300. Los ensayos y los grupos son independientes. Estime $p_A-p_B$ con un intervalo normal aproximado del 95 \%.\par
+\textbf{Solución.} Las tasas son 0,15 y 0,10. El error estándar separado es $\sqrt{0{,}15(0{,}85)/200+0{,}10(0{,}90)/300}=0{,}0306$. El intervalo $0{,}05\pm1{,}96(0{,}0306)$ va de \ensuremath{-}1,0 a 11,0 puntos porcentuales. Ambos grupos tienen al menos 30 rechazos y 170 éxitos.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C09 · De una pregunta a una regla de rechazo}{C09}
+{\sffamily\small\bfseries\color{rojo}C09 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont De una pregunta a una regla de rechazo}\par\medskip
+Una alerta necesita una dirección y un riesgo de falsa alarma acordados antes de medir. Para detectar un aumento de fallos, use $H_0:p\le p_0$ frente a $H_1:p>p_0$. Con ensayos Bernoulli independientes, la cola superior es creciente en $p$; la frontera $p_0$ es el caso más desfavorable de la hipótesis nula.
+\[K\sim\mathrm{Bin}(n,p),\qquad \text{valor }p=\Pr_{p_0}(K\ge k_{\rm obs}).\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué entra el resultado observado en la suma?} La evidencia se calibra con resultados al menos tan extremos como el observado. En un modelo discreto, excluir el término observado puede alterar la decisión.\par\smallskip
+\textbf{¿Qué diferencia hay entre nivel y valor p?} El nivel es el máximo riesgo de falsa alarma que se admite al diseñar la regla. El valor p se calcula después de observar los datos. Cambiar el nivel no modifica el valor p del registro.\par\smallskip
+\textbf{¿Un valor p de 0,03 significa que hay 3 \% de probabilidad de que la nula sea cierta?} El cálculo supone la nula y evalúa qué tan extremo sería el dato bajo ese modelo. Una probabilidad posterior para la hipótesis requeriría especificar información adicional sobre el parámetro.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Calibrar una regla entera} \enspace {\footnotesize\color{gris}§ 10.2, pp. 321–327}\par
+Un sistema admite una tasa de fallos de hasta $0{,}10$. Se hacen 12 ensayos independientes. En la frontera, las colas desde 3 y 4 fallos valen 0,1109 y 0,0256. Halle el menor corte superior válido al nivel de 5 \%.\par
+\textbf{Solución.} Se rechaza desde cuatro fallos. Con tres se supera el nivel admitido. El tamaño efectivo es aproximadamente 0,0256 en la frontera y menor para $p<0{,}10$. El salto se debe a que $K$ es entero.\par\medskip
+{\sffamily\bfseries 2. Una observación más extrema} \enspace {\footnotesize\color{gris}§ 10.3, pp. 331–334}\par
+En ese ensayo aparecen cinco fallos. Calcule el valor p unilateral y decida al 1 \%. ¿Cómo se redacta el resultado si la regla había fijado ese nivel?\par
+\textbf{Solución.} Sumar $\sum_{j=5}^{12}\binom{12}{j}0{,}1^j0{,}9^{12-j}=0{,}00433$. Se activa la alerta al 1 \%. Bajo la tasa límite, observar al menos cinco fallos sucede en alrededor del 0,43 \% de las tandas.\par\medskip
+{\sffamily\bfseries 3. Cuatro oportunidades de alertar} \enspace {\footnotesize\color{gris}§ 10.2, pp. 323–327}\par
+En cuatro tandas independientes se usa el corte de cuatro fallos por tanda. Si $p=0{,}10$, ¿cuál es la probabilidad de al menos una falsa alerta en el conjunto?\par
+\textbf{Solución.} La probabilidad de ninguna es $(1-0{,}0256375)^4$. Por complemento, la de alguna es $0{,}0987$. Si se prometió un riesgo del 5 \% para la campaña entera, habría que recalibrar la regla conjunta.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C10 · Diseñar una prueba capaz de detectar un cambio}{C10}
+{\sffamily\small\bfseries\color{rojo}C10 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Diseñar una prueba capaz de detectar un cambio}\par\medskip
+Primero fije cuánto deterioro importa y cuánto cuesta una falsa alarma. Para tiempos normales independientes con $\sigma$ conocida, se elige una regla de cola superior en la frontera $\mu_0$. La potencia se calcula con el mismo umbral, pero bajo una media alternativa concreta $\mu_0+\delta$.
+\[c=\mu_0+z_{1-\alpha}\frac{\sigma}{\sqrt n},\qquad \pi(\mu_0+\delta)=\Phi\!\left(\frac{\delta\sqrt n}{\sigma}-z_{1-\alpha}\right).\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿De qué depende el error de tipo II?} Depende de la media alternativa. Es más probable pasar por alto un deterioro pequeño que uno grande. Pida siempre que se nombre la magnitud del cambio junto a la potencia.\par\smallskip
+\textbf{¿Por qué se mantiene el corte al calcular potencia?} La decisión se toma con una sola regla. La falsa alarma y la potencia son áreas a la derecha de ese mismo corte en dos distribuciones distintas de la media.\par\smallskip
+\textbf{¿Qué hacer cuando la desviación proviene del propio ensayo?} Para datos normales independientes, sustituirla por $S$ conduce a una t con $n-1$ grados de libertad en la frontera nula. Una desviación anticipada de un piloto sirve para planificar; la potencia exacta de la prueba t usa una t no central.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Un registro frente al límite} \enspace {\footnotesize\color{gris}§§ 10.3–10.4, pp. 331–339}\par
+Se contrasta $H_0:\mu\le50$ ms frente a $\mu>50$. Para 25 mediciones normales independientes, $\sigma=10$ ms y $\bar x=53{,}6$ ms. Decida al 5 \%.\par
+\textbf{Solución.} El error estándar es 2 ms, $z=(53{,}6-50)/2=1{,}8$ y la cola superior es $0{,}0359$. Se rechaza la nula. El aumento observado es de 3,6 ms sobre el límite.\par\medskip
+{\sffamily\bfseries 2. ¿Cuándo se escapará una degradación?} \enspace {\footnotesize\color{gris}§§ 10.2 y 10.6, pp. 323–327 y 349–351}\par
+En ese diseño, si la media real es 54 ms, ¿con qué probabilidad se activará la alarma? Use $z_{0,95}=1{,}645$.\par
+\textbf{Solución.} El corte es $50+1{,}645(2)=53{,}29$ ms. En la alternativa, la potencia es $1-\Phi((53{,}29-54)/2)=0{,}639$. La probabilidad de pasar por alto el deterioro de 4 ms es aproximadamente 0,361.\par\medskip
+{\sffamily\bfseries 3. Dar presupuesto al ensayo} \enspace {\footnotesize\color{gris}§ 10.6, ejemplo 10.7, p. 351}\par
+Mantenga $\sigma=10$ ms y nivel unilateral de 5 \%. Calcule el menor $n$ que da 90 \% de potencia ante un aumento de 4 ms. Use $z_{0,90}=1{,}282$.\par
+\textbf{Solución.} Se requiere $n\ge[(1{,}645+1{,}282)10/4]^2=53{,}55$ aproximadamente. Redondear hacia arriba da 54 ejecuciones independientes. Redondear hacia abajo incumpliría el objetivo.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C11 · Contrastar rapidez y estabilidad}{C11}
+{\sffamily\small\bfseries\color{rojo}C11 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Contrastar rapidez y estabilidad}\par\medskip
+La elección de prueba empieza preguntando qué cambió y cómo se midió. Welch compara medias de grupos independientes con varianzas posiblemente distintas. Una t sobre diferencias compara dos versiones probadas en las mismas entradas. Una F contrasta varianzas de grupos normales independientes. Declare la alternativa antes de elegir una cola.
+\[t_{\rm Welch}=\frac{\bar x_A-\bar x_B}{\sqrt{s_A^2/n_A+s_B^2/n_B}},\qquad t_{\rm par}=\frac{\bar d}{s_D/\sqrt n}\quad (H_0:\Delta=0).\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Debemos probar igualdad de varianzas antes de usar Welch?} Welch permite que las varianzas difieran. Una prueba F tiene un propósito propio cuando la estabilidad es la pregunta de ingeniería; su valor p no necesita decidir el procedimiento de medias.\par\smallskip
+\textbf{¿Qué distribución requiere normalidad en una t pareada pequeña?} La distribución de las diferencias entre las dos mediciones de cada par. Los pares deben ser independientes entre sí. Grafique y revise las diferencias por archivo.\par\smallskip
+\textbf{¿Un contraste sin rechazo establece equivalencia?} Puede haber efectos de importancia práctica aún compatibles con los datos. Para hablar de equivalencia se fija un margen técnico y se verifica si la incertidumbre cabe dentro de él mediante un procedimiento adecuado.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Dos servidores independientes} \enspace {\footnotesize\color{gris}§ 10.5, pp. 342–347}\par
+A tiene $n_A=9$, media 21 y $s_A=3$ ms. B tiene $n_B=16$, media 18 y $s_B=4$ ms. Grupos normales independientes. Contraste igualdad de medias bilateralmente al 5 \% con Welch, $\nu\approx20{,}87$.\par
+\textbf{Solución.} El error estándar es $\sqrt{9/9+16/16}=\sqrt2$. Así $t=3/\sqrt2=2{,}121$ y el valor p bilateral es 0,0460. Se rechaza igualdad; A tarda en promedio 3 ms más en la muestra.\par\medskip
+{\sffamily\bfseries 2. Los mismos archivos} \enspace {\footnotesize\color{gris}§ 10.5, pp. 346–349}\par
+Para cinco archivos, las diferencias A menos B son 1, 2, 3, 4 y 5 ms. Suponga diferencias normales independientes. Contraste media de diferencias cero al 5 \% bilateral.\par
+\textbf{Solución.} $\bar d=3$, $s_D^2=2{,}5$ y $t=3/\sqrt{2{,}5/5}=4{,}243$, con 4 grados de libertad. El valor p es 0,0132. Hay evidencia de un mayor tiempo medio con A. La unidad independiente es el archivo.\par\medskip
+{\sffamily\bfseries 3. Una pregunta sobre estabilidad} \enspace {\footnotesize\color{gris}§ 10.10, ejemplo 10.13, p. 368}\par
+En dos muestras normales independientes, $n_A=8$, $n_B=12$, $s_A=4$ y $s_B=2$ ms. Antes de medir se decidió detectar mayor varianza en A. Calcule la regla y decida al 5 \%.\par
+\textbf{Solución.} Para $H_0:\sigma_A^2\le\sigma_B^2$, el corte superior en la frontera es $F_{0,95;7,11}=3{,}012$. El estadístico $16/4=4$ lo supera, con cola 0,0203. El parámetro contrastado es la razón de varianzas; la rapidez media queda como pregunta aparte.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\clearpage
+\pdfbookmark[1]{C12 · Comparar tasas y comunicar el efecto}{C12}
+{\sffamily\small\bfseries\color{rojo}C12 \enspace / \enspace NOTAS PARA PREPARAR LA CLASE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{23}\selectfont Comparar tasas y comunicar el efecto}\par\medskip
+Una tasa frente a un límite se puede contrastar con la binomial exacta. Al comparar dos grupos independientes bajo $H_0:p_A=p_B$, el modelo postula una tasa común y permite estimarla combinando conteos. Antes de declarar que conviene un despliegue, informe también la magnitud compatible con los datos.
+\[\widetilde p=\frac{k_A+k_B}{n_A+n_B},\qquad Z=\frac{\widehat p_A-\widehat p_B}{\sqrt{\widetilde p(1-\widetilde p)(1/n_A+1/n_B)}}.\]
+\cab{Preguntas para conducir la clase}
+\textbf{¿Por qué elegir la binomial exacta al estudiar fallos raros?} En la frontera nula puede haber muy pocos fallos esperados. Una aproximación continua puede distorsionar la cola discreta precisamente donde se decide si activar la alerta.\par\smallskip
+\textbf{¿Por qué combinar tasas para la prueba y separarlas para el intervalo de C08?} La hipótesis nula de igualdad impone un mismo $p$. Para estimar libremente $p_A-p_B$ se permite una tasa por grupo y se calcula el error estándar con ambas estimaciones.\par\smallskip
+\textbf{¿Una caída de 12 \% a 8 \% es una reducción de 4 \%?} La caída absoluta es de cuatro puntos porcentuales. En relación con la tasa inicial, la reducción es $4/12$, es decir, 33,3 \%. Conviene preguntar primero qué denominador quiere el lector.\par\smallskip
+\cab{Tres ejercicios resueltos}
+{\sffamily\bfseries 1. Vigilar un límite contractual} \enspace {\footnotesize\color{gris}§ 10.8, pp. 361–362}\par
+En 60 solicitudes independientes hay cuatro fallos. Para $H_0:p\le0{,}02$ frente a $p>0{,}02$, calcule el valor p exacto y decida al 5 \%.\par
+\textbf{Solución.} En la frontera, $K\sim\mathrm{Bin}(60,0{,}02)$. Por complemento, $P(K\ge4)=1-\sum_{j=0}^{3}\binom{60}{j}0{,}02^j0{,}98^{60-j}=0{,}0322$. Se rechaza la nula. Solo se esperan 1,2 fallos en la frontera, lo que favorece la cuenta exacta.\par\medskip
+{\sffamily\bfseries 2. Dos configuraciones} \enspace {\footnotesize\color{gris}§ 10.9, ejemplo 10.11, pp. 364–365}\par
+En grupos independientes de 400 consultas, A registra 48 fallos y B, 32. Contraste bilateralmente $p_A=p_B$ al 5 \%.\par
+\textbf{Solución.} $\widetilde p=80/800=0{,}10$. El error estándar bajo igualdad es $\sqrt{0{,}1(0{,}9)(2/400)}=0{,}02121$. Con la orientación A menos B, $z=0{,}04/0{,}02121=1{,}886$ y el valor p es 0,0593. Falta evidencia al nivel fijado para declarar una diferencia.\par\medskip
+{\sffamily\bfseries 3. El informe para operaciones} \enspace {\footnotesize\color{gris}§§ 9.11 y 10.9, pp. 300–302 y 363–365}\par
+Con los mismos datos, estime la reducción absoluta al cambiar de A a B. Construya un intervalo normal del 95 \% y decida si respalda un ahorro mínimo de dos puntos porcentuales.\par
+\textbf{Solución.} La estimación es 4 puntos. Usando tasas separadas, el margen es $1{,}96\sqrt{[0{,}12(0{,}88)+0{,}08(0{,}92)]/400}=0{,}0415$. El intervalo va de \ensuremath{-}0,15 a 8,15 puntos. Admite una pequeña desventaja y reducciones menores que dos puntos; la magnitud mínima exigida queda sin establecer.\par\medskip
+\vfill{\footnotesize\color{gris}Walpole, Myers, Myers y Ye, \emph{Probabilidad y estadística para ingeniería y ciencias}, 9.ª ed., Pearson, 2012. Páginas impresas. Los enunciados y datos son originales del curso.}\par
+\end{document}
