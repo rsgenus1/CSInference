@@ -4,7 +4,7 @@
 
 **Dr. José Alejandro Aburto** · Universidad Autónoma de Chile
 
-Este repositorio reúne los materiales de un curso semestral. El semestre incluye **tres pruebas, tres controles y seis tareas de Python**. El [calendario provisional](curso/calendario.md) reserva una sesión para cada prueba y control, lo que deja 12 clases de dos horas cronológicas. Los temas y las lecturas se incorporarán cuando estén disponibles el programa y la bibliografía.
+Este repositorio reúne los materiales de un curso semestral. El semestre incluye **tres pruebas, tres controles y seis tareas de Python**. El [calendario provisional](curso/calendario.md) reserva una sesión para cada prueba y control, lo que deja 12 clases de dos horas cronológicas. El [plan de trabajo](tasks.md) distribuye los contenidos y registra las presentaciones disponibles.
 
 ## Material por clase
 
@@ -19,7 +19,7 @@ La [clase de muestra](clases/_plantilla/README.md) usa tiempos de respuesta de u
 
 ## Preparación del curso
 
-- [Bibliografía y lineamientos pendientes](curso/fuentes.md)
+- [Bibliografía y lineamientos](curso/fuentes.md)
 - [Pruebas y controles](evaluaciones/README.md)
 - [Seis tareas de Python](tareas/README.md)
 - [Cómo preparar una clase](AGENTS.md)

@@ -1,0 +1,152 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\usepackage{tikz}
+\title[C02 · Distribuciones muestrales]{¿Cuánto cambia el promedio al repetir un benchmark?}
+\begin{document}
+
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C02 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+  Distribución muestral, error estándar y teorema del límite central\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+
+\begin{frame}{Repaso · Dos equipos miden el mismo programa}
+En un simulador, cada ejecución demora 2 o 6 segundos, con igual probabilidad. Los sorteos son independientes. Dos equipos hacen dos ejecuciones cada uno.\par\bigskip
+\centering
+\begin{tabular}{lrr}
+\toprule & Primera (s) & Segunda (s) \\ \midrule
+Equipo A & 2 & 6 \\ Equipo B & 6 & 6 \\ \bottomrule
+\end{tabular}\par\bigskip\raggedright
+Calculen ambas medias. ¿Cuál es el tiempo esperado de una ejecución? ¿Obtendrían siempre ese tiempo al promediar dos ejecuciones?
+\end{frame}
+
+\begin{frame}{Todas las muestras posibles de tamaño dos}
+La media poblacional es $4$ s. Las medias observadas son $4$ y $6$ s. Enumeremos ahora lo que puede ocurrir \emph{antes} de medir.\par\medskip
+\centering
+\begin{tabular}{cccr}
+\toprule
+$X_1$ (s) & $X_2$ (s) & $\bar X$ (s) & Probabilidad del par\\\midrule
+2&2&2&$1/4$\\
+2&6&4&$1/4$\\
+6&2&4&$1/4$\\
+6&6&6&$1/4$\\\bottomrule
+\end{tabular}\par\bigskip\raggedright
+\textbf{En parejas.} Agrupen los pares que producen la misma media. ¿Qué probabilidad asignarían a $\bar X\geq 4$?
+\end{frame}
+
+\begin{frame}{La distribución muestral de la media}
+\begin{columns}[T]
+\column{.47\textwidth}
+\begin{tikzpicture}[x=.71cm,y=4.7cm]
+ \draw[->] (0,0)--(5.9,0) node[below right] {$\bar X$ (s)};
+ \draw[->] (0,0)--(0,.64) node[above right] {$\Pr(\bar X=x)$};
+ \foreach \x/\h/\v/\q in {1/.25/2/{1/4},2.8/.50/4/{1/2},4.6/.25/6/{1/4}}{
+   \draw[Acento,line width=3pt] (\x,0)--(\x,\h);
+   \node[above] at (\x,\h) {$\q$};
+   \node[below] at (\x,0) {$\v$};}
+\end{tikzpicture}
+\column{.49\textwidth}
+Cada altura suma las probabilidades de las muestras con esa media. Así se obtiene la \textbf{distribución muestral} de $\bar X$.
+\[
+ \Pr(\bar X\geq 4)=1/2+1/4=3/4.
+\]
+Una ejecución jamás demora 4 s. Una media de dos ejecuciones vale 4 s la mitad de las veces.
+\end{columns}
+\end{frame}
+
+\begin{frame}{¿Qué dispersión esperamos entre promedios?}
+Sean $X_1,\ldots,X_n$ independientes, con media común $\mu$ y varianza común $\sigma^2<\infty$.
+\[
+ E(\bar X)=\frac{1}{n}\sum_{i=1}^{n}E(X_i)=\mu,\qquad
+ \operatorname{Var}(\bar X)=\frac{1}{n^2}\sum_{i=1}^{n}\sigma^2
+ =\frac{\sigma^2}{n}.
+\]
+El \textbf{error estándar} de la media es su desviación estándar: $\sigma/\sqrt n$. Si $\sigma$ es desconocida, se suele estimar por $S/\sqrt n$.\par\medskip
+\textbf{Ejercicio.} En el simulador, $\sigma=2$ s. ¿Cuál es el error estándar para $n=4$? ¿Qué tamaño lo reduce a la mitad?
+\end{frame}
+
+\begin{frame}{Reducir el error estándar a la mitad}
+\centering
+\begin{tabular}{rrr}
+\toprule
+$n$ & $E(\bar X)$ & Error estándar\\\midrule
+1 & 4 s & 2 s\\
+4 & 4 s & 1 s\\
+16 & 4 s & 0,5 s\\\bottomrule
+\end{tabular}\par\bigskip\raggedright
+\textbf{Comprobación.} Para $n=2$, el gráfico anterior da
+$\operatorname{Var}(\bar X)=\tfrac14(2-4)^2+\tfrac14(6-4)^2=2$ s$^2$.\par\medskip
+\textbf{Discusión.} Si repetimos cuatro veces una medición copiada del mismo registro, ¿qué igualdades del cálculo de la varianza siguen justificadas?
+\end{frame}
+
+\begin{frame}{Estandarizar una ejecución y estandarizar una media}
+En un segundo banco de pruebas, supongamos tiempos independientes con distribución normal de media 100 ms y desviación estándar 12 ms.\par\medskip
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Una ejecución}
+\[ Z=\frac{X-100}{12}.\]
+Una medición de 106 ms queda a $0{,}5$ desviaciones sobre la media.
+\column{.47\textwidth}
+\textbf{Media de 16 ejecuciones}
+\[ Z=\frac{\bar X-100}{12/\sqrt{16}}.\]
+Un promedio de 106 ms queda a dos errores estándar sobre la media.
+\end{columns}
+\bigskip
+\textbf{Ejercicio.} Calculen ambas probabilidades de superar 106 ms usando $\Phi(0{,}5)=0{,}6915$ y $\Phi(2)=0{,}9772$. Aquí $\Phi$ es la función de distribución normal estándar.
+\end{frame}
+
+\begin{frame}{El mismo umbral produce dos probabilidades}
+\[
+ \Pr(X>106)=1-\Phi(0{,}5)\approx 0{,}3085,
+ \qquad
+ \Pr(\bar X>106)=1-\Phi(2)\approx 0{,}0228.
+\]
+En este modelo, alrededor de 31 de cada 100 ejecuciones individuales superarían el umbral. Entre lotes de 16 ejecuciones, solo unos 2 de cada 100 promedios lo superarían.\par\bigskip
+\textbf{Antes de configurar una alerta}, especifiquen si se activa por una observación o por la media de un lote.
+\end{frame}
+
+\begin{frame}{¿Y si una ejecución tiene una distribución asimétrica?}
+\textbf{Teorema del límite central.} Para variables independientes e idénticamente distribuidas, con media $\mu$ y varianza $0<\sigma^2<\infty$,
+\[
+  \frac{\sqrt n\,(\bar X-\mu)}{\sigma}
+        \ \xrightarrow{\ \mathcal D\ }\ N(0,1).
+\]
+La distribución de la media estandarizada se aproxima a la normal estándar al crecer $n$. La calidad de la aproximación depende de la distribución original y de la región de interés.\par\medskip
+\textbf{Ejemplo.} Si cada ejecución es normal e independiente con los mismos parámetros, la media ya es normal para todo $n$.
+\end{frame}
+
+\begin{frame}{Taller · Una petición lenta entre muchas rápidas}
+Una petición tarda 2 ms con probabilidad $0{,}99$ y 102 ms con probabilidad $0{,}01$. Las peticiones son independientes. Medimos lotes de $n=25$.\par\bigskip
+\begin{enumerate}
+\item Sea $K$ el número de peticiones lentas. Expresen $\bar X$ en función de $K$. Enumeren las tres medias más pequeñas posibles.
+\item Calculen $\Pr(\bar X=2)$ con $0{,}99^{25}$. Dibujen dónde se concentraría la distribución.
+\item Un compañero aproxima $\Pr(\bar X\leq 2)$ usando una normal con la misma media y varianza, sin corrección de continuidad. Comparen su resultado con la probabilidad exacta.
+\end{enumerate}
+\medskip
+Datos para el cálculo: $\mu=3$ ms, $\sigma=\sqrt{99}$ ms y $\Phi(-0{,}50)\approx0{,}309$.
+\end{frame}
+
+\begin{frame}{Un lote de 25 todavía puede parecerse poco a una normal}
+El número de peticiones lentas tiene distribución binomial con $n=25$ y $p=0{,}01$. Por tanto, $\bar X=2+4K$ ms y sus primeros valores son $2,6,10$ ms.
+\[
+ \Pr(\bar X\leq2)=\Pr(K=0)=0{,}99^{25}\approx0{,}778.
+\]
+La aproximación propuesta da
+$\Phi\big((2-3)/(\sqrt{99}/5)\big)\approx0{,}308$.\par\bigskip
+Alrededor del 78\,\% de los lotes cae exactamente en el mínimo. Para esta pregunta, el conteo binomial conserva una característica decisiva de los datos.
+\end{frame}
+
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª ed., Pearson, 2012.\par\bigskip
+\S\S\,8.2--8.4. Identifiquen el paso que requiere independencia al calcular la varianza de la media.\par\bigskip
+Los tiempos y los modelos de los bancos de prueba son ejemplos ficticios elaborados para el curso.
+\end{frame}
+
+\begin{frame}{Cierre · ¿Qué debemos registrar junto a un promedio?}
+Reporten el número de ejecuciones, cómo se generaron y la dispersión esperada entre promedios bajo ese diseño.\par\bigskip
+\textbf{Salida individual.} Un equipo publica «100 ms, error estándar 3 ms» para 16 ejecuciones del mismo proceso. Todas compartieron una única condición de carga aleatoria. ¿Qué parte del cálculo revisarían primero?\par\bigskip
+\textbf{Puesta en común.} Una carga compartida puede inducir dependencia. Entonces la varianza de la media también contiene covarianzas. Medir lotes bajo cargas sorteadas independientemente permitiría estudiar la variación entre lotes.
+\end{frame}
+\end{document}

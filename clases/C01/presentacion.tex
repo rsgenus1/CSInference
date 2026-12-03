@@ -1,0 +1,153 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C01 · Diseño de muestreo]{¿Qué proporción de los respaldos se puede restaurar?}
+\begin{document}
+
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C01 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+  Diseño de muestreo para una auditoría de respaldos\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+
+\begin{frame}{Repaso · ¿Qué cuenta como un éxito?}
+Un sistema conserva un respaldo por cliente. Restauramos tres respaldos en un entorno de prueba.\par\bigskip
+\centering
+\begin{tabular}{lcc}
+\toprule
+Respaldo & Se abre el archivo & Coincide la suma de comprobación \\
+\midrule
+A & Sí & Sí \\ B & Sí & No \\ C & No & No \\
+\bottomrule
+\end{tabular}\par\bigskip\raggedright
+Definan «restauración íntegra» usando ambas columnas. ¿Qué proporción observaron? ¿Qué pregunta queda abierta si existen 12 respaldos?
+\end{frame}
+
+\begin{frame}{Delimitar la población antes de elegir la muestra}
+Con el criterio de apertura e integridad, solo A pasa la prueba: $1/3$.\par\bigskip
+\begin{description}
+\item[Población objetivo] Los 12 respaldos del cierre del lunes.
+\item[Unidad] Un respaldo identificado por cliente y fecha de cierre.
+\item[Marco muestral] El inventario de identificadores desde el que sorteamos.
+\item[Muestra] Los respaldos seleccionados para restauración.
+\end{description}
+\medskip
+Si el inventario se genera solo después de una escritura exitosa, ¿a qué respaldos alcanza nuestra conclusión?
+\end{frame}
+
+\begin{frame}{Dos proporciones para dos conjuntos}
+Para el respaldo $i$, sea $y_i=1$ si la restauración es íntegra y $0$ en otro caso. Hay $N$ respaldos en la población y $n$ en la muestra $s$.\par\bigskip
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Parámetro del lunes}
+\[P=\frac{1}{N}\sum_{i=1}^{N}y_i.\]
+Una vez cerrado el día, su valor está fijado.
+\column{.47\textwidth}
+\textbf{Estadístico de la muestra}
+\[\widehat P=\frac{1}{n}\sum_{i\in s}y_i.\]
+Su valor puede cambiar con el sorteo.
+\end{columns}
+\bigskip
+\textbf{En parejas.} Pasaron 3 de los 4 respaldos auditados. Entre los 12, ¿cuántos éxitos son compatibles con ese resultado?
+\end{frame}
+
+\begin{frame}{¿Qué sabemos con certeza tras cuatro pruebas?}
+Tres éxitos y un fallo ya están constatados. Quedan ocho resultados desconocidos.
+\[
+   3\leq \text{total de éxitos}\leq 11,\qquad
+   \frac{3}{12}\leq P\leq\frac{11}{12}.
+\]
+\textbf{Cálculo observado.} $\widehat P=3/4$.\par\medskip
+\textbf{Interpretación.} Los extremos corresponden a que fallen o pasen los ocho restantes. Son límites lógicos. Para cuantificar la incertidumbre del sorteo necesitamos conocer el diseño.
+\end{frame}
+
+\begin{frame}{¿Qué significa sortear cuatro de doce?}
+En un muestreo aleatorio simple sin reemplazo de tamaño cuatro, cada subconjunto de cuatro identificadores tiene la misma probabilidad.
+\[
+  \binom{12}{4}=495,\qquad
+  \Pr(s=\{2,5,7,9\})=\frac{1}{495}.
+\]
+\textbf{Ejercicio.} Una moneda decide entre auditar los cuatro primeros o los cuatro últimos del inventario. ¿Cuántos grupos pueden salir? ¿Qué probabilidad tiene el respaldo 6 de ser elegido?
+\end{frame}
+
+\begin{frame}[fragile]{Un sorteo reproducible en Python}
+Con la moneda solo pueden salir dos grupos. El respaldo 6 queda excluido. En el sorteo uniforme, su probabilidad de inclusión es $4/12$.\par\medskip
+\begin{verbatim}
+from random import Random
+ids = list(range(1, 13))
+muestra = sorted(Random(27).sample(ids, k=4))
+print(muestra)                  # [5, 8, 10, 11]
+\end{verbatim}
+\medskip
+\textbf{En parejas.} ¿Qué información conservarían para que otra persona reconstruya la selección si mañana cambia el inventario?
+\end{frame}
+
+\begin{frame}{Qué conservar de la auditoría}
+\begin{enumerate}
+\item Congelar la lista de identificadores únicos, en el orden usado, y el criterio de inclusión.
+\item Registrar el código, la semilla, la versión de Python y los cuatro identificadores seleccionados.
+\item Guardar el resultado de cada prueba, incluidos los fallos y los casos sin resultado.
+\end{enumerate}\bigskip
+Un respaldo seleccionado que no abre es un fallo según nuestro criterio. Si la prueba se interrumpe por un corte eléctrico, el resultado sigue pendiente. ¿Cómo afectaría reemplazarlo por el siguiente que sí abre?
+\end{frame}
+
+\begin{frame}{¿Qué pasa si los dos centros tienen distinto tamaño?}
+El centro Norte almacena 9 respaldos y el Sur, 3. Para observar ambos centros se sortean 2 de cada uno, sin reemplazo, dentro de cada centro.\par\bigskip
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Centro & Población & Auditados & Íntegros \\
+\midrule
+Norte & 9 & 2 & 2\\
+Sur & 3 & 2 & 1\\
+\bottomrule
+\end{tabular}\par\bigskip\raggedright
+\textbf{Ejercicio.} Estimen por separado las dos proporciones. ¿Qué peso tiene cada centro entre los 12 respaldos? Combinen las estimaciones usando esos pesos.
+\end{frame}
+
+\begin{frame}{Combinar los centros según su tamaño}
+La población se divide en dos estratos. Sorteamos dentro de cada uno y estimamos la proporción global ponderando por el número de respaldos.
+\[
+ \widehat P_{\mathrm{estr}}=
+ \frac{9}{12}\frac{2}{2}+\frac{3}{12}\frac{1}{2}
+ =\frac{7}{8}=87{,}5\,\%.
+\]
+El recuento conjunto $3/4$ asigna la mitad del peso al Sur, aunque allí solo se guarda la cuarta parte de los respaldos.\par\medskip
+\textbf{Discusión.} Si se pierde todo el inventario del Sur, ¿bastaría con sortear más respaldos del Norte? Expliquen qué proporción seguiría sin observarse.
+\end{frame}
+
+\begin{frame}{Taller · Redactar un plan que otra pareja pueda ejecutar}
+El martes hay 600 respaldos en Norte y 400 en Sur. Solo se pueden restaurar 20. Ambos centros deben estar representados.\par\bigskip
+\begin{enumerate}
+\item Delimiten el parámetro y el marco. Escriban una prueba de integridad que dé un resultado verificable.
+\item Asignen los 20 cupos y describan el sorteo. Intercambien el plan con otra pareja y háganle una pregunta sobre su ejecución.
+\item Supongan que pasan todos los respaldos auditados del Norte y la mitad de los del Sur. Calculen la estimación global para una asignación con un número par de cupos en Sur.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Una solución para la auditoría del martes}
+Un plan posible congela el inventario al cierre, verifica que cada respaldo figure una sola vez y sortea 12 en Norte y 8 en Sur.
+\[
+ \widehat P_{\mathrm{estr}}=0{,}6(12/12)+0{,}4(4/8)=0{,}8.
+\]
+\textbf{Informe.} Estimamos que el 80\,\% de los respaldos de ese cierre se restauraría con integridad. La estimación se refiere a los respaldos cubiertos por el inventario.\par\medskip
+\textbf{Para discutir.} ¿Qué evidencia adicional exigirían para extender la conclusión a los cierres de todo el mes?
+\end{frame}
+
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª ed., Pearson, 2012.\par\bigskip
+\S\S\,1.1--1.2 y 8.1. ¿Qué parte de una conclusión depende de cómo se reunieron las observaciones?\par\bigskip
+Los inventarios, los resultados de restauración y las actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+
+\begin{frame}{Cierre · ¿Qué debe acompañar al 80\,\%?}
+\textbf{Antes de comunicar una proporción}, identifiquen el conjunto de respaldos, el criterio de éxito y el mecanismo de selección.\par\bigskip
+\[
+ \text{Estimación global}=\sum_h
+ \frac{\text{respaldos del estrato }h}{\text{respaldos de la población}}\,
+ \widehat P_h .
+\]
+\textbf{Salida individual.} Escriban una frase que explique por qué dos auditorías bien diseñadas del mismo cierre podrían dar cifras distintas. Retomaremos esa pregunta en C02.
+\end{frame}
+\end{document}

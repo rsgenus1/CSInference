@@ -4,8 +4,8 @@ El semestre tiene 18 sesiones de 120 minutos (36 horas cronológicas). Se reserv
 
 | Sesión | Actividad |
 | ---: | --- |
-| 1 | Clase C01 |
-| 2 | Clase C02 |
+| 1 | [C01 · Diseño de muestreo](../clases/C01/README.md) |
+| 2 | [C02 · Distribuciones muestrales y TLC](../clases/C02/README.md) |
 | 3 | Clase C03 |
 | 4 | Control Q01 |
 | 5 | Clase C04 |
@@ -23,4 +23,4 @@ El semestre tiene 18 sesiones de 120 minutos (36 horas cronológicas). Se reserv
 | 17 | Clase C12 |
 | 18 | Prueba P03 |
 
-Las [seis tareas de Python](../tareas/README.md) se realizan fuera de estas sesiones. Los plazos de entrega, las fechas de evaluación y los temas se definirán con los lineamientos del curso.
+Las [seis tareas de Python](../tareas/README.md) se realizan fuera de estas sesiones. Los plazos de entrega y las fechas de evaluación se confirmarán con el docente. La [secuencia temática propuesta](../tasks.md) organiza las 12 clases.
