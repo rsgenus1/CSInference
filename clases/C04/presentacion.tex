@@ -1,0 +1,78 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C04 · Cocientes de varianzas y distribución F]{¿Es una implementación más variable que otra?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C04 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Cocientes de varianzas y distribución F\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · Misma unidad, distinta dispersión}
+Se mide el error de tiempo de dos planificadores, en ms, después de reinicios independientes. Supondremos normalidad dentro de cada grupo e independencia entre grupos.
+\[
+ n_A=6,\quad s_A^2=18\;\mathrm{ms}^2,\qquad
+ n_B=9,\quad s_B^2=6\;\mathrm{ms}^2.
+\]
+¿Qué relación observan entre las varianzas? ¿Esperarían un cociente exactamente igual a uno al muestrear dos poblaciones con la misma varianza?
+\end{frame}
+\begin{frame}{De dos sumas de cuadrados a una F}
+Sea $\nu_j=n_j-1$. Por C03, $U_j=\nu_j S_j^2/\sigma_j^2\sim\chi^2_{\nu_j}$. Los grupos independientes producen $U_A$ y $U_B$ independientes.
+\[
+ F=\frac{U_A/\nu_A}{U_B/\nu_B}
+   =\frac{S_A^2/S_B^2}{\sigma_A^2/\sigma_B^2}
+   \sim F_{\nu_A,\nu_B}.
+\]
+El primer grado de libertad corresponde al numerador. El cociente carece de unidades.
+\end{frame}
+\begin{frame}{¿Cuán grande es tres?}
+Bajo varianzas iguales, el cociente observado es $18/6=3$. El percentil 95 de $F_{5,8}$ es 3,687: un 5\,\% de los cocientes del modelo supera ese umbral.\par\bigskip
+\textbf{En parejas.} Antes de medir, el equipo decidió alertar si A era más variable. ¿Se activa la alerta al 5\,\%? ¿Se activaría con $s_A^2=24$ y el mismo $s_B^2$?
+\end{frame}
+\begin{frame}{Mantener la dirección de la pregunta}
+Con $18/6=3$, la alerta queda inactiva. Con $24/6=4$, supera 3,687. En ambos casos la regla se fijó mirando la cola superior de $A/B$.\par\bigskip
+\textbf{Ejercicio.} Otra persona informa $B/A$. Reescriban la misma regla usando su cociente. Indiquen cola, grados de libertad y umbral.
+\end{frame}
+\begin{frame}{La inversión también intercambia las colas}
+Si $F\sim F_{a,b}$, entonces $1/F\sim F_{b,a}$. Para cuantiles izquierdos,
+\[
+ q_p(b,a)=1/q_{1-p}(a,b).
+\]
+Por tanto, la misma alerta se activa cuando $B/A<1/3{,}687\approx0{,}271$ en $F_{8,5}$. Con el segundo registro, $6/24=0{,}25$.\par\bigskip
+Elegir el numerador después de ver qué varianza es mayor cambia la probabilidad de una falsa alerta.
+\end{frame}
+\begin{frame}{Cuando importa cualquier diferencia}
+Para una comparación bilateral al 5\,\%, reservamos 2,5\,\% para cada cola. Bajo igualdad, la región central para $A/B$ es
+\[
+ [q_{0{,}025}(5,8),q_{0{,}975}(5,8)]=[0{,}148,\;4{,}817].
+\]
+\textbf{Aplicación.} Clasifiquen $A/B=0{,}10$, $3$ y $4$. Comparen la conclusión sobre $4$ con la regla unilateral anterior.
+\end{frame}
+\begin{frame}{¿Por qué ambas reglas pueden diferir?}
+Solo $0{,}10$ queda fuera de la región bilateral. El valor $4$ supera el corte unilateral 3,687 y queda dentro del intervalo bilateral.\par\bigskip
+La decisión depende de qué cambio merecía atención antes de medir. Una comparación que incluye ambas direcciones distribuye el nivel entre las dos colas.
+\end{frame}
+\begin{frame}{Taller · Estabilidad de dos códecs}
+Dos códecs se evalúan en grupos independientes de diez ensayos normales. Se observan $s_C=6$ ms y $s_D=3$ ms. La pregunta inicial era si las varianzas diferían en cualquier dirección.\par\bigskip
+\begin{enumerate}
+\item Calculen el cociente orientado $C/D$ para varianzas.
+\item En $F_{9,9}$ los cuantiles 0,025 y 0,975 son 0,2484 y 4,0260. Decidan y redacten un informe.
+\item ¿Qué supuesto revisarían si ambos códecs procesaron los mismos diez archivos? ¿Qué información falta si solo se publican las desviaciones estándar?
+\end{enumerate}
+\end{frame}
+\begin{frame}{Informe para quien eligió los códecs}
+El cociente de desviaciones es $6/3=2$; el de varianzas es $36/9=4$. Con $0{,}2484<4<4{,}0260$, el criterio bilateral al 5\,\% conserva la hipótesis de igualdad como compatible.\par\bigskip
+Con pocos ensayos, incluso un cociente observado de cuatro puede ser compatible con igualdad. Si los archivos están emparejados, hace falta conservar los pares y revisar la dependencia antes de emplear F.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 8.7 y 9.13, pp. 251–254 y 305–307.\par\medskip
+¿Qué cambia en la distribución de referencia al invertir un cociente?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Tres elementos junto al cociente}
+Una comparación reproducible indica \textbf{qué varianza va arriba}, los dos tamaños muestrales y la dirección de la pregunta. La referencia F exacta requiere muestras normales independientes.\par\bigskip
+\textbf{Salida.} Traduzcan «el cociente es 4» a una frase que especifique qué se midió y qué concluyó la regla del taller.
+\end{frame}
+\end{document}

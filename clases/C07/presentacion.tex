@@ -1,0 +1,85 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C07 · Intervalos para una población]{¿Con qué precisión conocemos el rendimiento de un servidor?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C07 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Intervalos para una población\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · Un número para tres preguntas}
+En nueve ejecuciones independientes, el tiempo de respuesta tiene $\bar x=20$ ms y $s=3$ ms. En otro ensayo, 4 de 40 solicitudes fallaron.\par\bigskip
+El equipo necesita conocer el tiempo medio, la variabilidad entre ejecuciones y la probabilidad de fallo. ¿Qué parámetro y qué unidades corresponden a cada pregunta?
+\end{frame}
+\begin{frame}{¿Qué cubre el 95 por ciento?}
+Antes de observar los datos, un intervalo $[L(X),U(X)]$ es aleatorio. Para un procedimiento exacto al 95\,\% y bajo sus supuestos,
+\[
+ \Pr_\theta\{L(X)\leq\theta\leq U(X)\}=0{,}95.
+\]
+En repeticiones independientes, cerca del 95\,\% de los intervalos contendría el parámetro fijo. Algunos métodos tienen cobertura aproximada.\par\bigskip
+\textbf{Aplicación.} Si repetimos el ensayo 100 veces, ¿estamos obligados a cubrir $\theta$ exactamente 95 veces? ¿Qué se mantuvo fijo?
+\end{frame}
+\begin{frame}{Un intervalo t para el tiempo medio}
+El número de coberturas también varía. Si las lecturas son independientes y normales con la misma media $\mu$ y varianza desconocida, el pivote de C03 da
+\[
+ \bar x\pm t_{0{,}975;n-1}\frac{s}{\sqrt n}
+ =20\pm2{,}306\frac{3}{3}=[17{,}69,\;22{,}31]\;\mathrm{ms}.
+\]
+Aquí y en lo que sigue, el subíndice de probabilidad indica el área a la izquierda.\par\bigskip
+\textbf{Ejercicio.} Mantengan $s=3$ y aumenten $n$ a 36. Usen $t_{0{,}975;35}=2{,}030$ para calcular el nuevo margen.
+\end{frame}
+\begin{frame}{El ancho y la pregunta de predicción}
+El margen pasa de 2,306 ms a $2{,}030(3/6)=1{,}015$ ms. Con mayor $n$, una media se estima con menor error estándar si la dispersión permanece estable.\par\bigskip
+Un intervalo para $\mu$ describe la incertidumbre sobre el tiempo medio. Una solicitud individual conserva la variabilidad del proceso. ¿Qué conclusión escribirían para un equipo interesado específicamente en el tiempo medio?
+\end{frame}
+\begin{frame}{Un intervalo para la varianza}
+Bajo normalidad e independencia, $\nu=n-1$ y $U=\nu S^2/\sigma^2\sim\chi^2_\nu$. Al despejar $\sigma^2$, el cuantil grande aparece en el límite inferior:
+\[
+ \left[\frac{\nu s^2}{q_{0{,}975}},\frac{\nu s^2}{q_{0{,}025}}\right]
+ =\left[\frac{72}{17{,}535},\frac{72}{2{,}180}\right]
+ \approx[4{,}11,\;33{,}03]\;\mathrm{ms}^2.
+\]
+\textbf{En parejas.} Transformen el intervalo para reportar la desviación estándar. ¿En qué unidad debe aparecer?
+\end{frame}
+\begin{frame}{De la varianza a la escala de las mediciones}
+Como la raíz positiva es creciente, se transforma cada extremo:
+\[
+ \sigma\in[\sqrt{4{,}11},\sqrt{33{,}03}]
+ \approx[2{,}03,\;5{,}75]\;\mathrm{ms}.
+\]
+Con nueve observaciones, la dispersión todavía tiene un intervalo amplio.\par\bigskip
+\textbf{Cambio de datos.} En las 40 solicitudes, cada respuesta es fallo o éxito. ¿Por qué la distribución ji-cuadrado anterior resulta inadecuada para estimar la tasa de fallos?
+\end{frame}
+\begin{frame}{Un intervalo para una proporción}
+Suponemos ensayos Bernoulli independientes con probabilidad común $p$. Con $\widehat p=k/n$, el intervalo de puntuación de Wilson se obtiene despejando $p$ en $|\widehat p-p|\leq z\sqrt{p(1-p)/n}$, con $z=1{,}96$ para un 95\,\% aproximado.
+\[
+ \frac{\widehat p+z^2/(2n)\ \pm\
+ z\sqrt{\widehat p(1-\widehat p)/n+z^2/(4n^2)}}{1+z^2/n}.
+\]
+Para $k=4$ y $n=40$, resulta $[0{,}040,\;0{,}231]$. Compárenlo con la estimación puntual $0{,}10$.
+\end{frame}
+\begin{frame}{Taller · ¿Podemos certificar los tres objetivos?}
+La especificación exige $\mu<23$ ms, $\sigma<5$ ms y $p<0{,}20$. Usen los tres intervalos bilaterales calculados.
+\begin{enumerate}
+\item Indiquen qué intervalos quedan enteros bajo su límite y cuáles lo cruzan.
+\item El cliente pregunta si los tres intervalos cubren simultáneamente con probabilidad 95\,\%. ¿Qué se fijó realmente en cada cálculo?
+\item Repitan el intervalo de Wilson para $k=0$ y $n=40$. ¿Permite certificar una tasa de fallos inferior al 1\,\%?
+\end{enumerate}
+\end{frame}
+\begin{frame}{Qué respaldan las tres mediciones}
+Solo el intervalo de la media queda entero bajo su umbral. Los de desviación y tasa de fallos incluyen valores a ambos lados de sus límites. El nivel es marginal para cada parámetro; una afirmación conjunta requiere diseñar la cobertura conjunta.\par\bigskip
+Con cero fallos, Wilson entrega $[0,\;z^2/(40+z^2)]\approx[0,\;0{,}088]$. Cuarenta éxitos siguen siendo compatibles con una tasa superior al 1\,\%.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 9.4, 9.10 y 9.12, pp. 269–276, 296–300 y 303–305.\par\medskip
+¿Qué cantidad varía al repetir el procedimiento de construcción de un intervalo?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Informar parámetro, diseño y margen}
+«A partir de nueve ejecuciones independientes y bajo el modelo normal, estimamos un tiempo medio de 20 ms, con intervalo t de 95\,\% entre 17,69 y 22,31 ms».\par\bigskip
+\textbf{Salida.} Escriban un informe análogo para la tasa de fallos. Indiquen el número observado, el denominador y el carácter aproximado de la cobertura.
+\end{frame}
+\end{document}

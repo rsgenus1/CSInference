@@ -1,0 +1,109 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\usepackage{tikz}
+\title[C05 · Propiedades de los estimadores]{¿Qué estimador usar para la tasa de aciertos de una caché?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C05 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Propiedades de los estimadores\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · Un acierto en cuatro consultas}
+Una caché recibe consultas independientes con probabilidad de acierto $p$, constante. En cuatro consultas se registra un solo acierto.\par\bigskip
+Una analista publica $1/4$. Otra agrega un acierto y un fallo ficticios al cálculo y publica $2/6$. ¿Cómo evaluarían las dos reglas si desconocemos el verdadero $p$?
+\end{frame}
+\begin{frame}{Una regla antes de medir, un número después}
+Sea $K\sim\operatorname{Bin}(n,p)$ el número de aciertos. Compararemos
+\[
+ A=K/n,\qquad B=(K+1)/(n+2).
+\]
+Un \textbf{estimador} es la función aleatoria de la muestra. La \textbf{estimación} es su valor en los datos observados.\par\bigskip
+\textbf{Ejercicio.} Para $n=4$ enumeren los resultados de ambas reglas cuando $K=0,2,4$. ¿Hacia qué número mueve $B$ las estimaciones extremas?
+\end{frame}
+\begin{frame}{Sesgo en muchas repeticiones}
+Para $K=0,2,4$, $A$ vale $0,1/2,1$ y $B$ vale $1/6,1/2,5/6$. El segundo estimador acerca los extremos a $1/2$.\par\bigskip
+El sesgo es $E_p(\widehat p)-p$. Como $E(K)=np$,
+\[
+ E(A)=p,\qquad E(B)-p=\frac{1-2p}{n+2}.
+\]
+\textbf{En parejas.} ¿En qué dirección se desvía $B$ si $p=0{,}1$? ¿Para qué $p$ desaparece el sesgo?
+\end{frame}
+\begin{frame}{La precisión también entra en la decisión}
+Para $p=0{,}1$ el sesgo es positivo y para $p=1/2$ es cero. Además,
+\[
+ \operatorname{Var}(A)=\frac{p(1-p)}n,\qquad
+ \operatorname{Var}(B)=\frac{np(1-p)}{(n+2)^2}.
+\]
+Comparar solo las varianzas premiaría a un estimador constante. ¿Qué costo tendría publicar siempre $1/2$ en un sistema donde $p=0{,}1$?
+\end{frame}
+\begin{frame}{Error cuadrático medio}
+El estimador constante tendría un error cuadrático de $(0{,}5-0{,}1)^2=0{,}16$. Para una regla cualquiera, se suma y resta $E(\widehat p)$ antes de expandir el cuadrado:
+\[
+ \operatorname{ECM}_p(\widehat p)
+ =E_p[(\widehat p-p)^2]
+ =\operatorname{Var}_p(\widehat p)+[E_p(\widehat p)-p]^2 .
+\]
+El término cruzado desaparece porque $E[\widehat p-E(\widehat p)]=0$.\par\bigskip
+\textbf{Aplicación.} Calculen ambos ECM para $n=4$ y $p=1/2$. Repitan con $p=0{,}1$.
+\end{frame}
+\begin{frame}{La regla preferible depende de la tasa real}
+\centering
+\begin{tabular}{lrr}\toprule
+Con $n=4$ & ECM de $A$ & ECM de $B$\\\midrule
+$p=0{,}5$ & $0{,}0625$ & $0{,}0278$\\
+$p=0{,}1$ & $0{,}0225$ & $0{,}0278$\\\bottomrule\end{tabular}\par\bigskip\raggedright
+Para $p=0{,}1$, $B$ tiene varianza $0{,}0100$ y sesgo $0{,}8/6$. El ahorro de varianza es insuficiente para compensar el sesgo al cuadrado. Para $p=1/2$ se conserva todo el ahorro de varianza.
+\end{frame}
+\begin{frame}{¿Qué ocurre al crecer el número de consultas?}
+Una sucesión $\widehat p_n$ es consistente si $\Pr(|\widehat p_n-p|>\varepsilon)\to0$ para todo $\varepsilon>0$. La ley de los grandes números da $A\to p$ en probabilidad.
+\[
+ B=\frac{n}{n+2}A+\frac{2}{n+2}\frac12.
+\]
+El primer peso tiende a 1 y el segundo a cero. También $B$ es consistente.\par\bigskip
+\textbf{Discusión.} Si duplicamos mil veces el mismo registro de cuatro consultas, ¿qué paso del argumento pierde su justificación?
+\end{frame}
+\begin{frame}{Taller · Umbrales para decidir entre las dos reglas}
+Para $n=4$, comprueben que $\operatorname{ECM}_p(B)=1/36$ para todo $p$.
+\begin{enumerate}
+\item Resuelvan $p(1-p)/4>1/36$. Interpreten el intervalo resultante.
+\item Una caché nueva tiene una tasa cercana a $1/2$ y otra tiene una tasa cercana a cero. Redacten una recomendación para cada equipo bajo pérdida cuadrática.
+\item Expliquen qué dato adicional pedirían si las consultas de una misma sesión suelen repetirse.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · ¿Dónde ayuda el suavizado?}
+El numerador de $36\,\operatorname{ECM}_p(B)$ es $4p(1-p)+(1-2p)^2=1$. Por tanto, $B$ tiene menor ECM cuando
+\[
+ \frac{1-\sqrt{5}/3}{2}<p<\frac{1+\sqrt{5}/3}{2},
+\]
+aproximadamente entre $0{,}127$ y $0{,}873$. Fuera de ese intervalo cerrado, $A$ tiene menor ECM. En los dos puntos de corte, los ECM coinciden.\par\bigskip
+Pedir identificadores de sesión y el plan de selección permite evaluar la independencia. En registros correlacionados, $\operatorname{Var}(K)$ puede diferir de $np(1-p)$.
+\end{frame}
+\begin{frame}{El costo de cada regla según la tasa de aciertos}
+\begin{center}
+\begin{tikzpicture}[x=8cm,y=42cm]
+  \draw[->] (0,0)--(1.06,0) node[right] {$p$};
+  \draw[->] (0,0)--(0,.074) node[above] {ECM};
+  \foreach \x/\lab in {0/0,.5/{0{,}5},1/1}
+    \draw (\x,0)--(\x,-.0015) node[below] {$\lab$};
+  \draw[Acento,thick,domain=0:1,samples=55] plot (\x,{\x*(1-\x)/4});
+  \draw[thick,dashed] (0,1/36)--(1,1/36);
+  \node[above right,Acento] at (.5,.0625) {$A=K/4$};
+  \node[below] at (.50,.0277) {$B=(K+1)/6$};
+  \foreach \x in {.127322,.872678} \fill (\x,1/36) circle[radius=1.6pt];
+\end{tikzpicture}
+\end{center}
+Con cuatro consultas, $B$ mantiene un ECM de $1/36$ para cualquier tasa. El menor costo se lee siguiendo la curva que queda más abajo.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 9.2–9.5, pp. 265–277.\par\medskip
+¿Cómo se distinguen el sesgo y el error estándar de un estimador?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · ¿Qué justificar junto a la cifra?}
+El sesgo describe el centro de una regla en muchas muestras. La varianza describe su dispersión. El ECM combina ambos bajo pérdida cuadrática. La consistencia se refiere a una secuencia de tamaños crecientes.\par\bigskip
+\textbf{Salida.} Usen las dos filas de la tabla para explicar por qué «insesgado» por sí solo no resuelve la elección de la caché.
+\end{frame}
+\end{document}

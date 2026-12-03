@@ -1,0 +1,70 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C09 · Hipótesis, región de rechazo y valor p]{¿Cuándo debe una tanda de errores activar una alerta?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C09 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Hipótesis, región de rechazo y valor p\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · Una frecuencia observada requiere un modelo}
+Un sistema de validación admite como máximo un 10\,\% de respuestas inválidas. Se probarán 20 consultas independientes bajo el mismo régimen. Cada una produce un resultado válido o inválido.\par\bigskip
+Si aparecen cinco inválidas, la frecuencia será $5/20=25\,\%$. ¿Bastaría comparar 25\,\% con 10\,\% para emitir una alerta fiable?
+\end{frame}
+\begin{frame}{Fijar la dirección antes de observar}
+Sea $p$ la probabilidad de respuesta inválida. Nos interesa detectar deterioros:
+\[
+ H_0:p\leq0{,}10,\qquad H_1:p>0{,}10.
+\]
+Con $K$ respuestas inválidas, $K\sim\operatorname{Bin}(20,p)$. Cuanto mayor es $K$, más se aparta el resultado de lo previsto por el límite.\par\bigskip
+\textbf{En parejas.} Si alertamos cuando $K\ge c$, ¿en qué valor de $p$ dentro de $H_0$ habrá más falsas alertas? Expliquen la dirección.
+\end{frame}
+\begin{frame}{Calibrar el umbral en la frontera}
+La probabilidad de $K\ge c$ crece con $p$. Basta controlar su valor en la frontera $p_0=0{,}10$.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Umbral $c$ & 4 & 5 & 6\\\midrule
+$\Pr_{0{,}10}(K\ge c)$ & 0,1330 & 0,0432 & 0,0113\\\bottomrule\end{tabular}\end{center}
+\textbf{Ejercicio.} Para un nivel máximo $\alpha=0{,}05$, elijan el menor umbral admisible. ¿Por qué la probabilidad de falsa alerta puede quedar por debajo de 0,05?
+\end{frame}
+\begin{frame}{La región de rechazo es un conjunto de resultados}
+Elegimos $K\ge5$. Bajo $H_0$, la probabilidad de rechazar llega como máximo a $0{,}0432$. Bajar el corte a 4 la elevaría a $0{,}1330$. El conteo entero impide ajustar el nivel a voluntad con esta regla.\par\bigskip
+\textbf{Aplicación.} Clasifiquen tres registros con $K=4,5,6$. ¿Cuál ofrece mayor evidencia en la dirección prevista? ¿Cómo cuantificarían esa diferencia?
+\end{frame}
+\begin{frame}{Valor p para un resultado concreto}
+Con $k$ observado, el valor p unilateral es la mayor probabilidad, bajo $H_0$, de obtener un resultado al menos tan extremo en la dirección de $H_1$:
+\[
+ p_{\mathrm{obs}}=\Pr_{0{,}10}(K\ge k)
+ =\sum_{j=k}^{20}\binom{20}{j}0{,}1^j0{,}9^{20-j}.
+\]
+Para $k=4,5,6$ obtenemos $0{,}1330$, $0{,}0432$ y $0{,}0113$. Al nivel de 5\,\%, alertan los dos últimos.\par\bigskip
+¿Cambiaría el valor p si la política exigiera $\alpha=0{,}01$?
+\end{frame}
+\begin{frame}{El nivel es una política y el valor p depende de los datos}
+Para $k=5$ se conserva $p_{\mathrm{obs}}=0{,}0432$. Con la política de 1\,\%, el registro no activa la alerta. El nivel se fija antes de ver los datos.\par\bigskip
+Para calcular $\Pr(H_0\mid K=5)$ haría falta un modelo adicional para la incertidumbre sobre $p$. El cálculo de la cola binomial solo usa distribuciones de los datos bajo $H_0$.
+\end{frame}
+\begin{frame}{Taller · Auditar dos propuestas de alerta}
+\begin{enumerate}
+\item Una ingeniera propone alertar en cuanto se llega a la quinta respuesta inválida, con un máximo fijo de 20 pruebas. Comparen el conjunto de registros que activa esta regla con $K\ge5$ al final.
+\item Otro equipo toma tandas independientes de 20 y repite hasta que alguna active la alerta. Si se permiten como máximo tres tandas, ¿cuál es la probabilidad de al menos una alerta cuando $p=0{,}10$?
+\item Propongan una regla para decidir de antemano qué hacer si interesa tanto un aumento como una disminución de la tasa.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · La unidad de la decisión importa}
+Con un máximo fijo de 20, alcanzar cinco inválidas equivale a tener al menos cinco al final. Detenerse al quinto fallo conserva el evento de rechazo.\par\bigskip
+En tres tandas independientes, al menos una falsa alerta tiene probabilidad $1-(1-0{,}04317)^3\approx0{,}124$. Repetir la prueba cambia el riesgo conjunto.\par\bigskip
+Si interesan ambas direcciones, fijen $H_0:p=0{,}10$ y regiones en las dos colas antes de observar. La discreción puede dejar alguna cola sin resultados admisibles a niveles pequeños.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 10.1–10.3, pp. 319–334.\par\medskip
+¿Cómo se relaciona una regla de decisión fijada de antemano con el valor p observado?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Informar una alerta}
+«Cinco de 20 consultas fueron inválidas. Bajo la tasa límite de 10\,\%, obtener al menos cinco tiene probabilidad 0,0432. La regla unilateral preestablecida de nivel 5\,\% activa la alerta».\par\bigskip
+\textbf{Salida.} Reescriban el informe para cuatro inválidas. Expliquen por qué la ausencia de alerta deja incertidumbre sobre la tasa real.
+\end{frame}
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C12 · Contrastes para proporciones]{¿Cambió la frecuencia de fallos después del despliegue?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C12 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Contrastes para proporciones\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · ¿Comparar con un límite o con otra versión?}
+Un equipo quiere saber si la tasa de fallos de una versión supera el límite contractual de 2\,\%. Otro pregunta si dos versiones tienen tasas distintas.\par\bigskip
+El primer problema tiene un parámetro $p$ y una referencia conocida. El segundo tiene parámetros $p_A,p_B$ y dos fuentes de error muestral. Para ambos necesitamos definir qué es una solicitud fallida y cómo se seleccionaron las solicitudes.
+\end{frame}
+\begin{frame}{Una tasa frente a un límite}
+Fallaron 6 de 100 solicitudes independientes con probabilidad constante. Para $H_0:p\leq0{,}02$ frente a $H_1:p>0{,}02$, la frontera determina la cola más desfavorable:
+\[
+ \Pr_{0{,}02}(K\ge6)=\sum_{j=6}^{100}\binom{100}{j}
+ (0{,}02)^j(0{,}98)^{100-j}\approx0{,}0155 .
+\]
+Al nivel de 5\,\%, hay evidencia de que la tasa supera el límite.\par\bigskip
+\textbf{Ejercicio.} Para cinco fallos el valor p exacto es 0,05083. Decidan sin redondearlo primero. ¿Qué efecto tiene un solo fallo cerca del umbral?
+\end{frame}
+\begin{frame}{¿Cuándo aproximar la cola con una normal?}
+Con cinco fallos se conserva la hipótesis nula al nivel elegido. Bajo $H_0$ en su frontera, el número esperado de fallos es apenas $100(0{,}02)=2$.\par\bigskip
+La aproximación unilateral sin corrección usa
+\[
+ z=\frac{0{,}06-0{,}02}{\sqrt{0{,}02(0{,}98)/100}}\approx2{,}86.
+\]
+Daría una cola cercana a 0,0021 para seis fallos, mucho menor que 0,0155. La cola binomial exacta es accesible y conserva la discreción del registro.
+\end{frame}
+\begin{frame}{Dos versiones · El experimento y la orientación}
+En otro experimento se asignaron solicitudes independientes al azar a A o B durante el mismo periodo.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Versión & Solicitudes & Fallos & Tasa observada\\\midrule
+A (anterior) & 500 & 50 & 0,10\\
+B (nueva) & 500 & 30 & 0,06\\\bottomrule\end{tabular}\end{center}
+\textbf{En parejas.} Definan $\Delta=p_B-p_A$. Escriban las hipótesis para detectar cualquier cambio. ¿Qué signo de $\Delta$ favorece la nueva versión?
+\end{frame}
+\begin{frame}{La igualdad postula una tasa común}
+Para $H_0:p_B=p_A$, estimamos la tasa común con ambos grupos, $\widetilde p=(30+50)/(500+500)=0{,}08$. El estadístico de puntuación es
+\[
+ Z=\frac{\widehat p_B-\widehat p_A}
+ {\sqrt{\widetilde p(1-\widetilde p)(1/n_A+1/n_B)}}.
+\]
+Bajo igualdad, esperamos 40 fallos y 460 éxitos por grupo, lo que sustenta la aproximación normal.\par\bigskip
+\textbf{Ejercicio.} Calculen $z$ y el valor p bilateral. Usen $\Phi(-2{,}33)\approx0{,}0099$.
+\end{frame}
+\begin{frame}{La evidencia y la magnitud usan cálculos diferentes}
+$z=-2{,}331$ da un valor p bilateral próximo a 0,0197. Hay evidencia de un cambio al nivel de 5\,\%. La disminución observada es de cuatro puntos porcentuales.\par\bigskip
+Para estimar $\Delta$, liberamos la restricción de igualdad y usamos el intervalo aproximado con varianzas separadas de C08:
+\[
+ -0{,}04\pm1{,}96\sqrt{0{,}06(0{,}94)/500+0{,}10(0{,}90)/500}
+ \approx[-0{,}0735,-0{,}0065].
+\]
+\end{frame}
+\begin{frame}{¿Alcanza para una reducción de tres puntos?}
+El intervalo para la reducción $p_A-p_B$ va de 0,65 a 7,35 puntos porcentuales. Ingeniería exige al menos tres puntos para compensar el costo de migración.\par\bigskip
+\textbf{En parejas.} ¿Qué parte del intervalo favorece el despliegue según ese criterio? ¿Por qué una diferencia significativa frente a cero deja abierta esta decisión?
+\end{frame}
+\begin{frame}{Taller · Entregar un informe de despliegue}
+\begin{enumerate}
+\item Escriban cuatro frases que incluyan unidad, asignación, estimación con intervalo y decisión sobre el mínimo técnico.
+\item Calculen también la reducción \emph{relativa} de la tasa observada. Etiqueten ambas magnitudes para que el cliente pueda distinguirlas.
+\item Supongan ahora que cada grupo de diez solicitudes provino de un único usuario y que los fallos tienden a concentrarse por usuario. Identifiquen qué supuesto pierde respaldo y qué datos conservarían.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Una conclusión defendible ante ingeniería}
+En 500 solicitudes por versión, la tasa bajó de 10\,\% a 6\,\%. La reducción observada es de cuatro puntos porcentuales, equivalente a un 40\,\% respecto a la tasa anterior. El intervalo de 95\,\% para la reducción absoluta va de 0,65 a 7,35 puntos.\par\bigskip
+El experimento respalda una disminución, aunque siguen siendo compatibles ahorros menores a tres puntos. Si se repiten usuarios, guarden su identificador y adapten el diseño o el cálculo de incertidumbre a la agrupación.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 10.8 y 10.9, pp. 361–366. Para intervalos de diferencias, sección 9.11, pp. 300–302.\par\medskip
+¿Por qué la prueba de igualdad combina los conteos y el intervalo estima las dos tasas por separado?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre del curso · De la muestra a la decisión}
+Al informar el cambio, documenten el muestreo, el parámetro, la estimación con su incertidumbre y la regla de decisión. En este experimento, el umbral estadístico fue 5\,\% y el objetivo técnico fue una reducción de tres puntos.\par\bigskip
+\textbf{Salida.} Propongan una modificación del diseño para estimar la reducción con mayor precisión. Expliquen en una frase por qué aumentaría la información sobre usuarios o solicitudes independientes.
+\end{frame}
+\end{document}

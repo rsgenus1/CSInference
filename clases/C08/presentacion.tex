@@ -1,0 +1,97 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C08 · Intervalos para diferencias]{¿Cuánto cambia el servicio entre dos versiones?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C08 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Intervalos para diferencias\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · El orden determina el signo}
+Dos compiladores procesan archivos de distinta complejidad. Definimos $\Delta=\mu_A-\mu_B$, en ms. Un valor positivo significa que B es más rápido en promedio.\par\bigskip
+\textbf{Pregunta.} Si ambos compiladores procesan el mismo archivo, ¿qué observaciones comparten su dificultad? Si procesan archivos sorteados por separado, ¿qué pares tendría sentido formar?
+\end{frame}
+\begin{frame}{Bloquear por archivo}
+Se sortearon cinco archivos independientes. Cada archivo se procesó con ambas versiones, con orden aleatorio y limpieza de la caché entre ejecuciones.
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Archivo & 1&2&3&4&5\\\midrule
+A (ms)&27&44&20&58&33\\
+B (ms)&25&40&16&52&29\\\bottomrule\end{tabular}\end{center}
+\textbf{En parejas.} Construyan las cinco diferencias $D_i=A_i-B_i$. ¿Cuál es el tamaño muestral para inferir la diferencia media?
+\end{frame}
+\begin{frame}{Un intervalo sobre las diferencias}
+Hay cinco unidades independientes. Las diferencias son $2,4,4,6,4$ ms, con $\bar d=4$ y $s_d=\sqrt2$. Bajo normalidad de las diferencias,
+\[
+ \bar d\pm t_{0{,}975;4}s_d/\sqrt5
+ =4\pm2{,}776\sqrt{2/5}\approx[2{,}24,\;5{,}76]\;\mathrm{ms}.
+\]
+El ahorro medio estimado es de 4 ms con B.\par\bigskip
+\textbf{Aplicación.} Si se informa $B-A$, ¿cómo cambian los extremos? ¿Qué cambia en la conclusión técnica?
+\end{frame}
+\begin{frame}{Dos grupos independientes requieren otra escala}
+Para $B-A$, el intervalo sería $[-5{,}76,-2{,}24]$ ms. La conclusión sobre la velocidad es la misma.\par\bigskip
+En otro estudio cada archivo se asigna a una sola versión. Sean $v_A=s_A^2/n_A$ y $v_B=s_B^2/n_B$. En muestras independientes aproximadamente normales, Welch permite varianzas distintas:
+\[
+ (\bar x_A-\bar x_B)\pm t_{0{,}975;\nu}\sqrt{v_A+v_B},\qquad
+ \nu=\frac{(v_A+v_B)^2}{v_A^2/(n_A-1)+v_B^2/(n_B-1)} .
+\]
+\end{frame}
+\begin{frame}{Ejemplo · ¿Cuánto sabemos del ahorro con archivos distintos?}
+\centering
+\begin{tabular}{lrrr}\toprule
+Versión & Archivos & Media (ms) & Desv. estándar (ms)\\\midrule
+A & 16 & 41 & 8\\ B & 25 & 38 & 6\\\bottomrule\end{tabular}\par\bigskip\raggedright
+\textbf{Ejercicio.} Con $t_{0{,}975;25{,}67}\approx2{,}057$, calculen el error estándar y el intervalo. ¿Qué mejorías o deterioros son compatibles con el resultado?
+\end{frame}
+\begin{frame}{El intervalo conserva el sentido del efecto}
+\[
+ \widehat\Delta=3,\quad \mathrm{EE}=\sqrt{64/16+36/25}=2{,}332,\quad
+ IC_{95\,\%}\approx[-1{,}80,\;7{,}80]\;\mathrm{ms}.
+\]
+Los datos admiten desde una desventaja media de B de cerca de 1,80 ms hasta una ventaja de 7,80 ms.\par\bigskip
+Los dos estudios usan archivos distintos. Comparar sus anchos por sí solo no permite atribuir toda la diferencia al pareamiento.
+\end{frame}
+\begin{frame}{Diferencia entre dos tasas de fallo}
+Se prueban 200 solicitudes independientes por versión en dos grupos también independientes entre sí. Fallan 24 en A y 16 en B. Definimos $\Delta_p=p_A-p_B$.
+\[
+ (\widehat p_A-\widehat p_B)\ \pm\ 1{,}96
+ \sqrt{\frac{\widehat p_A(1-\widehat p_A)}{n_A}+
+       \frac{\widehat p_B(1-\widehat p_B)}{n_B}} .
+\]
+Es un intervalo normal aproximado con errores estándar separados. Requiere conteos suficientes de fallos y éxitos en cada grupo.\par\bigskip
+\textbf{En parejas.} Calculen el intervalo y conviertan sus extremos a puntos porcentuales.
+\end{frame}
+\begin{frame}{De una fracción a puntos porcentuales}
+La diferencia estimada es $0{,}12-0{,}08=0{,}04$. El margen es $0{,}0587$. El intervalo va de $-1{,}87$ a $9{,}87$ puntos porcentuales.\par\bigskip
+El signo positivo favorece a B. El intervalo incluye cero y también diferencias en ambas direcciones.\par\bigskip
+\textbf{Discusión.} Si cada solicitud se hubiera enviado a ambas versiones, ¿qué dato faltaría para conocer la variabilidad de la diferencia?
+\end{frame}
+\begin{frame}{Taller · Diseñar una comparación que se pueda interpretar}
+Quieren medir el tiempo de compresión y los fallos en un conjunto representativo de archivos.
+\begin{enumerate}
+\item Propongan un diseño pareado para tiempos. Especifiquen el identificador de emparejamiento, el orden de ejecución y la unidad que se sortea.
+\item Un informe conserva solo las dos medias y dos desviaciones. ¿Pueden reconstruir el intervalo pareado? Identifiquen la cantidad que falta.
+\item Para fallos pareados, expliquen qué aportan los archivos en los que las versiones discrepan.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · Conservar las parejas}
+Un archivo define un par. Sortear archivos y aleatorizar el orden A/B dentro de cada par permite estudiar diferencias con menos confusión por dificultad u orden.
+\[
+ s_D^2=s_A^2+s_B^2-2s_{AB},
+\]
+donde $s_{AB}$ es la covarianza muestral dentro de los pares. Se necesitan las diferencias originales o su dispersión.\par\bigskip
+Para fallos pareados, registren por separado «solo falla A» y «solo falla B». Los pares concordantes tienen diferencia cero.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 9.8, 9.9 y 9.11, pp. 285–294 y 300–302.\par\medskip
+¿Qué información se conserva al comparar las versiones dentro del mismo archivo?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · La unidad independiente decide el método}
+Una diferencia media dentro de archivos lleva un intervalo t sobre las diferencias. Grupos independientes admiten Welch para medias y, con conteos suficientes, una aproximación normal para diferencias de proporciones.\par\bigskip
+\textbf{Salida.} Redacten una frase sobre el ensayo de 200 solicitudes por versión que incluya dirección, magnitud y unidad.
+\end{frame}
+\end{document}

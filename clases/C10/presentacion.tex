@@ -1,0 +1,106 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\usepackage{tikz}
+\title[C10 · Potencia y tamaño muestral]{¿Cuántas mediciones hacen falta para detectar una degradación?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C10 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Potencia y tamaño muestral\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · Dos maneras de equivocarse sobre una versión}
+El tiempo medio aceptable es 100 ms. Queremos detectar un aumento de 4 ms. Inicialmente, supongamos ejecuciones independientes y normales con desviación conocida $\sigma=12$ ms.
+\[
+ H_0:\mu\leq100,\qquad H_1:\mu>100.
+\]
+Una falsa alarma rechaza $H_0$ cuando es cierta (tipo I). Si la media realmente es 104 y el ensayo queda sin alerta, ocurre un error de tipo II. ¿Qué costo tendría cada error?
+\end{frame}
+\begin{frame}{Fijar la probabilidad de falsa alarma}
+Para $\alpha=0{,}05$ unilateral y $n=16$, la regla rechaza cuando
+\[
+ \bar X>c=100+z_{0{,}95}\frac{12}{\sqrt{16}}
+ \approx100+1{,}645(3)=104{,}935\;\mathrm{ms}.
+\]
+En $\mu=100$, el área a la derecha del corte es 0,05. Para medias menores disminuye.\par\bigskip
+\textbf{En parejas.} Con $\bar x=104{,}5$ ms, decidan. ¿Qué sucedería si se exigiera $\alpha=0{,}01$ con los mismos 16 ensayos?
+\end{frame}
+\begin{frame}{Potencia para una media específica}
+El registro de 104,5 ms queda bajo el corte. Exigir 1\,\% elevaría el corte. Ahora supongamos que la media real es $\mu_1=104$. Usamos el mismo $c$:
+\[
+ \pi(104)=\Pr_{104}(\bar X>c)
+ =1-\Phi\big((104{,}935-104)/3\big)\approx0{,}378.
+\]
+Por tanto, $\beta(104)=1-\pi(104)\approx0{,}622$. La degradación de 4 ms pasaría inadvertida en cerca del 62\,\% de estos ensayos.
+\end{frame}
+\begin{frame}{Un mismo corte visto desde dos medias posibles}
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=16cm]
+  % La coordenada horizontal representa la media de la muestra menos 100 ms.
+  \fill[Acento!18] (4.935,0) -- plot[domain=4.935:14,samples=60]
+    (\x,{.132981*exp(-1*(\x-4)*(\x-4)/18)}) -- (14,0) -- cycle;
+  \draw[->] (-9,0)--(14.8,0) node[right] {$\bar X$ (ms)};
+  \draw[thick,domain=-9:14,samples=80] plot (\x,{.132981*exp(-1*(\x)*(\x)/18)});
+  \draw[Acento,thick,domain=-9:14,samples=80] plot (\x,{.132981*exp(-1*(\x-4)*(\x-4)/18)});
+  \draw[dashed] (4.935,0)--(4.935,.15) node[above right] {$c=104{,}935$};
+  \foreach \x/\v in {-6/94,0/100,4/104,10/110}
+    \draw (\x,0)--(\x,-.004) node[below] {$\v$};
+  \node[left] at (-1,.131) {$\mu=100$};
+  \node[right,Acento] at (6,.122) {$\mu=104$};
+\end{tikzpicture}
+\end{center}
+La zona sombreada mide la potencia en $\mu=104$ ($0{,}378$). Sobre el mismo tramo del eje, el área bajo la curva negra es la probabilidad de falsa alarma en $\mu=100$ ($0{,}05$).
+\end{frame}
+\begin{frame}{Cambiar el tamaño modifica ambas distribuciones de medias}
+Para $\delta=\mu_1-\mu_0>0$, una prueba unilateral normal con $\sigma$ conocida tiene potencia
+\[
+ \pi(\mu_0+\delta)=\Phi\left(\delta\sqrt n/\sigma-z_{1-\alpha}\right).
+\]
+\textbf{Ejercicio.} Con $n=25$, $\alpha=0{,}05$ y $\sigma=12$, calculen el nuevo corte y la potencia para $\delta=4$. Usen $\Phi(0{,}022)\approx0{,}509$. ¿Qué cantidad permanece igual por diseño?
+\end{frame}
+\begin{frame}{Planificar para una potencia de 80 por ciento}
+Con 25 observaciones el corte baja a $103{,}948$ ms y la potencia sube a $0{,}509$. El nivel máximo de falsa alarma sigue siendo 5\,\%.\par\bigskip
+Para una potencia de al menos $1-\beta$ en $\mu_0+\delta$, invertimos la fórmula:
+\[
+ n\geq\left(\frac{(z_{1-\alpha}+z_{1-\beta})\sigma}{\delta}\right)^2.
+\]
+\textbf{Ejercicio.} Usen $z_{0{,}80}=0{,}842$ y $\delta=4$. Redondeen el tamaño hacia arriba y comprueben qué ocurre al tomar una medición menos.
+\end{frame}
+\begin{frame}{Una observación cambia el cumplimiento del objetivo}
+\begin{center}\begin{tabular}{lrrr}\toprule
+Número de ejecuciones & 25 & 55 & 56\\\midrule
+Potencia en $\mu=104$ & 0,509 & 0,796 & 0,802\\\bottomrule\end{tabular}\end{center}
+Se requieren 56 ejecuciones independientes. El 80\,\% se refiere a un deterioro de 4 ms. Para cambios más pequeños, la potencia será menor.\par\bigskip
+\textbf{Discusión.} Si el cambio relevante baja a 2 ms, predigan el factor de aumento del tamaño teórico antes del redondeo.
+\end{frame}
+\begin{frame}{Cuando la desviación se estima}
+Reducir $\delta$ a la mitad multiplica por cuatro el tamaño teórico. Si $\sigma$ es desconocida y los tiempos son normales independientes, se usa
+\[
+ T=(\bar X-\mu_0)/(S/\sqrt n).
+\]
+En la frontera de $H_0$, $T\sim t_{n-1}$. La potencia exacta bajo una alternativa se obtiene con una t no central. El diseño normal anterior sirve como aproximación si se planifica con una desviación anticipada.
+\end{frame}
+\begin{frame}{Taller · Revisar un informe de rendimiento}
+Un piloto con 16 mediciones independientes da $\bar x=105{,}4$ ms y $s=12$ ms. Se planeó una prueba unilateral de nivel 5\,\%. Usen $t_{0{,}95;15}=1{,}753$.
+\begin{enumerate}
+\item Calculen el estadístico y decidan bajo el modelo normal de escala desconocida.
+\item Distingan la diferencia observada, el cambio mínimo relevante y la probabilidad de detección planificada.
+\item Se proponen 56 mediciones consecutivas en un único equipo con carga variable. Expliquen qué revisar antes de afirmar una potencia cercana al 80\,\%.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · Qué garantiza el diseño}
+El estadístico es $(105{,}4-100)/(12/4)=1{,}80>1{,}753$, con valor p unilateral cercano a 0,046. La diferencia observada es 5,4 ms; el cambio de diseño era 4 ms.\par\bigskip
+La potencia cercana a 0,80 se calculó para 56 ejecuciones independientes con $\sigma=12$. El piloto tiene 16 observaciones. Una carga común, autocorrelación o una dispersión mayor modificarían la precisión del diseño.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 10.2, 10.4 y 10.6, pp. 321–331, 336–342 y 349–354.\par\medskip
+¿Por qué la potencia debe referirse a una magnitud concreta del deterioro?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Una especificación verificable}
+«Con 56 ejecuciones independientes, desviación conocida de 12 ms y nivel unilateral de 5\,\%, el diseño detecta un aumento de 4 ms con probabilidad aproximada de 0,802».\par\bigskip
+\textbf{Salida.} Indiquen qué parte de la frase se revisaría primero si el equipo solo pudiera probar 25 ejecuciones.
+\end{frame}
+\end{document}

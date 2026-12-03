@@ -1,0 +1,85 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C11 · Contrastes de medias y varianzas]{¿Los compiladores difieren en rapidez, en estabilidad o en ambas?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C11 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Contrastes de medias y varianzas\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · ¿Qué significa «mejor»?}
+Un compilador podría reducir la media del tiempo y aumentar su variabilidad. El equipo ha planteado dos preguntas bilaterales distintas:
+\[
+ H_{0,\mu}:\mu_A-\mu_B=0,\qquad
+ H_{0,\sigma}:\sigma_A^2/\sigma_B^2=1 .
+\]
+¿Qué mediciones hacen falta para cada pregunta? ¿Se ejecutaron las dos versiones sobre archivos distintos o sobre los mismos?
+\end{frame}
+\begin{frame}{Grupos independientes · Comparar medias con Welch}
+Con archivos independientes en grupos aproximadamente normales, se observan los resúmenes de C08:
+\begin{center}\begin{tabular}{lrrr}\toprule
+Versión & $n$ & Media (ms) & Desv. estándar (ms)\\\midrule
+A &16&41&8\\ B &25&38&6\\\bottomrule\end{tabular}\end{center}
+Para $H_{0,\mu}$, $t=(41-38)/\sqrt{64/16+36/25}=1{,}286$. Los grados de libertad aproximados de Welch son 25,67.\par\bigskip
+\textbf{Ejercicio.} Con una alternativa bilateral y $\alpha=0{,}05$, comparen $|t|$ con 2,057. ¿Qué esperan encontrar en el intervalo de C08?
+\end{frame}
+\begin{frame}{Coherencia entre intervalo y contraste}
+El valor p bilateral de Welch es aproximadamente $0{,}210$. Al nivel de 5\,\% no se rechaza la igualdad. El intervalo correspondiente para $\mu_A-\mu_B$ fue $[-1{,}80,7{,}80]$ ms e incluye cero.\par\bigskip
+\textbf{En parejas.} Para considerar equivalentes ambas versiones, ingeniería exige una diferencia absoluta menor que 1 ms. ¿Qué parte del intervalo queda fuera de esa franja? ¿Basta el resultado anterior para declarar equivalencia?
+\end{frame}
+\begin{frame}{Emparejar cambia el error estándar}
+El intervalo se extiende fuera de $[-1,1]$ ms. El contraste anterior no establece equivalencia.\par\bigskip
+En otro estudio ambas versiones procesan cada archivo. Para cinco archivos independientes se obtuvieron diferencias $A-B$ de $2,4,4,6,4$ ms. Bajo normalidad de las diferencias, el contraste pareado trata cada diferencia como una observación.
+\[
+ t=\frac{\bar d-0}{s_d/\sqrt5}=\frac{4}{\sqrt{2/5}}=6{,}325.
+\]
+\textbf{Ejercicio.} Usen $t_{0{,}975;4}=2{,}776$. Redacten la conclusión con su dirección y unidad.
+\end{frame}
+\begin{frame}{Rapidez en los archivos emparejados}
+El valor p bilateral es aproximadamente 0,0032. Encontramos evidencia de una diferencia media en el diseño pareado. El ahorro medio estimado al usar B es 4 ms, con intervalo de 95\,\% entre 2,24 y 5,76 ms.\par\bigskip
+Este es un estudio distinto del de los grupos independientes. Antes de atribuir el cambio en la evidencia a una técnica estadística, comparen archivos, condiciones y estimaciones.
+\end{frame}
+\begin{frame}{Estabilidad · Contraste bilateral de varianzas}
+Dos entornos independientes bajo normalidad dan $n_C=n_D=10$, $s_C=6$ y $s_D=3$ ms. En C04, el cociente observado fue $f=4$ frente a $F_{9,9}$ bajo igualdad.
+\[
+ p_{\mathrm{bilateral}}=2\min\{\Pr(F\le f),\Pr(F\ge f)\}\approx0{,}0510 .
+\]
+Esta prueba asigna igual nivel a las dos colas. La forma de F depende de la normalidad de los grupos.\par\bigskip
+\textbf{Aplicación.} Decidan al nivel de 5\,\%. ¿Cómo comunicarían el efecto observado aunque el valor p quede cerca del corte?
+\end{frame}
+\begin{frame}{Traducir el cociente a un rango de efectos}
+Con los cuantiles 0,2484 y 4,0260 de C04, el intervalo bilateral de 95\,\% del cociente poblacional es
+\[
+ [4/4{,}0260,\;4/0{,}2484]\approx[0{,}994,\;16{,}10].
+\]
+Se observó una varianza cuatro veces mayor en C. La incertidumbre incluye igualdad y también incrementos grandes. Eviten redondear el límite inferior a 1 antes de comparar con el valor nulo.
+\end{frame}
+\begin{frame}{Taller · Auditar una decisión de despliegue}
+El informe dice: «el valor p de Welch fue 0,210; ambos compiladores son intercambiables. En el ensayo de estabilidad, C fue el doble de variable».
+\begin{enumerate}
+\item Reescriban la primera afirmación con una diferencia y su intervalo. Indiquen qué margen técnico faltaría si se quisiera declarar equivalencia.
+\item Especifiquen a qué magnitud se refiere «el doble». Calculen la razón tanto para desviaciones como para varianzas.
+\item Propongan un registro mínimo que permita detectar emparejamiento, valores atípicos y cambios de carga.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · Dos resultados para dos decisiones}
+El ahorro estimado fue 3 ms en el ensayo independiente, con valores compatibles a ambos lados de cero. Aun con un margen prefijado de 1 ms, los datos son demasiado imprecisos para establecer equivalencia.\par\bigskip
+La desviación muestral de C duplica la de D y su varianza la cuadruplica. Conserven tiempos individuales, archivo, versión, orden de ejecución y carga. Esto permite revisar dependencia y atípicos antes de interpretar la comparación F.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 10.5 y 10.10, pp. 342–349 y 366–369.\par\medskip
+¿Qué cambia en el contraste cuando las observaciones están emparejadas?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Elegir por pregunta y diseño}
+\begin{center}\begin{tabular}{ll}\toprule
+Pregunta y unidad independiente & Procedimiento trabajado\\\midrule
+Media, grupos independientes & Welch\\
+Media, archivos emparejados & t sobre diferencias\\
+Varianza, grupos normales independientes & F sobre el cociente\\\bottomrule\end{tabular}\end{center}
+\textbf{Salida.} Un informe conserva un único valor p y dos medias. Escriban dos preguntas que harían antes de autorizar un despliegue.
+\end{frame}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C03 · Muestras normales pequeñas]{¿Qué revelan cinco mediciones de un reloj?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C03 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Muestras normales pequeñas\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · ¿Qué cambia cuando la escala es desconocida?}
+Un laboratorio compara un reloj con una referencia. El error firmado, en microsegundos, fue
+\[8,\quad 9,\quad 10,\quad 11,\quad 12.\]
+Cada lectura proviene de un reinicio independiente. Modelaremos los errores como normales con media $\mu$ y varianza $\sigma^2$.\par\bigskip
+\textbf{Pregunta.} Si la calibración esperada es $\mu=9$, ¿qué tan lejos queda la media observada? ¿Qué necesitaríamos para expresar esa distancia en errores estándar?
+\end{frame}
+\begin{frame}{¿Por qué quedan cuatro grados de libertad?}
+La media es $10$. Al restarla, los residuos son $-2,-1,0,1,2$. Su suma es cero: conocidos los cuatro primeros, el quinto queda determinado.
+\[
+ S^2=\frac{\sum_i(X_i-\bar X)^2}{n-1},
+ \qquad s^2=\frac{4+1+0+1+4}{4}=2{,}5\;\mu\mathrm{s}^2.
+\]
+\textbf{Aplicación.} Si se agregan $3\,\mu\mathrm{s}$ a cada lectura, recalculen la media y predigan el cambio en $s^2$. Justifiquen la respuesta con los residuos.
+\end{frame}
+\begin{frame}{Una suma de cuadrados con distribución conocida}
+La media trasladada es 13. Los residuos y su suma de cuadrados se conservan.\par\bigskip
+Al estandarizar las $n$ lecturas normales independientes se obtiene un vector normal con covarianza identidad. En una base ortonormal con primer eje paralelo a $(1,\ldots,1)$, la primera coordenada mide la media. Las $n-1$ restantes son normales estándar independientes y miden los residuos.
+\[
+ U=\frac{\sum_i(X_i-\bar X)^2}{\sigma^2}
+ =\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.
+\]
+La suma de cuadrados residuales es independiente de la media.
+\end{frame}
+\begin{frame}{Leer un cuantil de ji-cuadrado}
+Escribimos $q_p$ para el punto que deja probabilidad $p$ a su izquierda. Para $\chi^2_4$, $q_{0{,}95}=9{,}488$.\par\bigskip
+Si $\sigma^2=1\;\mu\mathrm{s}^2$, las cinco lecturas dan $u=4(2{,}5)/1=10$. Ese valor supera el percentil 95 del modelo.\par\bigskip
+\textbf{En parejas.} Repitan el cálculo bajo $\sigma^2=4\;\mu\mathrm{s}^2$. ¿En qué caso es más llamativa la dispersión por la cola superior?
+\end{frame}
+\begin{frame}{Cuando la escala se estima con las propias lecturas}
+Con $\sigma^2=4$ obtenemos $u=2{,}5$. La dispersión observada es más llamativa bajo la primera escala propuesta.\par\bigskip
+Para estudiar $\mu$, partimos de $Z=(\bar X-\mu)/(\sigma/\sqrt n)$. Bajo el modelo normal, $Z\sim N(0,1)$ y es independiente de $U$.
+\[
+ T=\frac{Z}{\sqrt{U/(n-1)}}=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.
+\]
+La incertidumbre del denominador ensancha las colas.
+\end{frame}
+\begin{frame}{El mismo nivel de cobertura con distintas colas}
+\centering
+\begin{tabular}{lrrr}\toprule
+Distribución & $t_4$ & $t_{15}$ & $N(0,1)$\\\midrule
+Percentil 97,5 & 2,776 & 2,131 & 1,960\\\bottomrule\end{tabular}\par\bigskip\raggedright
+Por simetría, el intervalo entre los cuantiles opuestos contiene el 95\,\% central. Al aumentar los grados de libertad, la t se aproxima a la normal estándar.\par\bigskip
+\textbf{Ejercicio.} Usen $\mu=9$, $\bar x=10$, $s^2=2{,}5$ y $n=5$. ¿Cae el valor de $T$ fuera del 95\,\% central?
+\end{frame}
+\begin{frame}{¿Cabe la calibración propuesta entre los valores habituales?}
+El error estándar estimado es $\sqrt{2{,}5/5}=0{,}707\,\mu\mathrm{s}$.
+\[
+ t_{\mathrm{obs}}=\frac{10-9}{0{,}707}\approx1{,}414.
+\]
+Queda entre $-2{,}776$ y $2{,}776$. Esas cinco lecturas son compatibles con $\mu=9$ según este criterio. Varios otros valores de $\mu$ también lo son.
+\end{frame}
+\begin{frame}{Taller · Un segundo reloj}
+Se hicieron nueve reinicios. El registro resume $\bar x=12\,\mu\mathrm{s}$ y $s=3\,\mu\mathrm{s}$.
+\begin{enumerate}
+\item Evalúen la media propuesta de $9\,\mu\mathrm{s}$ con el 95\,\% central de $t_8$; su extremo superior es 2,306.
+\item Comparen la dispersión con $\sigma^2=4$ usando el percentil 95 de $\chi^2_8$, igual a 15,507.
+\item Reescriban las conclusiones si las nueve lecturas se tomaron consecutivamente durante un único calentamiento. ¿Qué cambiarían en el experimento?
+\end{enumerate}
+\end{frame}
+\begin{frame}{Discusión del segundo reloj}
+\[
+ t_{\mathrm{obs}}=\frac{12-9}{3/\sqrt9}=3,\qquad
+ u_{\mathrm{obs}}=\frac{8(3^2)}{4}=18.
+\]
+El estadístico t cae fuera de la región central propuesta para la media. La dispersión supera el umbral superior de su modelo. Cada cálculo responde a una pregunta diferente.\par\bigskip
+Un calentamiento compartido puede producir deriva y dependencia. Repetir el ciclo con reinicios independientes y registrar la temperatura permitiría revisar ambos supuestos.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Secciones 8.5 y 8.6, pp. 243–251.\par\medskip
+¿Por qué cambia la distribución de la media estandarizada cuando se estima la escala?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · Elegir el pivote}
+Para una media normal con escala desconocida, el cociente usa $S/\sqrt n$ y se compara con una t. Para la varianza, la suma de cuadrados residuales se compara con una ji-cuadrado.\par\bigskip
+\textbf{Salida.} ¿Por qué los dos procedimientos usan $n-1$? Señalen en el conjunto de cinco lecturas dónde se perdió un grado de libertad.
+\end{frame}
+\end{document}

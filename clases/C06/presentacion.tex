@@ -1,0 +1,90 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{recursos/estilo-beamer.tex}
+\title[C06 · Momentos y máxima verosimilitud]{¿Cuántos trabajos llegan por minuto a una cola?}
+\begin{document}
+\begin{frame}[plain]
+  \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
+  {\color{Acento}\bfseries C06 · Inferencia estadística}\par\medskip
+  {\usebeamerfont{title}\inserttitle}\par\medskip
+Momentos y máxima verosimilitud\par\vfill
+  \insertauthor\par\insertinstitute
+\end{frame}
+\begin{frame}{Repaso · La tasa lleva una unidad}
+En cuatro ventanas disjuntas de un minuto se observaron $0,1,3,4$ trabajos. Modelamos las llegadas como un proceso de Poisson homogéneo con tasa $\lambda$ por minuto.\par\bigskip
+\textbf{En parejas.} ¿Qué significaría $\lambda=2$? ¿Obliga el modelo a que lleguen exactamente dos trabajos en cada minuto? Propongan una estimación con sus unidades.
+\end{frame}
+\begin{frame}{Igualar un momento observado a uno del modelo}
+Para una ventana de un minuto, $E_\lambda(X)=\lambda$. El método de momentos iguala el momento teórico con su análogo muestral.
+\[
+ E_\lambda(X)=\bar x\quad\Longrightarrow\quad
+ \widehat\lambda_{\mathrm{MM}}=(0+1+3+4)/4=2.
+\]
+\textbf{Ejercicio.} Si cada ventana hubiera durado medio minuto, ¿qué ecuación conectaría $E(X)$ con $\lambda$? ¿Cuánto estimarían con los mismos conteos?
+\end{frame}
+\begin{frame}{Construir una verosimilitud}
+En medio minuto, $E(X)=\lambda/2$; los mismos ocho trabajos en dos minutos dan cuatro por minuto.\par\bigskip
+Para las ventanas originales de un minuto, la independencia permite multiplicar probabilidades. Fijados los datos, queda una función del parámetro:
+\[
+ L(\lambda)=\prod_{i=1}^4\frac{e^{-\lambda}\lambda^{x_i}}{x_i!}
+ \ \propto\ e^{-4\lambda}\lambda^{8},\qquad \lambda\geq0.
+\]
+El factor omitido depende solo de los conteos observados.
+\end{frame}
+\begin{frame}{¿Qué tasa maximiza la verosimilitud?}
+Para $\lambda>0$, $\ell(\lambda)=\log L(\lambda)=-4\lambda+8\log\lambda+C$.
+\[
+ \ell'(\lambda)=-4+8/\lambda,\qquad
+ \ell''(\lambda)=-8/\lambda^2<0.
+\]
+El máximo ocurre en 2 trabajos/minuto. Como hubo llegadas, $L(0)=0$.\par\bigskip
+\textbf{Aplicación.} Si se observa un noveno trabajo en esas mismas ventanas, rehagan el cálculo. ¿Qué cambia en la log-verosimilitud?
+\end{frame}
+\begin{frame}{Los métodos pueden coincidir}
+El término $8\log\lambda$ pasa a $9\log\lambda$, y ambos métodos dan $9/4$ trabajos por minuto. La coincidencia depende del modelo.\par\bigskip
+\textbf{Contraejemplo.} Para $X_i$ independientes y uniformes en $[0,\theta]$, $E(X_i)=\theta/2$. En la muestra $1,2,3$, momentos da $2\bar x=4$. La verosimilitud es proporcional a $\theta^{-3}$ si $\theta\ge3$, y cero si $\theta<3$.\par\bigskip
+¿Dónde queda su máximo? Expliquen qué papel juega el soporte.
+\end{frame}
+\begin{frame}{Dos ventanas con exposiciones diferentes}
+En el modelo uniforme, el máximo es $\widehat\theta=3$: es el menor extremo que todavía admite todos los datos.\par\bigskip
+Volvamos a la cola. Un monitor estuvo activo durante 1 minuto y otro durante 9 minutos en periodos disjuntos. Registraron 4 y 9 llegadas.
+\[
+ (4/1+9/9)/2=2{,}5,\qquad (4+9)/(1+9)=1{,}3.
+\]
+¿Cuál de estas tasas maximiza la verosimilitud bajo intensidad constante? Derívenla usando $X_i\sim\operatorname{Pois}(\lambda t_i)$.
+\end{frame}
+\begin{frame}{El tiempo observado determina los pesos}
+Con ventanas independientes de duración conocida $t_i>0$,
+\[
+ \ell(\lambda)=\Big(\sum_i x_i\Big)\log\lambda-\lambda\sum_i t_i+C,\qquad
+ \widehat\lambda=\frac{\sum_i x_i}{\sum_i t_i}.
+\]
+La segunda regla da 1,3 trabajos/minuto. Es un promedio de tasas ponderado por exposición. En este modelo ambas reglas son insesgadas, pero la regla que ignora la duración da a un minuto el mismo peso que a nueve.
+\end{frame}
+\begin{frame}{Taller · El monitor pierde conexión}
+\centering
+\begin{tabular}{lrrr}\toprule
+Ventana & A & B & C\\\midrule
+Minutos efectivos de observación & 2 & 3 & 5\\
+Llegadas registradas & 1 & 0 & 9\\\bottomrule\end{tabular}\par\bigskip\raggedright
+\begin{enumerate}
+\item Estimen la tasa común y el número esperado de llegadas en los próximos cuatro minutos.
+\item Tras C, el monitor quedó desconectado seis minutos. Comparen ignorar ese periodo con registrarlo como seis minutos de cero llegadas.
+\item ¿Qué valor maximizaría la verosimilitud si todos los conteos observados fueran cero? Trabajen con $\lambda\geq0$.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Resolución · Un cero requiere observación}
+Diez trabajos en diez minutos efectivos dan $\widehat\lambda=1$. En cuatro minutos con el mismo régimen se estiman cuatro llegadas esperadas.\par\bigskip
+Si se imputan seis minutos silenciosos, el denominador aumenta y la estimación baja a $10/16=0{,}625$. La desconexión dejó el conteo desconocido. Además, si falló por sobrecarga, los periodos visibles podrían representar mal la tasa global.\par\bigskip
+Con cero llegadas en tiempo total $T>0$, $L(\lambda)=e^{-\lambda T}$ decrece y alcanza su máximo en $\lambda=0$.
+\end{frame}
+\begin{frame}{Lectura para profundizar}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª edición, Pearson, 2012.\par\bigskip
+Sección 9.14, pp. 307–312. Para el método de momentos, véanse también los ejercicios de repaso de las pp. 314–315.\par\medskip
+¿Qué cambia en la verosimilitud si las ventanas tienen distinta duración?\par\bigskip
+Los datos y actividades de esta clase son ejemplos ficticios elaborados para el curso.
+\end{frame}
+\begin{frame}{Cierre · ¿Qué se necesita además del conteo?}
+La tasa estimada es trabajos divididos por tiempo observado. Momentos usa una igualdad de esperanzas. Máxima verosimilitud elige el parámetro que maximiza la probabilidad conjunta de los datos discretos o la densidad conjunta de los datos continuos.\par\bigskip
+\textbf{Salida.} Indiquen qué cambiaría en el informe si la tasa durante el día fuera sistemáticamente distinta de la tasa nocturna.
+\end{frame}
+\end{document}

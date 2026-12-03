@@ -8,21 +8,20 @@ Preparar 12 clases de 120 minutos para ciencias de la computación. La secuencia
 | --- | --- | --- | --- |
 | Muestreo | C01 | ¿Qué proporción de los respaldos puede restaurarse? Población, marco, sorteo reproducible sin reemplazo y ponderación por estratos. | [PDF](clases/C01/presentacion.pdf) · [TeX](clases/C01/presentacion.tex) revisados |
 | Muestreo | C02 | ¿Cuánto cambia el promedio al repetir un benchmark? Distribución muestral, normal, error estándar y teorema del límite central. | [PDF](clases/C02/presentacion.pdf) · [TeX](clases/C02/presentacion.tex) revisados |
-| Muestreo | C03 | ¿Cómo cambia la estimación de la variabilidad con pocos ensayos? Distribuciones de la varianza y de la media estandarizada bajo normalidad; ji-cuadrado, t y su relación con la normal. | Siguiente |
-| Muestreo | C04 | ¿Es una implementación más variable que otra? Cociente de varianzas, distribución F y lectura de cuantiles. | Pendiente |
-| Estimación | C05 | ¿Qué estimador elegir al repetir una medición? Sesgo, varianza, error cuadrático medio y consistencia. | Pendiente |
-| Estimación | C06 | ¿Cómo estimar la tasa de llegada de trabajos? Métodos de momentos y de máxima verosimilitud. | Pendiente |
-| Estimación | C07 | ¿Con qué precisión conocemos un parámetro del sistema? Cobertura, amplitud e intervalos para una media, una proporción y una varianza. | Pendiente |
-| Estimación | C08 | ¿Cuánto cambió el servicio entre versiones? Intervalos para diferencias de medias y proporciones, diseños independientes y pareados. | Pendiente |
-| Contrastes | C09 | ¿Qué evidencia justificaría una alerta? Hipótesis, nivel, región de rechazo y valor p. | Pendiente |
-| Contrastes | C10 | ¿Detectaremos una degradación relevante? Contraste de una media, errores de tipo I y II, potencia y tamaño muestral. | Pendiente |
-| Contrastes | C11 | ¿Difieren dos implementaciones en tiempo o estabilidad? Contrastes para dos medias o dos varianzas y sus supuestos. | Pendiente |
-| Contrastes | C12 | ¿Cambió la frecuencia de fallos? Contrastes de una y dos proporciones e informe breve de evidencia. | Pendiente |
+| Muestreo | C03 | ¿Cómo cambia la estimación de la variabilidad con pocos ensayos? Distribuciones de la varianza y de la media estandarizada bajo normalidad; ji-cuadrado, t y su relación con la normal. | [PDF](clases/C03/presentacion.pdf) · [TeX](clases/C03/presentacion.tex) revisados |
+| Muestreo | C04 | ¿Es una implementación más variable que otra? Cociente de varianzas, distribución F y lectura de cuantiles. | [PDF](clases/C04/presentacion.pdf) · [TeX](clases/C04/presentacion.tex) revisados |
+| Estimación | C05 | ¿Qué estimador elegir al repetir una medición? Sesgo, varianza, error cuadrático medio y consistencia. | [PDF](clases/C05/presentacion.pdf) · [TeX](clases/C05/presentacion.tex) revisados |
+| Estimación | C06 | ¿Cómo estimar la tasa de llegada de trabajos? Métodos de momentos y de máxima verosimilitud. | [PDF](clases/C06/presentacion.pdf) · [TeX](clases/C06/presentacion.tex) revisados |
+| Estimación | C07 | ¿Con qué precisión conocemos un parámetro del sistema? Cobertura, amplitud e intervalos para una media, una proporción y una varianza. | [PDF](clases/C07/presentacion.pdf) · [TeX](clases/C07/presentacion.tex) revisados |
+| Estimación | C08 | ¿Cuánto cambió el servicio entre versiones? Intervalos para diferencias de medias y proporciones, diseños independientes y pareados. | [PDF](clases/C08/presentacion.pdf) · [TeX](clases/C08/presentacion.tex) revisados |
+| Contrastes | C09 | ¿Qué evidencia justificaría una alerta? Hipótesis, nivel, región de rechazo y valor p. | [PDF](clases/C09/presentacion.pdf) · [TeX](clases/C09/presentacion.tex) revisados |
+| Contrastes | C10 | ¿Detectaremos una degradación relevante? Contraste de una media, errores de tipo I y II, potencia y tamaño muestral. | [PDF](clases/C10/presentacion.pdf) · [TeX](clases/C10/presentacion.tex) revisados |
+| Contrastes | C11 | ¿Difieren dos implementaciones en tiempo o estabilidad? Contrastes para dos medias o dos varianzas y sus supuestos. | [PDF](clases/C11/presentacion.pdf) · [TeX](clases/C11/presentacion.tex) revisados |
+| Contrastes | C12 | ¿Cambió la frecuencia de fallos? Contrastes de una y dos proporciones e informe breve de evidencia. | [PDF](clases/C12/presentacion.pdf) · [TeX](clases/C12/presentacion.tex) revisados |
 
 - [x] Identificar las tres unidades del syllabus y la edición disponible de Walpole.
 - [x] Compilar C01 y C02 con XeLaTeX, revisar las páginas y comprobar los cálculos.
-- [ ] Preparar C03. Derivar los pivotes bajo muestreo normal independiente, resolver un ejemplo con pocos ensayos y practicar la lectura de cuantiles.
-- [ ] Completar C04–C12 en el orden de la tabla. Para cerrar cada presentación, verificar los supuestos y las soluciones, compilar con el Makefile, revisar visualmente el PDF y enlazar la ficha en el calendario.
+- [x] Preparar C03–C12, verificar los ejemplos, compilar los PDF y enlazar las fichas desde el calendario.
 
 ## Después de las presentaciones
 
