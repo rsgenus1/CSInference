@@ -1,0 +1,147 @@
+\input{guias/estilo.tex}
+\newcommand{\guia}{Guía 3 · C09–C12 y ANOVA del syllabus}
+\hypersetup{pdftitle={Guía 3 · Pruebas de hipótesis y ANOVA},pdfauthor={Dr. José Alejandro Aburto}}
+\begin{document}
+\pdfbookmark[0]{Ejercicios}{ejercicios}
+{\sffamily\color{granate}\bfseries GUÍA 3 DE PRÁCTICA}\par\smallskip
+\titulo{Pruebas de hipótesis y ANOVA}
+{\small Unidad 3, pp. 16–21 del syllabus ICVI 501 (otoño de 2026). Lecturas indicadas allí: Walpole, 6.ª ed., cap. IX, p. 249; cap. X, pp. 290–300, 302–310 y 313–323. La semana de repaso también consigna pp. 143–336.\par \textit{Probabilidad y estadística para ingeniería y ciencias} (Walpole, Myers, Myers y Ye), 9.ª ed.: fundamentos y medias, §§ 10.1–10.6, pp. 319–354; proporciones y varianzas, §§ 10.8–10.10, pp. 361–369; ANOVA, §§ 13.1–13.3, pp. 507–516.}\par\medskip
+Resuelve primero los enunciados. En los desafíos encontrarás una pista antes del desarrollo en la sección de soluciones.\par\medskip
+\bloque{Formular hipótesis y leer la evidencia}{Ejercicios 1–10 · Distingue el criterio fijado antes de medir, el estadístico observado y la decisión.}
+
+\itemguia{1}{Se activa una alarma si hay evidencia de que la latencia media supera 120 ms. Formula las hipótesis de un contraste unilateral e identifica la frontera usada para calibrarlo.}
+
+\itemguia{2}{Una actualización puede empeorar o mejorar el tiempo medio respecto de 50 ms. Formula hipótesis acordes con la búsqueda de cualquier cambio.}
+
+\itemguia{3}{Una alarma rechaza que una red cumple su meta cuando en realidad sí la cumple. Clasifica el error y describe el otro posible error de decisión.}
+
+\itemguia{4}{Un diseño tiene nivel $0{,}01$ y potencia $0{,}85$ para una degradación de 6 ms. Indica la probabilidad de omitir esa degradación y qué dato falta para una de 2 ms.}
+
+\itemguia{5}{En una prueba se observa valor $p=0{,}032$. Indica la decisión a niveles 0,05 y 0,01 e interpreta el valor para una nula simple.}
+
+\itemguia{6}{Bajo la nula, $Z$ tiene distribución normal estándar. La prueba rechaza si $|Z|>1{,}96$. Halla el nivel con $\Phi(1{,}96)=0{,}975$.}
+
+\itemguia{7}{Un informe dice «aceptamos que el sistema cumple» porque $p=0{,}41$ en una prueba de deterioro. Redacta una conclusión ajustada para $\alpha=0{,}05$.}
+
+\itemguia{8}{En $n=4$ ensayos independientes se contrasta $p=1/2$ frente a $p>1/2$. Para $X=4$ éxitos calcula el valor p exacto y decide al 5\,\%.}
+
+\itemguia{9}{\textbf{Desafío.} Un equipo observa primero el signo de $Z$ y luego elige la cola que da el menor valor p unilateral. Si compara ese valor con 0,05, calcula el nivel real bajo una nula normal simétrica.}
+
+\itemguia{10}{Un contraste bilateral y un intervalo bilateral del 95\,\% se construyen por el mismo método. El intervalo para $\mu_A-\mu_B$ es $(-3,1)$ ms. Decide sobre igualdad al 5\,\% y comenta si el intervalo demuestra equivalencia dentro de $\pm2$ ms.}
+\clearpage
+\bloque{Medias, potencia y varianzas}{Ejercicios 11–20 · Usa muestras normales. Salvo en el ejercicio pareado, las muestras de grupos distintos son independientes.}
+
+\itemguia{11}{Para $H_0:\mu=80$ frente a $\mu>80$, se conoce $\sigma=12$, $n=36$ y $\bar x=84$. Calcula $z$ y decide al 5\,\% con valor crítico 1,645.}
+
+\itemguia{12}{Para una alarma de cola superior con $\mu_0=50$, $\sigma=10$, $n=25$ y $\alpha=0{,}05$, encuentra el umbral de la media usando $z_{0{,}95}=1{,}645$.}
+
+\itemguia{13}{Conserva el diseño del ejercicio 12. Calcula la potencia cuando $\mu=55$ usando $\Phi(0{,}855)\approx0{,}804$.}
+
+\itemguia{14}{\textbf{Desafío.} Una prueba superior con $\sigma=8$ debe detectar un aumento de 4 ms con potencia de al menos 0,80 al nivel 0,05. Usa $z_{0{,}95}=1{,}645$ y $z_{0{,}80}=0{,}842$. Halla el menor tamaño.}
+
+\itemguia{15}{Para $n=9$ tiempos normales, $\bar x=22$ y $s=3$. Contrasta $\mu=20$ frente a $\mu\ne20$ al 5\,\%, con $t_{0{,}975;8}=2{,}306$.}
+
+\itemguia{16}{En seis pares de corridas, el ahorro medio de la versión nueva es 3 ms y la desviación de las diferencias es 3 ms. Con diferencias normales independientes entre pares, contrasta ahorro positivo al 5\,\% usando $t_{0{,}95;5}=2{,}015$.}
+
+\itemguia{17}{En A y B se tienen medias 55 y 50, tamaños 10 y 15, y varianzas muestrales 40 y 15. Sin asumir varianzas iguales, contrasta igualdad de medias bilateralmente al 5\,\%. Usa el valor crítico de Welch aproximado 2,15.}
+
+\itemguia{18}{Dos muestras normales tienen tamaños 6 y 8 y varianzas 18 y 4. Contrasta $H_0:\sigma_A^2=\sigma_B^2$ frente a $\sigma_A^2>\sigma_B^2$ al 5\,\%. Usa $F_{0{,}95;5,7}=3{,}972$.}
+
+\itemguia{19}{Para una muestra normal de 16 mediciones, $s^2=18$. ¿Hay evidencia al 5\,\% de que la varianza supera 10? Usa $\chi^2_{0{,}95;15}=24{,}996$.}
+
+\itemguia{20}{Un equipo observa que un grupo tiene mayor varianza muestral y pone ese grupo en el numerador. Luego usa el cuantil superior 0,95 para anunciar una diferencia en cualquier dirección al 5\,\%. Corrige el procedimiento.}
+\clearpage
+\bloque{Proporciones y ANOVA de un factor}{Ejercicios 21–30 · Para ANOVA considera errores independientes, normales y con varianza común, excepto cuando se pida examinar el diseño.}
+
+\itemguia{21}{De 200 paquetes independientes se pierden 30. Contrasta $p=0{,}10$ frente a $p>0{,}10$ con aproximación normal y valor crítico 1,645. Usa la escala que corresponde a la nula.}
+
+\itemguia{22}{En 12 operaciones independientes no se registran fallos. Contrasta $p=0{,}20$ frente a $p<0{,}20$ mediante la binomial exacta. Decide al 5\,\%.}
+
+\itemguia{23}{Dos servicios independientes presentan errores en 48 de 200 y 24 de 200 consultas. Contrasta igualdad de proporciones bilateralmente al 5\,\% usando $z_{0{,}975}=1{,}96$.}
+
+\itemguia{24}{En el ejercicio 23, ¿por qué se combinan los conteos al contrastar igualdad? ¿Qué cambiaría al estimar la diferencia con un intervalo usual de Wald?}
+
+\itemguia{25}{Una misma batería de archivos se procesa con dos detectores y se comparan las fracciones de aciertos. ¿Por qué es cuestionable la prueba para dos proporciones independientes? ¿Qué recuentos conservarías?}
+
+\itemguia{26}{Se asignan al azar 24 máquinas a tres planificadores, ocho por grupo. Para un ANOVA de un factor formula las hipótesis sobre el tiempo medio y explica el alcance del rechazo.}
+
+\itemguia{27}{Un ANOVA con cuatro grupos y 20 observaciones da suma de cuadrados entre grupos 72 y residual 64. Obtén grados de libertad, cuadrados medios y estadístico F.}
+
+\itemguia{28}{\textbf{Desafío.} Las duraciones de tres algoritmos en máquinas distintas son $(2,4)$, $(4,6)$ y $(6,8)$ segundos. Construye las sumas de cuadrados del ANOVA, calcula F y decide al 5\,\% con $F_{0{,}95;2,3}=9{,}552$.}
+
+\itemguia{29}{Cada uno de tres algoritmos se prueba repetidamente en una única máquina distinta. Se anuncia que las diferencias entre tiempos medios se deben al algoritmo. Diagnostica el problema y rediseña el experimento.}
+
+\itemguia{30}{En un ensayo con tres grupos independientes de igual tamaño, las medias son 12, 15 y 18 ms. Si se restan 10 ms a todos los datos, ¿qué cambia en la tabla ANOVA y en la decisión? Razona sin recalcular la tabla.}
+\clearpage
+\pdfbookmark[0]{Soluciones}{soluciones}
+\renewcommand{\espacioposterior}{}
+\color{respuesta}
+\titulo{Soluciones · 1–10}
+\bloque{Formular hipótesis y leer la evidencia}{}
+
+\itemguia{1}{$H_0:\mu\le120$ frente a $H_1:\mu>120$. En el modelo usual de localización la probabilidad de falsa alarma dentro de $H_0$ es máxima en $\mu=120$.}
+
+\itemguia{2}{$H_0:\mu=50$ y $H_1:\mu\ne50$. Cambios hacia arriba y hacia abajo aportan evidencia, así que corresponde una prueba bilateral.}
+
+\itemguia{3}{Es un error de tipo I. El de tipo II ocurre si la red excede el límite y los datos no llevan a activar la alarma.}
+
+\itemguia{4}{Para 6 ms la probabilidad de omisión es $\beta=1-0{,}85=0{,}15$. Para 2 ms hace falta evaluar la potencia del diseño en esa alternativa.}
+
+\itemguia{5}{Se rechaza al nivel 0,05 y se mantiene sin rechazar al 0,01. Bajo la nula, la probabilidad de un resultado al menos tan extremo en el sentido definido por la prueba es 0,032.}
+
+\itemguia{6}{Las dos colas aportan $0{,}025$ cada una; por tanto, $\alpha=2(0{,}025)=0{,}05$.}
+
+\itemguia{7}{La muestra no aporta evidencia suficiente de deterioro al nivel del 5\,\%. Para sostener cumplimiento conviene definir un margen operativo y diseñar un procedimiento que permita respaldarlo.}
+
+\itemguia{8}{La cola es $P_{1/2}(X\ge4)=(1/2)^4=0{,}0625$. Incluso cuatro éxitos resultan insuficientes para rechazar con esa regla al 5\,\%.}
+
+\itemguia{9}{\pista{Dibuja todas las regiones que producirían rechazo antes de saber el signo de los datos.}Con esa selección se rechaza si $Z>1{,}645$ o $Z<-1{,}645$. Las regiones son disjuntas y suman una probabilidad aproximada de $0{,}10$.}
+
+\itemguia{10}{Cero pertenece al intervalo, de modo que el contraste no rechaza igualdad. El intervalo incluye diferencias inferiores a $-2$ ms y por sí solo no establece la equivalencia solicitada.}
+\clearpage
+\titulo{Soluciones · 11–20}
+\bloque{Medias, potencia y varianzas}{}
+
+\itemguia{11}{El error estándar es $12/6=2$ y $z=(84-80)/2=2$. Como supera 1,645, se rechaza la nula a favor de un aumento de la media.}
+
+\itemguia{12}{Bajo la frontera, el error estándar es 2. El umbral es $50+1{,}645(2)=53{,}29$. La alarma se activa al superar ese valor.}
+
+\itemguia{13}{Bajo la alternativa el umbral equivale a $(53{,}29-55)/2=-0{,}855$. La probabilidad de superarlo es $\Phi(0{,}855)\approx0{,}804$.}
+
+\itemguia{14}{\pista{Expresa la potencia como la probabilidad de superar, bajo la alternativa, el corte fijado con la media nula.}La condición es $4\sqrt n/8-1{,}645\ge0{,}842$. Así $n\ge[(1{,}645+0{,}842)8/4]^2\approx24{,}74$, por lo que se requieren 25 mediciones.}
+
+\itemguia{15}{$t=(22-20)/(3/3)=2$. Como $|t|<2{,}306$, falta evidencia para rechazar igualdad con 20 al nivel fijado.}
+
+\itemguia{16}{Bajo la frontera $\mu_d=0$ se obtiene $t=3/(3/\sqrt6)=\sqrt6\approx2{,}449$. Supera 2,015 y respalda un ahorro medio positivo.}
+
+\itemguia{17}{El error estándar es $\sqrt{40/10+15/15}=\sqrt5$. El estadístico es $5/\sqrt5=2{,}236$. Al superar 2,15 en valor absoluto, se rechaza la igualdad de medias.}
+
+\itemguia{18}{Con A en el numerador, $F=18/4=4{,}5$. Supera el cuantil de cola superior, lo que respalda mayor variabilidad de A.}
+
+\itemguia{19}{Bajo la frontera $\sigma^2=10$, el estadístico vale $15(18)/10=27$. Como $27>24{,}996$, se rechaza la frontera a favor de una varianza superior.}
+
+\itemguia{20}{Fija A/B antes de mirar los datos. Para una prueba bilateral de colas iguales compara el cociente con los cuantiles 0,025 y 0,975 de $F_{n_A-1,n_B-1}$. Elegir el numerador con los datos modifica la región de rechazo.}
+\clearpage
+\titulo{Soluciones · 21–30}
+\bloque{Proporciones y ANOVA de un factor}{}
+
+\itemguia{21}{$EE_0=\sqrt{0{,}1(0{,}9)/200}=0{,}02121$ y $z=(0{,}15-0{,}10)/EE_0\approx2{,}36$. Se rechaza al 5\,\%. Bajo la nula los conteos esperados son 20 y 180.}
+
+\itemguia{22}{La cola inferior es $P(X=0)=0{,}8^{12}\approx0{,}0687$. Es mayor que 0,05; el resultado no basta para establecer una reducción al nivel propuesto.}
+
+\itemguia{23}{La estimación común bajo la nula es $72/400=0{,}18$. El error estándar es $\sqrt{0{,}18(0{,}82)/100}=0{,}0384$. El valor $z=0{,}12/0{,}0384\approx3{,}12$ lleva a rechazar igualdad.}
+
+\itemguia{24}{Bajo igualdad hay una probabilidad común y ambos grupos informan sobre ella. En el intervalo sin restricción se estima por separado la varianza binomial de cada proporción y se suman las contribuciones.}
+
+\itemguia{25}{Los dos resultados por archivo están emparejados. Conserva la tabla de pares de aciertos y fallos, en particular los dos conteos discordantes, que indican qué detector acierta cuando el otro falla.}
+
+\itemguia{26}{$H_0:\mu_1=\mu_2=\mu_3$ frente a que al menos dos medias difieren. El rechazo global por sí solo no identifica el par responsable.}
+
+\itemguia{27}{Entre grupos hay $4-1=3$ grados y dentro $20-4=16$. Los cuadrados medios son $72/3=24$ y $64/16=4$. Así $F=24/4=6$.}
+
+\itemguia{28}{\pista{Calcula primero cuánto se aleja cada media de la general y luego cuánto se aleja cada duración de su media de grupo.}Las medias son 3, 5 y 7; la general es 5. Entre grupos: $2[(3-5)^2+(5-5)^2+(7-5)^2]=16$. Dentro: seis residuos de magnitud 1 dan 6. Así $F=(16/2)/(6/3)=4<9{,}552$. La evidencia es insuficiente.}
+
+\itemguia{29}{Algoritmo y máquina están confundidos; repetir corridas en la misma máquina aporta poca información sobre la variación entre máquinas. Asigna aleatoriamente varias máquinas a cada algoritmo o prueba todos los algoritmos en cada máquina y analiza por bloques.}
+
+\itemguia{30}{Las medias y la media general bajan 10 ms. Cada desviación respecto de la media de grupo y cada diferencia entre media de grupo y media general se conservan. Las sumas de cuadrados, grados, F, valor p y decisión permanecen iguales.}
+\end{document}

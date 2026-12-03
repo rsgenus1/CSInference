@@ -1,0 +1,22 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=19mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{granate}{HTML}{942533}
+\definecolor{respuesta}{gray}{0.32}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Inferencia estadística}
+\fancyhead[R]{\small\sffamily\guia}
+\fancyfoot[L]{\footnotesize\sffamily Universidad Autónoma de Chile · Dr. José Alejandro Aburto}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\titulo}[1]{{\Large\sffamily\bfseries #1}\par\medskip}
+\newcommand{\bloque}[2]{{\large\sffamily\bfseries #1}\par{\small #2}\par\smallskip}
+\newcommand{\espacioposterior}{\vfill}
+\newcommand{\itemguia}[2]{\par\addvspace{7pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\bfseries #1.}#2\par\espacioposterior}
+\newcommand{\pista}[1]{\textbf{Pista.} #1\par\nobreak\noindent\hspace*{2em}}

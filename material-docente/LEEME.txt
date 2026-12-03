@@ -12,3 +12,6 @@ Puedes leer los archivos .md con cualquier editor de texto.
 
 El calendario está en «curso/calendario.md». Los enunciados, los datos y
 los calificadores de las tareas están en «tareas», organizados de T01 a T06.
+
+En «guias» encontrarás tres guías de práctica, una por unidad. Cada PDF
+contiene 30 ejercicios y las soluciones al final.

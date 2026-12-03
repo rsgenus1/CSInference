@@ -37,6 +37,18 @@ El [calendario provisional](curso/calendario.md) distribuye las doce clases, tre
 | C11 | [Contrastes de medias y varianzas](material-docente/presentaciones/C11-contrastes-de-medias-y-varianzas.pdf) | [Ficha](clases/C11/README.md) · [Apunte](clases/C11/nota-docente.md) |
 | C12 | [Contrastes para proporciones](material-docente/presentaciones/C12-contrastes-para-proporciones.pdf) | [Ficha](clases/C12/README.md) · [Apunte](clases/C12/nota-docente.md) |
 
+## Guías de ejercicios
+
+Cada guía reúne 30 ejercicios originales de una unidad. Los enunciados aparecen primero y las soluciones, en gris, al final. En los ejercicios marcados **Desafío**, la solución empieza con una pista. Las páginas del syllabus corresponden a la sección IV del PDF de ICVI 501. Cada guía indica por separado las lecturas de Walpole en la edición citada por el syllabus y en la edición disponible para el curso.
+
+| Guía para descargar | Páginas del syllabus | Para practicar |
+| --- | --- | --- |
+| [G01 · Muestreo y distribuciones muestrales (PDF)](material-docente/guias/G01-muestreo.pdf) | 6–11 | Diseño muestral, distribución de la media, ji-cuadrado, t y F |
+| [G02 · Estimación puntual e intervalos (PDF)](material-docente/guias/G02-estimacion.pdf) | 11–16 | Sesgo y ECM, momentos, verosimilitud e intervalos de confianza |
+| [G03 · Pruebas de hipótesis y ANOVA (PDF)](material-docente/guias/G03-contrastes.pdf) | 16–21 | Errores, potencia, contrastes para medias, varianzas y proporciones, y ANOVA de un factor |
+
+En la descarga completa, abre la carpeta `material-docente/guias/`.
+
 ## Tareas y evaluaciones
 
 El [índice de las seis tareas de Python](tareas/README.md) indica cuándo abrir cada tarea, qué contenidos requiere y cómo calificarla. Cada carpeta T01–T06 reúne el enunciado, el CSV, la plantilla del estudiante, las pruebas y el calificador. La [T01](tareas/T01/README.md) repasa estadística descriptiva del curso previo. Los [controles y pruebas](evaluaciones/README.md) figuran en la planificación del semestre.
@@ -56,6 +68,7 @@ Si ya tienes una copia, ejecuta `git pull --ff-only` desde tu rama de trabajo an
 | --- | --- | --- |
 | Una presentación | `clases/Cxx/presentacion.tex` | Por ejemplo, `make presentacion CLASE=C01` actualiza el PDF en `material-docente/presentaciones/`. |
 | La preparación docente | La ficha y `nota-docente.md` de la clase. Actualiza también `curso/notas-docentes/Notas-docentes.tex` si cambia el apunte. | `make apuntes` genera el cuadernillo docente. |
+| Una guía de ejercicios | La fuente correspondiente en [guias/](guias/) | `make guias` actualiza los PDF de práctica. |
 | Una tarea | Los archivos de su carpeta en `tareas/` | Ejecuta `uv sync --locked` y las [pruebas de la tarea](tareas/README.md). |
 
 Las instrucciones de compilación y la plantilla Beamer están en la [guía de edición](AGENTS.md). Si cambias las diapositivas de muestra, actualiza las imágenes de portada con `make vistas-previas` (Poppler). Revisa los archivos modificados con `git status`, incluye la fuente y el PDF actualizado en el mismo commit y publica tu rama con `git push`.

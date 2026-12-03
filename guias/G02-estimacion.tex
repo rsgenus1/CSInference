@@ -1,0 +1,147 @@
+\input{guias/estilo.tex}
+\newcommand{\guia}{Guía 2 · C05–C08}
+\hypersetup{pdftitle={Guía 2 · Estimación puntual e intervalos},pdfauthor={Dr. José Alejandro Aburto}}
+\begin{document}
+\pdfbookmark[0]{Ejercicios}{ejercicios}
+{\sffamily\color{granate}\bfseries GUÍA 2 DE PRÁCTICA}\par\smallskip
+\titulo{Estimación puntual e intervalos}
+{\small Unidad 2, pp. 11–16 del syllabus ICVI 501 (otoño de 2026). Lectura indicada allí: Walpole, 6.ª ed., caps. VIII–IX, pp. 238–287.\par \textit{Probabilidad y estadística para ingeniería y ciencias} (Walpole, Myers, Myers y Ye), 9.ª ed.: estimación puntual e intervalos, §§ 9.2–9.5, pp. 265–277; comparaciones y escalas, §§ 9.8–9.12, pp. 285–305; verosimilitud y momentos, pp. 307–315.}\par\medskip
+Resuelve primero los enunciados. En los desafíos encontrarás una pista antes del desarrollo en la sección de soluciones.\par\medskip
+\bloque{Elegir y comparar estimadores}{Ejercicios 1–10 · Distingue el parámetro, la regla de estimación y el valor observado. Usa ECM para el error cuadrático medio.}
+
+\itemguia{1}{Una muestra de 25 paquetes contiene 3 corruptos. Identifica el parámetro, el estimador usual y la estimación observada.}
+
+\itemguia{2}{Para medir una latencia media de 30 ms se usa una regla cuya esperanza es 31,5 ms. Calcula el sesgo e interpreta su signo.}
+
+\itemguia{3}{Un estimador tiene sesgo $-2$ ms y error estándar 3 ms. Calcula su ECM e indica sus unidades.}
+
+\itemguia{4}{Dos estimadores insesgados de una media tienen varianzas 9 y 4. ¿Cuál elegirías bajo pérdida cuadrática? Cuantifica la reducción relativa del riesgo.}
+
+\itemguia{5}{Bajo una carga fija, A tiene varianza 5 y sesgo cero; B tiene varianza 2 y sesgo 1. Compara sus ECM y explica si la elección se extiende automáticamente a otras cargas.}
+
+\itemguia{6}{Sean $X_1,X_2$ independientes con media $\mu$ y varianza 16. Calcula la esperanza y la varianza de $(X_1+3X_2)/4$.}
+
+\itemguia{7}{Una proporción se estima con el primer indicador $X_1$ de una muestra de $n$ ensayos Bernoulli independientes. Para $0<p<1$, examina insesgadez y consistencia.}
+
+\itemguia{8}{\textbf{Desafío.} Dos instrumentos independientes estiman la misma media sin sesgo y con varianzas 1 y 4. Encuentra el peso $w$ que minimiza la varianza de $wA+(1-w)B$.}
+
+\itemguia{9}{Si $X\sim\mathrm{Bin}(8,p)$, calcula el sesgo de $(X+1)/10$. ¿Para qué valor de $p$ desaparece?}
+
+\itemguia{10}{\textbf{Desafío.} Un estimador de $\mu$ tiene sesgo $1/n$ y varianza $4/n$. Demuestra que su ECM converge a cero. ¿Qué permite concluir sobre la consistencia?}
+\clearpage
+\bloque{Momentos y verosimilitud}{Ejercicios 11–20 · En cada modelo identifica las unidades del parámetro y el conjunto de valores posibles.}
+
+\itemguia{11}{En cuatro minutos independientes llegan 1, 4, 2 y 5 consultas. Bajo un modelo Poisson de tasa constante, estima la tasa por el primer momento.}
+
+\itemguia{12}{Método de momentos: los tiempos entre llegadas son exponenciales con tasa $\lambda$. Se observan 2, 1, 4 y 3 s. Usa $E(T)=1/\lambda$ para estimar la tasa.}
+
+\itemguia{13}{En un modelo uniforme entre 0 y $\theta$, el primer momento poblacional es $\theta/2$. Con datos 2, 6 y 7, estima $\theta$ por momentos.}
+
+\itemguia{14}{Para tres ensayos Bernoulli independientes se observa la secuencia éxito, fallo, éxito. Compara las verosimilitudes de $p=0{,}4$ y $p=0{,}7$.}
+
+\itemguia{15}{En 20 ensayos Bernoulli independientes se observan 5 éxitos. Deriva el estimador de máxima verosimilitud y evalúalo.}
+
+\itemguia{16}{En dos ventanas disjuntas de 2 y 8 minutos se registran 4 y 8 eventos Poisson. Estima la tasa común y el número esperado en los próximos 5 minutos.}
+
+\itemguia{17}{Durante 12 minutos observados no llega ningún evento. Maximiza la verosimilitud de una tasa Poisson $\lambda\ge0$. ¿Qué indica el resultado sobre futuros conteos?}
+
+\itemguia{18}{\textbf{Desafío.} Con muestras iid uniformes en $[0,\theta]$ se observan 2, 6 y 7. Obtén el estimador de máxima verosimilitud y compáralo con el de momentos del ejercicio 13.}
+
+\itemguia{19}{De diez minutos programados se pierden cuatro por desconexión del monitor. En los seis restantes se registran nueve trabajos. Estima la tasa durante la observación y explica cuándo extrapolarla.}
+
+\itemguia{20}{Una API alterna épocas de igual duración con tasas de 1 y 5 peticiones por minuto. Un equipo propone 3 como tasa para predecir cada época. ¿Qué predice correctamente y dónde falla?}
+\clearpage
+\bloque{Intervalos y decisiones de precisión}{Ejercicios 21–30 · Usa muestras aleatorias. Los cuantiles suministrados son de cola izquierda; los intervalos pedidos son bilaterales.}
+
+\itemguia{21}{Una muestra de 36 duraciones normales tiene media 52 ms y desviación poblacional conocida de 6 ms. Construye un intervalo del 95\,\% para la media con $z=1{,}96$.}
+
+\itemguia{22}{Una muestra normal de tamaño 10 tiene media 80 y desviación muestral 6. Calcula el intervalo del 95\,\% para $\mu$ usando $t_{0{,}975;9}=2{,}262$.}
+
+\itemguia{23}{Se obtiene un intervalo de confianza del 95\,\% de $(18,22)$ ms. Explica el 95\,\% a un colega que cree que el intervalo contiene al 95\,\% de las próximas mediciones.}
+
+\itemguia{24}{En 400 solicitudes independientes hay 80 errores. Calcula un intervalo normal aproximado del 95\,\% para la proporción y revisa los conteos que sustentan la aproximación.}
+
+\itemguia{25}{Con $\sigma=12$ ms conocida, ¿cuántas observaciones independientes se requieren para que el margen de un intervalo normal del 95\,\% sea a lo sumo 3 ms?}
+
+\itemguia{26}{\textbf{Desafío.} Para una muestra normal $n=11$, $s^2=9$ ms$^2$. Obtén el intervalo del 95\,\% de la varianza usando los cuantiles $\chi^2_{0{,}025;10}=3{,}247$ y $\chi^2_{0{,}975;10}=20{,}483$.}
+
+\itemguia{27}{En grupos normales independientes, A tiene media 26, $\sigma_A=4$ y $n_A=16$; B tiene media 23, $\sigma_B=6$ y $n_B=36$. Calcula un intervalo del 95\,\% para $\mu_A-\mu_B$.}
+
+\itemguia{28}{En cinco archivos se miden los ahorros base menos nueva versión: $1,2,3,4,5$ ms. Suponiendo diferencias normales e independientes entre archivos, calcula un intervalo del 95\,\% con $t_{0{,}975;4}=2{,}776$.}
+
+\itemguia{29}{En dos muestras independientes A y B fallan 60 de 200 y 40 de 200 solicitudes. Construye un intervalo normal aproximado del 95\,\% para $p_A-p_B$ e interpreta el signo.}
+
+\itemguia{30}{\textbf{Desafío.} Dos versiones se prueban en los mismos 16 archivos. En ambas $s=10$ ms y la correlación muestral es $0{,}8$. El ahorro medio es 4 ms. Contrasta los errores estándar pareado e independiente y calcula el intervalo pareado del 95\,\% ($t_{0{,}975;15}=2{,}131$, diferencias normales).}
+\clearpage
+\pdfbookmark[0]{Soluciones}{soluciones}
+\renewcommand{\espacioposterior}{}
+\color{respuesta}
+\titulo{Soluciones · 1–10}
+\bloque{Elegir y comparar estimadores}{}
+
+\itemguia{1}{$p$ es la probabilidad de corrupción. Si $X$ cuenta paquetes corruptos, el estimador es $X/25$ y la estimación es $3/25=0{,}12$.}
+
+\itemguia{2}{El sesgo es $31{,}5-30=1{,}5$ ms. Al repetir el procedimiento la regla sobrestima la latencia media en promedio.}
+
+\itemguia{3}{$\mathrm{ECM}=\operatorname{Var}+\mathrm{sesgo}^2=3^2+(-2)^2=13$ ms$^2$.}
+
+\itemguia{4}{El segundo tiene ECM 4 frente a 9. La reducción relativa es $(9-4)/9\approx55{,}6\,\%$.}
+
+\itemguia{5}{Los ECM son 5 y $2+1^2=3$. B es preferible en la carga estudiada. Se necesitan los sesgos y las varianzas en otras cargas para comparar allí.}
+
+\itemguia{6}{La esperanza es $(1+3)\mu/4=\mu$. La varianza es $(1^2+3^2)16/4^2=10$.}
+
+\itemguia{7}{$E(X_1)=p$. Su distribución permanece Bernoulli al crecer $n$; para $\varepsilon<\min(p,1-p)$ siempre se cumple $|X_1-p|>\varepsilon$. El estimador es insesgado e inconsistente.}
+
+\itemguia{8}{\pista{Expresa la varianza en función de un solo peso; el otro ya está determinado.}La varianza es $w^2+4(1-w)^2$. Al resolver $2w-8(1-w)=0$ resulta $w=0{,}8$. La segunda derivada es positiva y la varianza mínima es $0{,}8$.}
+
+\itemguia{9}{Su esperanza es $(8p+1)/10$ y el sesgo es $(1-2p)/10$. Es cero cuando $p=0{,}5$.}
+
+\itemguia{10}{\pista{Usa la desigualdad de Markov sobre el error al cuadrado.}El ECM es $4/n+1/n^2\to0$. Para todo $\varepsilon>0$, $P(|T_n-\mu|\ge\varepsilon)\le\mathrm{ECM}/\varepsilon^2\to0$, por lo que es consistente.}
+\clearpage
+\titulo{Soluciones · 11–20}
+\bloque{Momentos y verosimilitud}{}
+
+\itemguia{11}{Para ventanas de un minuto $E(X)=\lambda$. La media observada es $12/4=3$, así que la estimación es de 3 consultas por minuto.}
+
+\itemguia{12}{La espera media es $10/4=2{,}5$ s. Igualar $1/\lambda$ a la media da $\hat\lambda=0{,}4$ llegadas por segundo.}
+
+\itemguia{13}{$\bar x=5$ y $\hat\theta=2\bar x=10$. Este extremo superior es compatible con el máximo observado, 7.}
+
+\itemguia{14}{Para esa secuencia $L=p^2(1-p)$. Los valores son $0{,}096$ y $0{,}147$. Los datos favorecen $0{,}7$ entre las dos opciones.}
+
+\itemguia{15}{La log-verosimilitud salvo constante es $5\log p+15\log(1-p)$. Su derivada es $5/p-15/(1-p)$. Se anula en $p=5/20=0{,}25$ y la segunda derivada es negativa.}
+
+\itemguia{16}{La log-verosimilitud variable es $12\log\lambda-10\lambda$. Su máximo está en $12/10=1{,}2$ por minuto. En cinco minutos se esperan $5(1{,}2)=6$ eventos.}
+
+\itemguia{17}{$L(\lambda)=e^{-12\lambda}$ decrece y su máximo está en 0. Es una estimación en la frontera; observar cero eventos también tiene probabilidad positiva bajo tasas mayores que cero.}
+
+\itemguia{18}{\pista{Antes de derivar, identifica los parámetros para los que los datos son posibles.}Si $\theta<7$ la verosimilitud es cero; para $\theta\ge7$ vale $\theta^{-3}$ y decrece. El máximo está en 7, mientras que el método de momentos dio 10.}
+
+\itemguia{19}{Se estiman $9/6=1{,}5$ trabajos por minuto observado. Para extender la tasa a los diez minutos habría que justificar intensidad comparable en los minutos perdidos; una desconexión por sobrecarga cuestiona el supuesto.}
+
+\itemguia{20}{Para un minuto elegido al azar entre ambas épocas predice correctamente la esperanza $(1+5)/2=3$. Condicionando por época, sobrestima la primera en 2 y subestima la segunda en 2. Conviene modelar la época si se conoce al predecir.}
+\clearpage
+\titulo{Soluciones · 21–30}
+\bloque{Intervalos y decisiones de precisión}{}
+
+\itemguia{21}{El error estándar es $6/\sqrt{36}=1$ ms. El intervalo es $52\pm1{,}96=(50{,}04;\,53{,}96)$ ms.}
+
+\itemguia{22}{La escala es estimada y el margen es $2{,}262(6/\sqrt{10})=4{,}29$. El intervalo es aproximadamente $(75{,}71;\,84{,}29)$.}
+
+\itemguia{23}{La cobertura se refiere a la media fija: si repetimos el muestreo y aplicamos el mismo método, aproximadamente el 95\,\% de los intervalos la cubrirá bajo los supuestos. Una medición futura incorpora la dispersión individual.}
+
+\itemguia{24}{$\hat p=0{,}20$ y $EE=\sqrt{0{,}2(0{,}8)/400}=0{,}02$. El intervalo es $(0{,}1608;\,0{,}2392)$. Hay 80 errores y 320 solicitudes sin error.}
+
+\itemguia{25}{Se requiere $1{,}96(12)/\sqrt n\le3$. Así $n\ge61{,}4656$ y el menor entero es 62.}
+
+\itemguia{26}{\pista{Escribe primero la desigualdad con el pivote $10S^2/\sigma^2$ en el centro.}Al despejar $\sigma^2$, el mayor cuantil queda en el denominador del extremo inferior. El intervalo es $(90/20{,}483;\,90/3{,}247)\approx(4{,}39;\,27{,}72)$ ms$^2$.}
+
+\itemguia{27}{La diferencia observada es 3 y el error estándar es $\sqrt{16/16+36/36}=\sqrt2$. El intervalo normal es $3\pm1{,}96\sqrt2\approx(0{,}23;\,5{,}77)$.}
+
+\itemguia{28}{La media de los ahorros es 3 y $s_d^2=2{,}5$. El margen es $2{,}776\sqrt{2{,}5/5}=1{,}96$. El intervalo pareado es aproximadamente $(1{,}04;\,4{,}96)$ ms.}
+
+\itemguia{29}{La diferencia es $0{,}10$. El error estándar sin combinar es $\sqrt{0{,}3(0{,}7)/200+0{,}2(0{,}8)/200}=0{,}0430$. El intervalo aproximado va de $0{,}016$ a $0{,}184$: A presenta una tasa mayor.}
+
+\itemguia{30}{\pista{Expresa la varianza de las diferencias mediante las dos varianzas y la covarianza muestral.}$s_d^2=100+100-2(0{,}8)(10)(10)=40$. El error estándar pareado es $\sqrt{40/16}=1{,}581$ ms. Ignorar el vínculo daría $\sqrt{200/16}=3{,}536$ ms. El intervalo apropiado es $4\pm2{,}131(1{,}581)\approx(0{,}63;\,7{,}37)$ ms.}
+\end{document}

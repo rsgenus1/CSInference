@@ -33,3 +33,14 @@ apuntes:
 vistas-previas:
 	pdftoppm -f 7 -l 7 -scale-to 960 -singlefile -png material-docente/presentaciones/C01-$(TEMA_C01).pdf recursos/vistas-previas/C01-muestra
 	pdftoppm -f 4 -l 4 -scale-to 960 -singlefile -png material-docente/presentaciones/C07-$(TEMA_C07).pdf recursos/vistas-previas/C07-cobertura
+
+GUIAS_TEX := $(wildcard guias/G*.tex)
+GUIAS_PDF := $(patsubst guias/%.tex,material-docente/guias/%.pdf,$(GUIAS_TEX))
+
+.PHONY: guias
+guias: $(GUIAS_PDF)
+
+material-docente/guias/%.pdf: guias/%.tex guias/estilo.tex
+	mkdir -p "build/guias/$*" material-docente/guias
+	latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="build/guias/$*" "$<"
+	cp "build/guias/$*/$*.pdf" "$@"

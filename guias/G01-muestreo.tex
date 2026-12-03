@@ -1,0 +1,147 @@
+\input{guias/estilo.tex}
+\newcommand{\guia}{Guía 1 · C01–C04}
+\hypersetup{pdftitle={Guía 1 · Muestreo y distribuciones muestrales},pdfauthor={Dr. José Alejandro Aburto}}
+\begin{document}
+\pdfbookmark[0]{Ejercicios}{ejercicios}
+{\sffamily\color{granate}\bfseries GUÍA 1 DE PRÁCTICA}\par\smallskip
+\titulo{Muestreo y distribuciones muestrales}
+{\small Unidad 1, pp. 6–11 del syllabus ICVI 501 (otoño de 2026). Lectura indicada allí: Walpole, 6.ª ed., cap. VI, pp. 143–237.\par \textit{Probabilidad y estadística para ingeniería y ciencias} (Walpole, Myers, Myers y Ye), 9.ª ed.: muestreo, §§ 1.2 y 8.1, pp. 7–11 y 225–227; normal, §§ 6.2–6.4, pp. 172–187; distribuciones muestrales, §§ 8.2–8.7, pp. 227–254.}\par\medskip
+Resuelve primero los enunciados. En los desafíos encontrarás una pista antes del desarrollo en la sección de soluciones.\par\medskip
+\bloque{Elegir una muestra}{Ejercicios 1–10 · Diseño, cobertura y variación entre muestras.}
+
+\itemguia{1}{Un centro retiene 480 archivos de marzo y restaura 32 para revisar su integridad. Identifica población, unidad y variable de interés.}
+
+\itemguia{2}{La lista para sortear respaldos excluye los guardados de noche. Explica qué población queda representada y propone una corrección.}
+
+\itemguia{3}{Hay 80 equipos distintos. Se sortean 8 sin reposición con igual probabilidad para cada subconjunto. ¿Qué probabilidad tiene un equipo particular de entrar?}
+
+\itemguia{4}{Un script asigna números aleatorios continuos e independientes a 40 expedientes y retiene los cinco menores. Justifica el diseño y decide qué hacer si el generador empata.}
+
+\itemguia{5}{Un servicio invita a responder una encuesta desde la pantalla de error. ¿Permite estimar la satisfacción de todos los visitantes? Identifica dos filtros de selección.}
+
+\itemguia{6}{De 120 procesos, 90 son cortos y 30 largos. En muestras aleatorias de cada grupo se observan proporciones de fallo $0{,}10$ y $0{,}30$. Estima la proporción global.}
+
+\itemguia{7}{Un registro alterna siempre los servidores A y B. Se elige al azar una de las dos primeras filas y luego una de cada dos. ¿Qué problema puede aparecer en una muestra concreta?}
+
+\itemguia{8}{De seis discos, dos están dañados. Sortea dos sin reposición. Calcula la probabilidad de encontrar al menos uno dañado.}
+
+\itemguia{9}{La población de tiempos es $\{2,4,9\}$ ms. Enumera las medias de las muestras de tamaño dos sin reposición y comprueba que su esperanza coincide con la media poblacional.}
+
+\itemguia{10}{\textbf{Desafío.} Se inspeccionan 4 de 12 máquinas y solo una de las cuatro falla. Sin modelo para las restantes, determina los valores extremos compatibles para la proporción total de fallos. ¿Qué estimarías bajo sorteo simple?}
+\clearpage
+\bloque{De una medición a un promedio}{Ejercicios 11–20 · Normal, error estándar y teorema del límite central. Usa $\Phi$ para la función de distribución normal estándar.}
+
+\itemguia{11}{La duración de una consulta es normal con media 70 ms y desviación 8 ms. Estandariza una duración de 82 ms e interpreta el signo.}
+
+\itemguia{12}{Bajo el modelo anterior, calcula la probabilidad de superar 86 ms. Usa $\Phi(2)=0{,}97725$.}
+
+\itemguia{13}{Un sensor normal tiene media 12 y desviación 3. Halla el umbral que deja un 5\,\% por encima. Usa $z_{0{,}95}=1{,}645$.}
+
+\itemguia{14}{Un benchmark normal tiene media 40 ms y desviación 12 ms. Se ejecuta 36 veces independientemente. Especifica la distribución de la media.}
+
+\itemguia{15}{Con el diseño del ejercicio 14, calcula la probabilidad de que la media supere 43 ms. Usa $\Phi(1{,}5)=0{,}9332$.}
+
+\itemguia{16}{En 25 ejecuciones independientes el error estándar es 4 ms. ¿Cuántas ejecuciones se requieren para que sea 2,5 ms con la misma población?}
+
+\itemguia{17}{El tiempo de espera tiene fuerte asimetría positiva y varianza finita. Un analista afirma que el promedio de cuatro esperas independientes ya es normal por el TLC. Examina su argumento.}
+
+\itemguia{18}{Una ejecución dura 0 o 6 ms, con probabilidades $2/3$ y $1/3$. Para dos ejecuciones independientes, calcula la distribución exacta de su media.}
+
+\itemguia{19}{\textbf{Desafío.} Dos mediciones tienen la misma varianza $16$ ms$^2$ y correlación $0{,}5$. Calcula la desviación de su promedio y compárala con la que tendrían bajo independencia.}
+
+\itemguia{20}{Dos nodos producen medias independientes. En A se promedian 9 tiempos con desviación poblacional 6 ms y en B, 16 con desviación 8 ms. Calcula el error estándar de $\bar X_A-\bar X_B$.}
+\clearpage
+\bloque{Muestras normales pequeñas}{Ejercicios 21–30 · En los modelos de esta página las muestras son aleatorias e independientes, salvo indicación contraria. Los cuantiles se expresan como probabilidades acumuladas a la izquierda.}
+
+\itemguia{21}{Los tiempos 3, 5 y 7 ms forman una muestra. Calcula la varianza muestral y sus grados de libertad.}
+
+\itemguia{22}{Para nueve observaciones normales con $\sigma^2=4$ se obtiene $s^2=6$. Calcula el valor de $(n-1)s^2/\sigma^2$ y da su distribución de referencia.}
+
+\itemguia{23}{Con $n=11$, $\sigma^2=9$ y normalidad, halla el valor de $s^2$ que solo se supera en el 5\,\% de las muestras. Usa $\chi^2_{0{,}95;10}=18{,}307$.}
+
+\itemguia{24}{Para cinco observaciones normales con varianza desconocida se obtiene $\bar x=14$ y $s=5$. Si $\mu=10$, calcula el estadístico t y sus grados de libertad.}
+
+\itemguia{25}{Dos tablas dan los cuantiles 0,975 de t: $2{,}776$ para 4 grados de libertad y $1{,}984$ para 100. Explica su acercamiento al valor normal $1{,}960$.}
+
+\itemguia{26}{Dos muestras normales independientes tienen $n_A=8$, $n_B=11$, $s_A^2=12$, $s_B^2=3$. Bajo igualdad de varianzas, forma el cociente A/B y da su distribución de referencia.}
+
+\itemguia{27}{Si el cuantil 0,95 de $F_{5,9}$ es $3{,}482$, deduce el cuantil 0,05 de $F_{9,5}$.}
+
+\itemguia{28}{Se conoce que $\sigma_A^2=2\sigma_B^2$. En muestras normales independientes de tamaños 6 y 9 el cociente $s_A^2/s_B^2$ vale 3. Construye un pivote F con valor numérico y grados.}
+
+\itemguia{29}{Un programa compara dos versiones usando las mismas diez entradas en ambas y trata sus varianzas como muestras independientes. ¿Qué aspecto del diseño invalida la referencia F usual?}
+
+\itemguia{30}{\textbf{Desafío.} Para una muestra normal con media $\mu$, demuestra que el cuadrado del estadístico t con $\nu=n-1$ grados tiene distribución $F_{1,\nu}$ e interpreta la información que se pierde al elevarlo al cuadrado.}
+\clearpage
+\pdfbookmark[0]{Soluciones}{soluciones}
+\renewcommand{\espacioposterior}{}
+\color{respuesta}
+\titulo{Soluciones · 1–10}
+\bloque{Elegir una muestra}{}
+
+\itemguia{1}{La población son los 480 archivos de marzo. La unidad es un archivo y la variable indica si se restaura íntegramente (sí o no).}
+
+\itemguia{2}{El sorteo representa los respaldos que aparecen en la lista. Incorpora los turnos nocturnos, elimina duplicados y sortea sobre el inventario completo.}
+
+\itemguia{3}{Por simetría, los 80 equipos comparten las 8 inclusiones. La probabilidad individual es $8/80=0{,}10$.}
+
+\itemguia{4}{Por simetría, toda ordenación es equiprobable y cada conjunto de cinco tiene la misma probabilidad. Con un generador discreto conviene desempatar al azar entre los empatados.}
+
+\itemguia{5}{Solo recibe la invitación quien ve un error y solo queda registrado quien responde. Para estudiar a todos, sortea visitas desde el registro completo y analiza la falta de respuesta.}
+
+\itemguia{6}{Pondera por el tamaño del grupo: $(90/120)0{,}10+(30/120)0{,}30=0{,}15$. El promedio simple asignaría demasiado peso a los procesos largos.}
+
+\itemguia{7}{El salto coincide con el período del registro y selecciona un solo servidor. Si A y B difieren, la variación entre los dos posibles resultados puede ser grande.}
+
+\itemguia{8}{El complemento es extraer dos sanos: $1-(4/6)(3/5)=0{,}60$.}
+
+\itemguia{9}{Las parejas tienen medias $3$, $5{,}5$ y $6{,}5$ ms, cada una con probabilidad $1/3$. Su promedio es $5$ ms, igual a $(2+4+9)/3$.}
+
+\itemguia{10}{\pista{Fija los resultados observados y asigna primero cero fallos y luego el máximo posible al grupo pendiente.}Puede fallar entre 1 y 9 de las 12 máquinas: la proporción va de $1/12$ a $9/12$. La estimación por sorteo simple es la proporción muestral $1/4$.}
+\clearpage
+\titulo{Soluciones · 11–20}
+\bloque{De una medición a un promedio}{}
+
+\itemguia{11}{$z=(82-70)/8=1{,}5$. La consulta tarda una desviación estándar y media más que la media.}
+
+\itemguia{12}{El umbral corresponde a $z=2$. La probabilidad de cola superior es $1-0{,}97725=0{,}02275$.}
+
+\itemguia{13}{El percentil es $12+1{,}645(3)=16{,}935$ unidades.}
+
+\itemguia{14}{La media es normal exacta, centrada en 40 ms, con desviación $12/\sqrt{36}=2$ ms y varianza $4$ ms$^2$.}
+
+\itemguia{15}{El corte estandarizado es $(43-40)/2=1{,}5$. La probabilidad es $1-0{,}9332=0{,}0668$.}
+
+\itemguia{16}{La desviación individual es $4\sqrt{25}=20$ ms. Se necesita $n=(20/2{,}5)^2=64$.}
+
+\itemguia{17}{El TLC para datos iid es asintótico. Con cuatro observaciones y fuerte asimetría la aproximación puede ser pobre. Harían falta más datos o una justificación específica del modelo.}
+
+\itemguia{18}{Las medias $0,3,6$ tienen probabilidades $4/9,4/9,1/9$. La masa central suma los dos posibles órdenes de una ejecución de cada tipo.}
+
+\itemguia{19}{\pista{Escribe la varianza de una suma antes de dividir por el cuadrado del número de mediciones.}La covarianza es $0{,}5(4)(4)=8$. La varianza del promedio es $(16+16+2\cdot8)/4=12$, así que su desviación es $\sqrt{12}\approx3{,}46$ ms. Bajo independencia sería $\sqrt8\approx2{,}83$ ms.}
+
+\itemguia{20}{Cada media tiene varianza $4$ ms$^2$. La independencia permite sumarlas incluso al restar las medias. El error estándar es $\sqrt{4+4}\approx2{,}83$ ms.}
+\clearpage
+\titulo{Soluciones · 21–30}
+\bloque{Muestras normales pequeñas}{}
+
+\itemguia{21}{La media es 5. Los residuos cuadrados suman $4+0+4=8$. Así $s^2=8/(3-1)=4$ ms$^2$, con 2 grados de libertad.}
+
+\itemguia{22}{El valor observado es $8(6)/4=12$. Antes de observar los datos el estadístico sigue una $\chi^2_8$.}
+
+\itemguia{23}{Se requiere $10s^2/9=18{,}307$, de donde $s^2=16{,}4763$. El cuantil está en las unidades cuadradas de la medición.}
+
+\itemguia{24}{$t=(14-10)/(5/\sqrt5)\approx1{,}789$ con $5-1=4$ grados de libertad.}
+
+\itemguia{25}{Al crecer los grados de libertad, la escala estimada se estabiliza. Las colas de t se aproximan a las normales y sus cuantiles convergen a los de la normal estándar.}
+
+\itemguia{26}{$F=12/3=4$. Bajo igualdad, el cociente tiene distribución $F_{7,10}$, con los grados del numerador primero.}
+
+\itemguia{27}{Al invertir el cociente se intercambian los grados y se invierte la cola. El cuantil pedido es $1/3{,}482\approx0{,}287$.}
+
+\itemguia{28}{Se divide el cociente muestral por el poblacional: $3/2=1{,}5$. El pivote sigue $F_{5,8}$ porque cada varianza queda normalizada por su propia escala.}
+
+\itemguia{29}{Cada par comparte la dificultad de una entrada. Puede haber dependencia entre versiones y entre las varianzas estimadas. El argumento para el cociente de dos ji-cuadrado independientes requiere justificar esa independencia.}
+
+\itemguia{30}{\pista{Parte de la representación de t como normal dividida por la raíz de una ji-cuadrado normalizada.}Escribe $T=Z/\sqrt{U/\nu}$ con $Z$ normal estándar y $U\sim\chi^2_\nu$ independientes. Como $Z^2\sim\chi^2_1$, se tiene $T^2=(Z^2/1)/(U/\nu)\sim F_{1,\nu}$. Valores opuestos de t dan el mismo cuadrado: se pierde el sentido de la desviación.}
+\end{document}
