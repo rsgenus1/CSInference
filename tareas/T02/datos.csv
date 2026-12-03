@@ -1,0 +1,7 @@
+perfil,ms
+cache_local,4
+cache_remota,8
+indice_simple,8
+indice_doble,12
+lectura_disco,20
+reintento,32

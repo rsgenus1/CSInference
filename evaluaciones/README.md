@@ -8,4 +8,4 @@
 
 La ubicación provisional de las pruebas y los controles figura en el [calendario](../curso/calendario.md). La duración, los contenidos evaluados y las ponderaciones se definirán con el programa.
 
-Los enunciados y archivos de apoyo de las tareas se publicarán en el [índice de tareas](../tareas/README.md). La entrega y la corrección automatizada se gestionarán en la plataforma externa que indique el docente.
+Los enunciados y archivos de apoyo de las tareas están disponibles en el [índice de tareas](../tareas/README.md). La entrega y la corrección automatizada se gestionarán en la plataforma externa que indique el docente.

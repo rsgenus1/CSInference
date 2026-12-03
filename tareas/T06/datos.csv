@@ -1,0 +1,6 @@
+servicio,mu0,sigma,delta,alpha,objetivo,n_actual
+busqueda,40,9,4,0.05,0.8,24
+cache,18,3,2,0.01,0.9,25
+imagenes,65,14,5,0.05,0.9,40
+metadatos,30,5,3,0.025,0.85,26
+sesiones,50,12,6,0.05,0.95,48

@@ -28,7 +28,7 @@ Preparar 12 clases de 120 minutos para ciencias de la computación. La secuencia
 
 - [x] Preparar las [12 notas docentes](curso/notas-docentes/Notas-docentes.pdf), cada una con una síntesis, tres preguntas respondidas y tres ejercicios originales resueltos con referencia a Walpole.
 - [ ] Preparar las guías de práctica para estudiantes como material de distribución separado.
-- [ ] Diseñar T01–T06, con datos reproducibles, consigna y código inicial. Usar Polars y Matplotlib en las primeras tareas.
+- [x] Publicar [T01–T06](tareas/README.md) con prerrequisitos semanales, CSV locales, plantillas Polars, pruebas y calificadores por tarea. Las dos primeras incluyen visualización con Matplotlib.
 - [ ] Alinear Q01–Q03 y P01–P03 con las clases anteriores a cada evaluación. Confirmar fechas, duración y ponderaciones con el docente.
 - [ ] Confirmar el alcance de regresión y correlación. El syllabus las menciona en un resultado de aprendizaje, pero la planificación semanal se concentra en muestreo, estimación y contrastes.
 
