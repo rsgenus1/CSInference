@@ -1,105 +1,88 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \input{recursos/estilo-beamer.tex}
-\title[C01 · Diseño de muestreo]{¿Qué proporción de los respaldos se puede restaurar?}
+\title[C01 · Diseño de muestreo]{Cuatro pruebas para informar sobre doce respaldos}
 \begin{document}
 
 \begin{frame}[plain]
   \includegraphics[width=3.1cm]{recursos/logo-UA.png}\par\vfill
   {\color{Acento}\bfseries C01 · Inferencia estadística}\par\medskip
   {\usebeamerfont{title}\inserttitle}\par\medskip
-  Diseño de muestreo para una auditoría de respaldos\par\vfill
+  ¿Cómo elegir los cuatro y qué podremos concluir acerca de los doce?\par\vfill
   \insertauthor\par\insertinstitute
 \end{frame}
 
-\begin{frame}{Repaso · ¿Qué cuenta como un éxito?}
-Un sistema conserva un respaldo por cliente. Restauramos tres respaldos en un entorno de prueba.\par\bigskip
-\centering
-\begin{tabular}{lcc}
-\toprule
-Respaldo & Se abre el archivo & Coincide la suma de comprobación \\
-\midrule
-A & Sí & Sí \\ B & Sí & No \\ C & No & No \\
-\bottomrule
-\end{tabular}\par\bigskip\raggedright
-Definan «restauración íntegra» usando ambas columnas. ¿Qué proporción observaron? ¿Qué pregunta queda abierta si existen 12 respaldos?
+\begin{frame}{El encargo del lunes}
+Al cierre del lunes se guardaron doce respaldos, uno por cliente. Antes de la reunión de las 9:00 hay tiempo para restaurar cuatro. Operaciones quiere saber \textbf{qué proporción de los doce se puede restaurar con integridad}.\par\bigskip
+\textbf{Objetivo de hoy.} Diseñar una muestra de cuatro respaldos y escribir un informe que distinga lo observado de lo estimado.\par\bigskip
+\textbf{Para empezar.} Si tres de cuatro pasan la prueba, ¿qué porcentaje pueden calcular de inmediato? Anoten a qué conjunto se refiere. Volveremos a su frase al cierre.
 \end{frame}
 
-\begin{frame}{Delimitar la población antes de elegir la muestra}
-Con el criterio de apertura e integridad, solo A pasa la prueba: $1/3$.\par\bigskip
-\begin{description}
-\item[Población objetivo] Los 12 respaldos del cierre del lunes.
-\item[Unidad] Un respaldo identificado por cliente y fecha de cierre.
-\item[Marco muestral] El inventario de identificadores desde el que sorteamos.
-\item[Muestra] Los respaldos seleccionados para restauración.
-\end{description}
-\medskip
-Si el inventario se genera solo después de una escritura exitosa, ¿a qué respaldos alcanza nuestra conclusión?
+\begin{frame}{¿Qué cuenta como un respaldo íntegro?}
+Para cada respaldo se restaura una copia en un entorno de prueba. Pasa si el archivo se abre \textbf{y} su suma de comprobación coincide con la del original.\par\medskip
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Si ocurre esto durante la prueba… & ¿Se abre? & ¿Coincide la suma?\\
+\midrule
+Se recupera el contenido original & Sí & Sí\\
+Se recupera un archivo alterado & Sí & No\\
+El archivo es ilegible & No & Sin lectura\\
+\bottomrule
+\end{tabular}
+\end{center}
+Solo el primer caso cuenta como éxito. La unidad de observación es \textbf{un respaldo}. Definir el criterio antes del sorteo permite aplicar la misma prueba a los cuatro.
 \end{frame}
 
 \begin{frame}{¿Quién puede entrar al sorteo?}
-Cada casilla identifica un respaldo del lunes. En este ejemplo, dos respaldos quedaron fuera del inventario.\par\medskip
+La lista de clientes confirma los doce respaldos del lunes. El inventario exportado por el sistema contiene diez identificadores.\par\medskip
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,rotulo]
-\foreach \offset/\titulo in {0/Población,4.35/Marco,8.70/Muestra}{
-  \node[font=\bfseries] at (\offset+1.28,2.33) {\titulo};
+\begin{tikzpicture}[x=.73cm,y=.83cm,rotulo]
+\foreach \y/\titulo in {1/Población,0/Inventario}{
+  \node[left] at (-.55,\y) {\titulo};
   \foreach \id in {1,...,12}{
-    \pgfmathsetmacro{\xx}{\offset+mod(\id-1,4)*.85}
-    \pgfmathsetmacro{\yy}{1.64-floor((\id-1)/4)*.70}
-    \def\caja{dato}\def\visible{1}
-    \ifdim\offset pt>1pt
-      \ifnum\id=4 \def\visible{0}\fi \ifnum\id=12 \def\visible{0}\fi
-    \fi
-    \ifdim\offset pt>8pt
-      \def\visible{0}
-      \ifnum\id=2 \def\visible{1}\fi \ifnum\id=5 \def\visible{1}\fi
-      \ifnum\id=8 \def\visible{1}\fi \ifnum\id=10 \def\visible{1}\fi
-      \def\caja{destacado}
-    \fi
-    \ifnum\visible=1
-      \node[\caja,rounded corners=2pt,minimum width=.70cm,minimum height=.49cm] at (\xx,\yy) {\id};
+    \pgfmathtruncatemacro{\ausente}{(\y==0)&&((\id==4)||(\id==12))}
+    \ifnum\ausente=1
+      \draw[guia,rounded corners=2pt] (\id-1.34,\y-.30) rectangle (\id-.66,\y+.30);
     \else
-      \draw[gray!45,dashed,rounded corners=2pt] (\xx-.33,\yy-.21) rectangle (\xx+.33,\yy+.21);
+      \node[dato,rounded corners=2pt,minimum width=.47cm,minimum height=.49cm] at (\id-1,\y) {\id};
     \fi
   }
 }
-\draw[->,thick] (3.15,.94)--(3.78,.94);
-\draw[->,thick] (7.50,.94)--(8.13,.94);
-\node at (1.28,-.43) {12 respaldos};
-\node at (5.63,-.43) {10 inscritos};
-\node at (9.98,-.43) {4 seleccionados};
 \end{tikzpicture}
 \end{center}
-\textbf{En parejas.} ¿Qué identificadores tienen probabilidad cero de salir? ¿Qué cambiaría al auditar los diez inscritos?
+\textbf{En parejas.} Señalen quién tiene probabilidad cero de salir. Si se auditaran los diez respaldos de la segunda fila, ¿qué seguiría faltando para responder por los doce?
 \end{frame}
 
-\begin{frame}{Dos proporciones para dos conjuntos}
-Para el respaldo $i$, sea $y_i=1$ si la restauración es íntegra y $0$ en otro caso. Hay $N$ respaldos en la población y $n$ en la muestra $s$.\par\bigskip
-\begin{columns}[T]
-\column{.47\textwidth}
-\textbf{Parámetro del lunes}
-\[P=\frac{1}{N}\sum_{i=1}^{N}y_i.\]
-Una vez cerrado el día, su valor está fijado.
-\column{.47\textwidth}
-\textbf{Estadístico de la muestra}
-\[\widehat P=\frac{1}{n}\sum_{i\in s}y_i.\]
-Su valor puede cambiar con el sorteo.
-\end{columns}
-\bigskip
-\textbf{En parejas.} Pasaron 3 de los 4 respaldos auditados. Entre los 12, ¿cuántos éxitos son compatibles con ese resultado?
+\begin{frame}[fragile]{Completar la lista y sortear cuatro}
+Faltaban los respaldos 4 y 12. Se verifica su identidad y se agregan al inventario. El \textbf{marco muestral} contiene ahora los doce identificadores, una vez cada uno.\par\medskip
+En un \textbf{muestreo aleatorio simple sin reemplazo}, cada grupo de cuatro tiene la misma probabilidad de salir.
+\begin{verbatim}
+from random import Random
+inventario = list(range(1, 13))
+print(sorted(Random(27).sample(inventario, 4)))
+# [5, 8, 10, 11]
+\end{verbatim}
+¿Por qué tomar siempre los primeros cuatro de la lista sería otra regla? Para reproducir el sorteo se guardan la lista ordenada, la semilla, la versión de Python y los identificadores seleccionados.
 \end{frame}
 
-\begin{frame}{¿Qué sabemos con certeza tras cuatro pruebas?}
-Tres éxitos y un fallo ya están constatados. Quedan ocho resultados desconocidos.
-\[
-   3\leq \text{total de éxitos}\leq 11,\qquad
-   \frac{3}{12}\leq P\leq\frac{11}{12}.
-\]
-\textbf{Cálculo observado.} $\widehat P=3/4$.\par\medskip
-\textbf{Interpretación.} Los extremos corresponden a que fallen o pasen los ocho restantes. Son límites lógicos. Para cuantificar la incertidumbre del sorteo necesitamos conocer el diseño.
+\begin{frame}{¿Qué sabemos después de las cuatro restauraciones?}
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+ID & ¿Se abre? & ¿Coincide la suma? & Resultado\\
+\midrule
+5 & Sí & Sí & Íntegro\\
+8 & Sí & Sí & Íntegro\\
+10 & Sí & No & Fallo\\
+11 & Sí & Sí & Íntegro\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{En parejas.} Calculen la proporción observada. Un colega multiplica ese resultado por doce y escribe «hay exactamente nueve respaldos íntegros». ¿Qué palabra le pedirían cambiar? Justifiquen su respuesta.
 \end{frame}
 
 \begin{frame}{Una muestra admite varios totales}
-Tres respaldos pasaron la auditoría y uno falló. Si completáramos las ocho pruebas pendientes, estos serían los dos extremos posibles.\par\medskip
+Se observaron tres éxitos y un fallo. Las cuatro primeras casillas representan las pruebas realizadas. Las otras ocho muestran dos maneras posibles de completar el registro.\par\smallskip
 \begin{center}
 \begin{tikzpicture}[x=.68cm,y=1cm,rotulo]
 \node[anchor=east] at (-.9,1.2) {Mínimo};
@@ -120,66 +103,42 @@ Tres respaldos pasaron la auditoría y uno falló. Si completáramos las ocho pr
 \node[right] at (11.65,.25) {$11/12$};
 \end{tikzpicture}
 \end{center}
-Cada $+$ representa un respaldo íntegro. En ambas filas la proporción \emph{observada} sigue siendo $3/4$. ¿Qué parte del diagrama hace posible esa diferencia?
+El \textbf{estadístico} es la proporción en la muestra, $\widehat P=3/4$. El \textbf{parámetro} es la proporción en los doce, $P$. El sorteo permite usar $\widehat P$ para estimar $P$. Para conocerlo con exactitud todavía habría que comprobar los otros ocho.
 \end{frame}
 
-\begin{frame}{¿Qué significa sortear cuatro de doce?}
-En un muestreo aleatorio simple sin reemplazo de tamaño cuatro, cada subconjunto de cuatro identificadores tiene la misma probabilidad.
-\[
-  \binom{12}{4}=495,\qquad
-  \Pr(s=\{2,5,7,9\})=\frac{1}{495}.
-\]
-\textbf{Ejercicio.} Una moneda decide entre auditar los cuatro primeros o los cuatro últimos del inventario. ¿Cuántos grupos pueden salir? ¿Qué probabilidad tiene el respaldo 6 de ser elegido?
-\end{frame}
-
-\begin{frame}[fragile]{Un sorteo reproducible en Python}
-Con la moneda solo pueden salir dos grupos. El respaldo 6 queda excluido. En el sorteo uniforme, su probabilidad de inclusión es $4/12$.\par\medskip
-\begin{verbatim}
-from random import Random
-ids = list(range(1, 13))
-muestra = sorted(Random(27).sample(ids, k=4))
-print(muestra)                  # [5, 8, 10, 11]
-\end{verbatim}
-\medskip
-\textbf{En parejas.} ¿Qué información conservarían para que otra persona reconstruya la selección si mañana cambia el inventario?
-\end{frame}
-
-\begin{frame}{Qué conservar de la auditoría}
+\begin{frame}{Taller · Entreguen el informe de las 9:00}
+Otra pareja auditará \textbf{el mismo cierre del lunes}. En dos frases, dejen instrucciones para repetir el procedimiento. Incluyan el marco, el sorteo y la prueba de integridad.\par\bigskip
 \begin{enumerate}
-\item Congelar la lista de identificadores únicos, en el orden usado, y el criterio de inclusión.
-\item Registrar el código, la semilla, la versión de Python y los cuatro identificadores seleccionados.
-\item Guardar el resultado de cada prueba, incluidos los fallos y los casos sin resultado.
-\end{enumerate}\bigskip
-Un respaldo seleccionado que no abre es un fallo según nuestro criterio. Si la prueba se interrumpe por un corte eléctrico, el resultado sigue pendiente. ¿Cómo afectaría reemplazarlo por el siguiente que sí abre?
+\item Hagan un nuevo sorteo de cuatro identificadores sin reemplazo. Pidan al docente los cuatro resultados.
+\item Escriban cuántos pasaron, qué proporción estiman para el cierre y qué les queda por conocer.
+\item Intercambien informes. Subrayen la observación directa y encierren en un círculo la estimación para los doce. ¿Queda claro a qué grupo se refiere cada cifra?
+\end{enumerate}
 \end{frame}
 
-\begin{frame}{¿Qué pasa si los dos centros tienen distinto tamaño?}
-El centro Norte almacena 9 respaldos y el Sur, 3. Para observar ambos centros se sortean 2 de cada uno, sin reemplazo, dentro de cada centro.\par\bigskip
-\centering
-\begin{tabular}{lrrr}
+\begin{frame}{Dos equipos responden la misma pregunta}
+\begin{center}
+\begin{tabular}{lll}
 \toprule
-Centro & Población & Auditados & Íntegros \\
+ & Identificadores sorteados & Íntegros\\
 \midrule
-Norte & 9 & 2 & 2\\
-Sur & 3 & 2 & 1\\
+Primer sorteo & 5, 8, 10, 11 & 3 de 4\\
+Otro sorteo posible & 4, 7, 10, 12 & 2 de 4\\
 \bottomrule
-\end{tabular}\par\bigskip\raggedright
-\textbf{Ejercicio.} Estimen por separado las dos proporciones. ¿Qué peso tiene cada centro entre los 12 respaldos? Combinen las estimaciones usando esos pesos.
+\end{tabular}
+\end{center}
+\textbf{Informe del primer equipo.} «Se restauraron con integridad tres de los cuatro respaldos sorteados. Con esta muestra estimamos que el 75\,\% de los doce respaldos del lunes es íntegro. Los ocho restantes quedaron sin probar en esta auditoría».\par\medskip
+¿Cómo lo escribiría el segundo equipo? ¿Por qué pueden diferir ambas estimaciones aunque los doce respaldos sean los mismos?
 \end{frame}
 
-\begin{frame}{Combinar los centros según su tamaño}
-La población se divide en dos estratos. Sorteamos dentro de cada uno y estimamos la proporción global ponderando por el número de respaldos.
-\[
- \widehat P_{\mathrm{estr}}=
- \frac{9}{12}\frac{2}{2}+\frac{3}{12}\frac{1}{2}
- =\frac{7}{8}=87{,}5\,\%.
-\]
-El recuento conjunto $3/4$ asigna la mitad del peso al Sur, aunque allí solo se guarda la cuarta parte de los respaldos.\par\medskip
-\textbf{Discusión.} Si se pierde todo el inventario del Sur, ¿bastaría con sortear más respaldos del Norte? Expliquen qué proporción seguiría sin observarse.
+\begin{frame}{Salida individual · ¿Firmarían este informe?}
+«Probamos los primeros cuatro archivos que aparecían en la carpeta de descargas. Tres se restauraron con integridad. Estimamos que el 75\,\% de los doce respaldos del lunes es íntegro».\par\bigskip
+\textbf{Revisen la frase inicial de su cuaderno.} Escriban qué afirmación sostienen las cuatro pruebas y qué cambiarían en la selección para poder estimar la proporción del lunes.\par\bigskip
+\textbf{Hacia C02.} Incluso con un sorteo bien hecho obtuvimos $3/4$ y $2/4$. En la próxima clase calcularemos con qué frecuencia aparece cada resultado al repetir un muestreo, esta vez para el tiempo medio de un programa.
 \end{frame}
 
-\begin{frame}{¿Por qué el Norte pesa tres veces más?}
-Cada bloque representa un respaldo. Comparemos el reparto por centro en el inventario y en la auditoría.\par\medskip
+\appendix
+\begin{frame}{Ampliación · ¿Por qué el Norte pesa tres veces más?}
+Para el mismo cierre, Operaciones exige observar ambos centros. Ahora se sortean dos respaldos en Norte y dos en Sur, de manera uniforme y sin reemplazo dentro de cada centro.\par\medskip
 \begin{center}
 \begin{tikzpicture}[x=.68cm,y=1cm,rotulo]
 \foreach \y/\limN/\limT/\titulo in {1.15/9/12/Inventario,.1/2/4/Auditoría}{
@@ -193,40 +152,23 @@ Cada bloque representa un respaldo. Comparemos el reparto por centro en el inven
 \node[anchor=west] at (4.1,.10) {$2:2$};
 \end{tikzpicture}
 \end{center}
-El Sur aporta la mitad de la muestra y la cuarta parte del inventario. Señalen qué fila determina los pesos al estimar la proporción de los 12 respaldos.
+Supongan que pasan $2/2$ en Norte y $1/2$ en Sur. ¿Qué peso corresponde a cada tasa al estimar la proporción de los doce respaldos?
 \end{frame}
 
-\begin{frame}{Taller · Redactar un plan que otra pareja pueda ejecutar}
-El martes hay 600 respaldos en Norte y 400 en Sur. Solo se pueden restaurar 20. Ambos centros deben estar representados.\par\bigskip
-\begin{enumerate}
-\item Delimiten el parámetro y el marco. Escriban una prueba de integridad que dé un resultado verificable.
-\item Asignen los 20 cupos y describan el sorteo. Intercambien el plan con otra pareja y háganle una pregunta sobre su ejecución.
-\item Supongan que pasan todos los respaldos auditados del Norte y la mitad de los del Sur. Calculen la estimación global para una asignación con un número par de cupos en Sur.
-\end{enumerate}
-\end{frame}
-
-\begin{frame}{Una solución para la auditoría del martes}
-Un plan posible congela el inventario al cierre, verifica que cada respaldo figure una sola vez y sortea 12 en Norte y 8 en Sur.
+\begin{frame}{Ampliación · Reconstruir la proporción del cierre}
+De los doce respaldos, nueve están en Norte y tres en Sur. Se pondera cada proporción muestral por la fracción de respaldos que pertenece a su centro:
 \[
- \widehat P_{\mathrm{estr}}=0{,}6(12/12)+0{,}4(4/8)=0{,}8.
+ \widehat P_{\mathrm{estr}}=\frac{9}{12}\frac{2}{2}
+                         +\frac{3}{12}\frac{1}{2}
+                         =\frac78=87{,}5\,\%.
 \]
-\textbf{Informe.} Estimamos que el 80\,\% de los respaldos de ese cierre se restauraría con integridad. La estimación se refiere a los respaldos cubiertos por el inventario.\par\medskip
-\textbf{Para discutir.} ¿Qué evidencia adicional exigirían para extender la conclusión a los cierres de todo el mes?
+El recuento directo $3/4$ daría al Sur la mitad del peso. En la población, su peso es un cuarto. La regla de selección determina cómo combinar los resultados.
 \end{frame}
 
-\begin{frame}{Lectura para profundizar}
-R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye. \emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª ed., Pearson, 2012.\par\bigskip
-\S\S\,1.1--1.2 y 8.1. ¿Qué parte de una conclusión depende de cómo se reunieron las observaciones?\par\bigskip
-Los inventarios, los resultados de restauración y las actividades de esta clase son ejemplos ficticios elaborados para el curso.
-\end{frame}
-
-\begin{frame}{Cierre · ¿Qué debe acompañar al 80\,\%?}
-\textbf{Antes de comunicar una proporción}, identifiquen el conjunto de respaldos, el criterio de éxito y el mecanismo de selección.\par\bigskip
-\[
- \text{Estimación global}=\sum_h
- \frac{\text{respaldos del estrato }h}{\text{respaldos de la población}}\,
- \widehat P_h .
-\]
-\textbf{Salida individual.} Escriban una frase que explique por qué dos auditorías bien diseñadas del mismo cierre podrían dar cifras distintas. Retomaremos esa pregunta en C02.
+\begin{frame}{Lectura de la clase}
+R. E. Walpole, R. H. Myers, S. L. Myers y K. Ye.
+\emph{Probabilidad y estadística para ingeniería y ciencias}. 9.ª ed., Pearson, 2012.\par\bigskip
+Secciones 1.1, 1.2 y 8.1. Al leer, identifiquen qué información sobre la selección necesitarían para interpretar una proporción publicada.\par\bigskip
+La auditoría y sus resultados son ficticios y se elaboraron para esta clase.
 \end{frame}
 \end{document}

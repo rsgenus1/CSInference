@@ -6,7 +6,7 @@ Preparar 12 clases de 120 minutos para ciencias de la computación. La secuencia
 
 | Unidad | Clase | Pregunta y contenido | Estado |
 | --- | --- | --- | --- |
-| Muestreo | C01 | ¿Qué proporción de los respaldos puede restaurarse? Población, marco, sorteo reproducible sin reemplazo y ponderación por estratos. | [PDF](clases/C01/presentacion.pdf) · [TeX](clases/C01/presentacion.tex) revisados |
+| Muestreo | C01 | ¿Qué permiten afirmar cuatro pruebas sobre doce respaldos? Muestreo aleatorio simple e interpretación de una proporción. Ampliación optativa sobre estratos. | [PDF](clases/C01/presentacion.pdf) · [TeX](clases/C01/presentacion.tex) revisados |
 | Muestreo | C02 | ¿Cuánto cambia el promedio al repetir un benchmark? Distribución muestral, normal, error estándar y teorema del límite central. | [PDF](clases/C02/presentacion.pdf) · [TeX](clases/C02/presentacion.tex) revisados |
 | Muestreo | C03 | ¿Cómo cambia la estimación de la variabilidad con pocos ensayos? Distribuciones de la varianza y de la media estandarizada bajo normalidad; ji-cuadrado, t y su relación con la normal. | [PDF](clases/C03/presentacion.pdf) · [TeX](clases/C03/presentacion.tex) revisados |
 | Muestreo | C04 | ¿Es una implementación más variable que otra? Cociente de varianzas, distribución F y lectura de cuantiles. | [PDF](clases/C04/presentacion.pdf) · [TeX](clases/C04/presentacion.tex) revisados |
