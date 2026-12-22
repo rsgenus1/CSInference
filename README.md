@@ -1,6 +1,6 @@
 # Inferencia estadística para ciencias de la computación
 
-**Dr. José Alejandro Aburto** · Universidad Autónoma de Chile
+**Dr. José Alejandro Aburto**
 
 ## Preparar mi primera clase
 
